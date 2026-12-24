@@ -4,8 +4,8 @@
   "private": true,
   "packageManager": "pnpm@10.18.3",
   "scripts": {
-    "dev": "pnpm catalog:build && pnpm --filter @repo/purple run dev",
-    "build": "pnpm panda:codegen && pnpm catalog:build && pnpm --filter @repo/purple run build",
+    "dev": "pnpm catalog:build && pnpm --filter @repo/web run dev",
+    "build": "pnpm panda:codegen && pnpm catalog:build && pnpm --filter @repo/web run build",
     "lint": "pnpm -r --if-present run lint",
     "typecheck": "pnpm panda:codegen && pnpm -r --if-present run typecheck",
     "test": "pnpm -r --if-present run test",

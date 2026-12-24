@@ -6,7 +6,7 @@
 | --- | ------------- | ------------- | ----------------- |
 | `apps/web` (Limpy) | 0 | 0 | 0 |
 
-`purpleApiClient`는 동일 origin의 `/api/gateway`를 대상으로 하는 준비된 client다.
+`apiClient`는 동일 origin의 `/api/gateway`를 대상으로 하는 준비된 client다.
 현재 backend 연결은 없다. 실제 endpoint 추가 시 이 카탈로그를 함께 갱신한다.
 
 ## 추가 규칙

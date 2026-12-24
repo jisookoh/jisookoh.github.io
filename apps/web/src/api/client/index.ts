@@ -1,1 +1,1 @@
-export { purpleApiClient, purpleSessionExpiryController } from './api-clients';
+export { apiClient, sessionExpiryController } from './api-clients';

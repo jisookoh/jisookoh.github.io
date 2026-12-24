@@ -1,5 +1,5 @@
-export { purpleApiClient, purpleSessionExpiryController } from './client';
-export { purpleBusinessEndpoints } from './endpoints';
+export { apiClient, sessionExpiryController } from './client';
+export { businessEndpoints } from './endpoints';
 export {
   getBackendErrorTranslationKey,
   resolveErrorMessage,

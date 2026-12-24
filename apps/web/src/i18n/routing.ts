@@ -6,5 +6,5 @@ export const routing = defineRouting({
   locales,
   defaultLocale,
   localePrefix: 'always',
-  localeCookie: { name: 'PURPLE_LOCALE', sameSite: 'lax' },
+  localeCookie: { name: 'LIMPY_LOCALE', sameSite: 'lax' },
 });

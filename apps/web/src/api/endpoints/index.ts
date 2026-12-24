@@ -1,1 +1,1 @@
-export { purpleBusinessEndpoints } from './business';
+export { businessEndpoints } from './business';

@@ -2,7 +2,7 @@
 
 import { createBrowserApiClient, SessionExpiryController } from '@repo/api-browser';
 
-export const purpleSessionExpiryController = new SessionExpiryController();
+export const sessionExpiryController = new SessionExpiryController();
 
 function getCurrentReturnTo(): string | undefined {
   if (typeof window === 'undefined') {
@@ -12,9 +12,9 @@ function getCurrentReturnTo(): string | undefined {
   return `${window.location.pathname}${window.location.search}${window.location.hash}`;
 }
 
-/** Calls backend APIs only through Purple's same-origin BFF gateway. */
-export const purpleApiClient = createBrowserApiClient({
+/** Calls backend APIs only through Web's same-origin BFF gateway. */
+export const apiClient = createBrowserApiClient({
   baseUrl: '/api/gateway',
   getReturnTo: getCurrentReturnTo,
-  sessionExpiryController: purpleSessionExpiryController,
+  sessionExpiryController,
 });

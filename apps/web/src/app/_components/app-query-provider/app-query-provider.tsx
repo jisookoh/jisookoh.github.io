@@ -8,7 +8,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { useCallback, useEffect, useRef, type PropsWithChildren } from 'react';
 import { modalStore } from '@repo/hooks';
 
-import { purpleSessionExpiryController } from '@/api/client';
+import { sessionExpiryController } from '@/api/client';
 import { translateErrorMessage } from '@/api/errors';
 import { defaultLocale, isLocale } from '@/i18n/locales';
 import { appToast } from '../app-toast-provider';
@@ -55,7 +55,7 @@ export function AppQueryProvider({ children }: PropsWithChildren) {
       onError={showApiError}
       onSessionExpired={notifySessionExpired}
       redirect={replaceLocation}
-      sessionExpiryController={purpleSessionExpiryController}
+      sessionExpiryController={sessionExpiryController}
     >
       {children}
     </SharedAppQueryProvider>
