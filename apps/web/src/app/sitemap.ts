@@ -3,6 +3,8 @@ import { locales } from '@/i18n';
 import { getSiteUrl } from '@/lib/site-url';
 import { dictionary } from './_components/ark-catalog/dictionary';
 
+export const dynamic = 'force-static';
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const siteUrl = getSiteUrl();
   const urls: MetadataRoute.Sitemap = [];

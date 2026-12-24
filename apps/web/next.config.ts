@@ -6,6 +6,8 @@ const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');
 
 export default function nextConfig(phase: string): NextConfig {
   return withNextIntl({
+    output: 'export',
+    images: { unoptimized: true },
     distDir: phase === PHASE_DEVELOPMENT_SERVER ? '.next-dev' : '.next',
     webpack(config, { dev, isServer }) {
       const split = config.optimization?.splitChunks;
