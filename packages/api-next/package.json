@@ -1,0 +1,62 @@
+{
+  "name": "@repo/api-next",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "scripts": {
+    "lint": "eslint src --max-warnings=0",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "import": "./src/index.ts"
+    },
+    "./cookie": {
+      "types": "./src/cookie.ts",
+      "import": "./src/cookie.ts"
+    },
+    "./csrf": {
+      "types": "./src/csrf.ts",
+      "import": "./src/csrf.ts"
+    },
+    "./handlers": {
+      "types": "./src/handlers.ts",
+      "import": "./src/handlers.ts"
+    },
+    "./headers": {
+      "types": "./src/headers.ts",
+      "import": "./src/headers.ts"
+    },
+    "./response": {
+      "types": "./src/response.ts",
+      "import": "./src/response.ts"
+    },
+    "./public-body": {
+      "types": "./src/public-body.ts",
+      "import": "./src/public-body.ts"
+    },
+    "./rate-limit": {
+      "types": "./src/rate-limit.ts",
+      "import": "./src/rate-limit.ts"
+    },
+    "./rate-limit-identity": {
+      "types": "./src/rate-limit-identity.ts",
+      "import": "./src/rate-limit-identity.ts"
+    }
+  },
+  "dependencies": {
+    "@repo/api-core": "workspace:*"
+  },
+  "peerDependencies": {
+    "next": ">=15.5.0 <17"
+  },
+  "devDependencies": {
+    "@repo/typescript-config": "workspace:*",
+    "next": "15.5.22",
+    "typescript": "5.9.3",
+    "vitest": "4.1.10"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "name": "design-system",
+  "version": "0.0.0",
+  "private": true,
+  "packageManager": "pnpm@10.18.3",
+  "scripts": {
+    "dev": "pnpm catalog:build && pnpm --filter @repo/purple run dev",
+    "build": "pnpm panda:codegen && pnpm catalog:build && pnpm --filter @repo/purple run build",
+    "lint": "pnpm -r --if-present run lint",
+    "typecheck": "pnpm panda:codegen && pnpm -r --if-present run typecheck",
+    "test": "pnpm -r --if-present run test",
+    "panda:codegen": "panda codegen --config ./panda.config.ts",
+    "prepare": "pnpm panda:codegen",
+    "format": "pnpm exec prettier --write .",
+    "format:check": "pnpm exec prettier --check .",
+    "catalog:build": "node scripts/build-catalog.mjs"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "3.3.3",
+    "@next/eslint-plugin-next": "15.5.22",
+    "@pandacss/dev": "1.11.5",
+    "@pandacss/node": "1.11.5",
+    "@repo/panda-preset": "workspace:*",
+    "@typescript-eslint/eslint-plugin": "8.65.0",
+    "@typescript-eslint/parser": "8.65.0",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "eslint": "9.39.5",
+    "eslint-config-next": "15.5.22",
+    "prettier": "3.9.6",
+    "typescript": "5.9.3",
+    "esbuild": "0.25.12"
+  }
+}

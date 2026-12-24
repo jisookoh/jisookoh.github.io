@@ -1,0 +1,79 @@
+{
+  "metadata": {
+    "title": "컴포넌트 디자인 시스템",
+    "description": "재사용 가능한 UI 컴포넌트와 디자인 토큰 카탈로그"
+  },
+  "home": {
+    "eyebrow": "Ark UI 컴포넌트 실험실",
+    "title": "컴포넌트 디자인 시스템",
+    "description": "컴포넌트와 사용 예제를 직접 조작하고 프레임워크별 코드를 복사해 보세요.",
+    "catalogNavigation": "컴포넌트 카테고리",
+    "sections": {
+      "foundations": {
+        "kicker": "01 기초",
+        "title": "기초 토큰과 액션",
+        "description": "의미 기반 색상과 가장 자주 사용하는 표시·액션 컴포넌트의 전체 변형입니다."
+      },
+      "forms": {
+        "kicker": "02 폼",
+        "title": "폼과 입력",
+        "description": "네이티브 폼 동작, 제네릭 컬렉션, 검증 상태와 키보드 입력을 실제로 확인합니다."
+      },
+      "navigation": {
+        "kicker": "03 탐색",
+        "title": "탐색과 펼침",
+        "description": "콘텐츠 사이를 이동하거나 점진적으로 공개하는 컴포넌트의 포커스 흐름을 확인합니다."
+      },
+      "overlays": {
+        "kicker": "04 오버레이",
+        "title": "오버레이와 피드백",
+        "description": "포털, 포커스 관리, Escape 닫기와 라이브 리전이 필요한 레이어 컴포넌트입니다."
+      },
+      "advanced": {
+        "kicker": "05 고급",
+        "title": "데이터와 고급 인터랙션",
+        "description": "트리, 분할 패널, 이미지 조작처럼 상태와 포인터 처리가 복잡한 컴포넌트를 확인합니다."
+      }
+    }
+  },
+  "common": {
+    "tableEmpty": "데이터가 없습니다",
+    "tableSort": "정렬",
+    "tableSortBy": "{column} 기준으로 정렬",
+    "language": "언어",
+    "confirm": "확인",
+    "cancel": "취소",
+    "closeModal": "모달 닫기",
+    "closeToast": "알림 닫기",
+    "toastRegion": "알림",
+    "requestFailed": "요청 실패"
+  },
+  "notFound": {
+    "title": "페이지를 찾을 수 없습니다",
+    "description": "요청하신 페이지를 찾을 수 없습니다.",
+    "backHome": "홈으로 돌아가기"
+  },
+  "errorPage": {
+    "title": "오류가 발생했습니다",
+    "description": "페이지를 불러올 수 없습니다. 다시 시도해 주세요.",
+    "retry": "다시 시도"
+  },
+  "apiErrors": {
+    "requestFailed": "요청을 처리할 수 없습니다. 잠시 후 다시 시도해 주세요.",
+    "network": "네트워크 연결을 확인하고 다시 시도해 주세요.",
+    "badRequest": "요청 내용을 확인해 주세요.",
+    "authRequired": "계속하려면 로그인해 주세요.",
+    "sessionExpired": "세션이 만료되었습니다. 다시 로그인해 주세요.",
+    "forbidden": "이 작업을 수행할 권한이 없습니다.",
+    "notFound": "요청하신 정보를 찾을 수 없습니다.",
+    "timeout": "요청 시간이 초과되었습니다. 다시 시도해 주세요.",
+    "conflict": "현재 상태와 요청이 충돌합니다.",
+    "payloadTooLarge": "전송할 데이터가 너무 큽니다.",
+    "validation": "입력한 정보를 확인해 주세요.",
+    "rateLimited": "요청이 너무 많습니다. 잠시 후 다시 시도해 주세요.",
+    "internal": "서버를 일시적으로 사용할 수 없습니다. 잠시 후 다시 시도해 주세요.",
+    "invalidResponse": "서버 응답이 올바르지 않습니다. 잠시 후 다시 시도해 주세요.",
+    "refreshUnavailable": "지금은 세션을 갱신할 수 없습니다. 잠시 후 다시 시도해 주세요.",
+    "retryUnsafe": "세션이 갱신되었습니다. 작업이 완료되었는지 확인한 후 다시 시도해 주세요."
+  }
+}

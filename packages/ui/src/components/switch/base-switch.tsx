@@ -1,0 +1,10 @@
+'use client';
+import { Switch as ArkSwitch, useSwitch, useSwitchContext } from '@ark-ui/react/switch';
+export const BaseSwitchRoot = ArkSwitch.Root;
+export const BaseSwitchRootProvider = ArkSwitch.RootProvider;
+export const BaseSwitchLabel = ArkSwitch.Label;
+export const BaseSwitchControl = ArkSwitch.Control;
+export const BaseSwitchThumb = ArkSwitch.Thumb;
+export const BaseSwitchHiddenInput = ArkSwitch.HiddenInput;
+export const BaseSwitchContext = ArkSwitch.Context;
+export { useSwitch, useSwitchContext };

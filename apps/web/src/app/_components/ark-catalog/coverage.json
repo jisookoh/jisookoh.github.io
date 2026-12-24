@@ -1,0 +1,741 @@
+{
+  "version": "5.39.3",
+  "componentCount": 52,
+  "exampleCount": 474,
+  "components": [
+    {
+      "id": "accordion",
+      "examples": [
+        "basic",
+        "controlled",
+        "root-provider",
+        "collapsible",
+        "multiple",
+        "horizontal",
+        "lazy-mount",
+        "context",
+        "item-context"
+      ]
+    },
+    {
+      "id": "angle-slider",
+      "examples": [
+        "basic",
+        "controlled",
+        "step"
+      ]
+    },
+    {
+      "id": "avatar",
+      "examples": [
+        "basic",
+        "events",
+        "root-provider"
+      ]
+    },
+    {
+      "id": "carousel",
+      "examples": [
+        "basic",
+        "controlled",
+        "root-provider",
+        "autoplay",
+        "pause-on-hover",
+        "thumbnail-indicator",
+        "vertical",
+        "dynamic-slides",
+        "scroll-to",
+        "slides-per-page",
+        "spacing",
+        "variable-size"
+      ]
+    },
+    {
+      "id": "checkbox",
+      "examples": [
+        "basic",
+        "default-checked",
+        "controlled",
+        "root-provider",
+        "disabled",
+        "indeterminate",
+        "with-field",
+        "with-form",
+        "context",
+        "group",
+        "group-controlled",
+        "group-provider",
+        "group-with-invalid",
+        "group-with-max-selected",
+        "group-with-select-all",
+        "group-with-form",
+        "group-with-fieldset"
+      ]
+    },
+    {
+      "id": "clipboard",
+      "examples": [
+        "basic",
+        "controlled",
+        "root-provider",
+        "context",
+        "copy-status",
+        "timeout",
+        "value-text"
+      ]
+    },
+    {
+      "id": "collapsible",
+      "examples": [
+        "basic",
+        "disabled",
+        "partial-collapse",
+        "nested",
+        "lazy-mount",
+        "root-provider"
+      ]
+    },
+    {
+      "id": "color-picker",
+      "examples": [
+        "basic",
+        "controlled",
+        "open-controlled",
+        "root-provider",
+        "disabled",
+        "inline",
+        "input-only",
+        "slider-only",
+        "swatch-only",
+        "swatches",
+        "value-swatch",
+        "with-field",
+        "form-usage",
+        "inside-dialog"
+      ]
+    },
+    {
+      "id": "combobox",
+      "examples": [
+        "basic",
+        "auto-highlight",
+        "inline-autocomplete",
+        "grouping",
+        "with-field",
+        "context",
+        "root-provider",
+        "links",
+        "rehydrate-value",
+        "highlight-matching-text",
+        "dynamic",
+        "creatable",
+        "multiple",
+        "async-search",
+        "virtualized",
+        "custom-object",
+        "limit-results"
+      ]
+    },
+    {
+      "id": "date-input",
+      "examples": [
+        "basic",
+        "default-value",
+        "controlled",
+        "root-provider",
+        "granularity",
+        "time-only",
+        "range",
+        "min-max",
+        "disabled",
+        "read-only",
+        "invalid",
+        "leading-zeros",
+        "localized",
+        "rtl",
+        "with-clear-button",
+        "with-date-picker"
+      ]
+    },
+    {
+      "id": "date-picker",
+      "examples": [
+        "basic",
+        "default-value",
+        "controlled",
+        "root-provider",
+        "default-view",
+        "month-year-select",
+        "range-selection",
+        "multi-selection",
+        "max-selected-dates",
+        "multiple-months",
+        "presets",
+        "min-max",
+        "unavailable",
+        "locale",
+        "month-picker",
+        "year-picker",
+        "inline",
+        "format-parse",
+        "month-picker-range",
+        "year-picker-range",
+        "select-today",
+        "fixed-weeks",
+        "form",
+        "with-time"
+      ]
+    },
+    {
+      "id": "dialog",
+      "examples": [
+        "basic",
+        "controlled",
+        "root-provider",
+        "alert-dialog",
+        "lazy-mount",
+        "initial-focus",
+        "final-focus",
+        "non-modal",
+        "inside-scroll",
+        "outside-scroll",
+        "context",
+        "open-from-menu",
+        "nested",
+        "multiple-triggers",
+        "confirmation"
+      ]
+    },
+    {
+      "id": "drawer",
+      "examples": [
+        "basic",
+        "swipe-direction",
+        "snap-points",
+        "modal",
+        "controlled",
+        "scrollable",
+        "no-drag-area",
+        "non-draggable",
+        "indent-background",
+        "multiple-triggers",
+        "root-provider"
+      ]
+    },
+    {
+      "id": "editable",
+      "examples": [
+        "basic",
+        "controlled",
+        "root-provider",
+        "context",
+        "controls",
+        "textarea",
+        "with-field"
+      ]
+    },
+    {
+      "id": "field",
+      "examples": [
+        "input",
+        "textarea",
+        "textarea-autoresize",
+        "select",
+        "with-field",
+        "root-provider",
+        "custom-control"
+      ]
+    },
+    {
+      "id": "fieldset",
+      "examples": [
+        "basic",
+        "with-field",
+        "with-checkbox",
+        "root-provider",
+        "phone-input"
+      ]
+    },
+    {
+      "id": "file-upload",
+      "examples": [
+        "basic",
+        "initial-files",
+        "clear-trigger",
+        "dropzone",
+        "directory-upload",
+        "accepted-file-types",
+        "error-handling",
+        "transform-files",
+        "with-field",
+        "root-provider",
+        "pasting-files",
+        "media-capture",
+        "rejected-files"
+      ]
+    },
+    {
+      "id": "floating-panel",
+      "examples": [
+        "basic",
+        "controlled-size",
+        "controlled-position",
+        "anchor-position",
+        "controlled-open",
+        "lazy-mount",
+        "context"
+      ]
+    },
+    {
+      "id": "image-cropper",
+      "examples": [
+        "basic",
+        "aspect-ratio",
+        "circle",
+        "initial-crop",
+        "controlled-zoom",
+        "zoom-limits",
+        "rotation",
+        "flip",
+        "min-max-size",
+        "fixed",
+        "crop-preview",
+        "reset",
+        "events",
+        "context",
+        "root-provider"
+      ]
+    },
+    {
+      "id": "hover-card",
+      "examples": [
+        "basic",
+        "controlled",
+        "root-provider",
+        "delay",
+        "positioning",
+        "context",
+        "multiple-triggers"
+      ]
+    },
+    {
+      "id": "listbox",
+      "examples": [
+        "basic",
+        "controlled",
+        "root-provider",
+        "disabled-item",
+        "multiple",
+        "group",
+        "extended-select",
+        "horizontal",
+        "grid",
+        "filtering",
+        "select-all",
+        "value-text"
+      ]
+    },
+    {
+      "id": "marquee",
+      "examples": [
+        "basic",
+        "auto-fill",
+        "reverse",
+        "vertical",
+        "speed",
+        "pause-on-interaction",
+        "programmatic-control",
+        "finite-loops",
+        "with-edges"
+      ]
+    },
+    {
+      "id": "menu",
+      "examples": [
+        "basic",
+        "controlled",
+        "root-provider",
+        "group",
+        "links",
+        "checkbox-items",
+        "radio-items",
+        "context",
+        "nested",
+        "menu-in-dialog",
+        "menu-item-dialog",
+        "multiple-triggers"
+      ]
+    },
+    {
+      "id": "navigation-menu",
+      "examples": [
+        "basic",
+        "viewport",
+        "current-link",
+        "vertical",
+        "indicator",
+        "controlled",
+        "root-provider",
+        "context"
+      ]
+    },
+    {
+      "id": "number-input",
+      "examples": [
+        "basic",
+        "min-max",
+        "fraction-digits",
+        "scrubber",
+        "mouse-wheel",
+        "formatting",
+        "with-field",
+        "root-provider"
+      ]
+    },
+    {
+      "id": "pagination",
+      "examples": [
+        "basic",
+        "controlled",
+        "root-provider",
+        "customized",
+        "context",
+        "data-slicing",
+        "page-range",
+        "page-size-control",
+        "link"
+      ]
+    },
+    {
+      "id": "password-input",
+      "examples": [
+        "basic",
+        "autocomplete",
+        "controlled-visibility",
+        "root-provider",
+        "with-field",
+        "ignore-password-manager",
+        "strength-meter",
+        "with-validation"
+      ]
+    },
+    {
+      "id": "pin-input",
+      "examples": [
+        "basic",
+        "custom-placeholder",
+        "blur-on-complete",
+        "otp-mode",
+        "mask",
+        "with-field",
+        "root-provider"
+      ]
+    },
+    {
+      "id": "popover",
+      "examples": [
+        "basic",
+        "controlled",
+        "root-provider",
+        "arrow",
+        "positioning",
+        "close-behavior",
+        "modal",
+        "anchor",
+        "same-width",
+        "with-dialog",
+        "nested",
+        "multiple-triggers"
+      ]
+    },
+    {
+      "id": "progress-circular",
+      "examples": [
+        "basic",
+        "min-max",
+        "indeterminate",
+        "with-label",
+        "root-provider"
+      ]
+    },
+    {
+      "id": "progress-linear",
+      "examples": [
+        "basic",
+        "min-max",
+        "indeterminate",
+        "value-text",
+        "vertical",
+        "root-provider"
+      ]
+    },
+    {
+      "id": "qr-code",
+      "examples": [
+        "basic",
+        "overlay",
+        "error-correction",
+        "root-provider",
+        "download"
+      ]
+    },
+    {
+      "id": "radio-group",
+      "examples": [
+        "basic",
+        "initial-value",
+        "controlled",
+        "root-provider",
+        "disabled"
+      ]
+    },
+    {
+      "id": "rating-group",
+      "examples": [
+        "basic",
+        "controlled",
+        "root-provider",
+        "with-field",
+        "half-star",
+        "form-usage",
+        "disabled"
+      ]
+    },
+    {
+      "id": "scroll-area",
+      "examples": [
+        "basic",
+        "horizontal",
+        "both-directions",
+        "nested"
+      ]
+    },
+    {
+      "id": "segment-group",
+      "examples": [
+        "basic",
+        "controlled",
+        "root-provider",
+        "disabled"
+      ]
+    },
+    {
+      "id": "select",
+      "examples": [
+        "basic",
+        "controlled",
+        "root-provider",
+        "multiple",
+        "grouping",
+        "with-field",
+        "form-library",
+        "async",
+        "lazy-mount",
+        "select-on-highlight",
+        "max-selected",
+        "select-all",
+        "overflow"
+      ]
+    },
+    {
+      "id": "signature-pad",
+      "examples": [
+        "basic",
+        "controlled",
+        "image-preview",
+        "with-field",
+        "root-provider"
+      ]
+    },
+    {
+      "id": "slider",
+      "examples": [
+        "basic",
+        "range",
+        "with-marks",
+        "min-max",
+        "step",
+        "on-event",
+        "vertical",
+        "center-origin",
+        "root-provider",
+        "dragging-indicator",
+        "thumb-overlap",
+        "thumb-collision"
+      ]
+    },
+    {
+      "id": "splitter",
+      "examples": [
+        "basic",
+        "context",
+        "vertical",
+        "collapsible",
+        "multiple-panels",
+        "root-provider",
+        "resize-indicator",
+        "dynamic-collapsible",
+        "nested"
+      ]
+    },
+    {
+      "id": "steps",
+      "examples": [
+        "basic",
+        "controlled",
+        "root-provider",
+        "vertical"
+      ]
+    },
+    {
+      "id": "switch",
+      "examples": [
+        "basic",
+        "controlled",
+        "root-provider",
+        "with-field",
+        "context"
+      ]
+    },
+    {
+      "id": "tabs",
+      "examples": [
+        "basic",
+        "controlled",
+        "root-provider",
+        "indicator",
+        "disabled-tab",
+        "vertical",
+        "lazy-mount",
+        "manual-activation",
+        "links"
+      ]
+    },
+    {
+      "id": "tags-input",
+      "examples": [
+        "basic",
+        "controlled",
+        "controlled-input-value",
+        "root-provider",
+        "with-field",
+        "max-with-overflow",
+        "delimiter",
+        "disabled",
+        "invalid",
+        "max-tag-length",
+        "readonly",
+        "validation",
+        "blur-behavior",
+        "paste-behavior",
+        "disabled-editing",
+        "programmatic-control",
+        "sanitize-value",
+        "with-combobox"
+      ]
+    },
+    {
+      "id": "timer",
+      "examples": [
+        "basic",
+        "countdown",
+        "interval",
+        "events",
+        "pomodoro",
+        "root-provider"
+      ]
+    },
+    {
+      "id": "toc",
+      "examples": [
+        "basic",
+        "nested",
+        "root-provider",
+        "with-collapsible",
+        "with-hover",
+        "with-indicator",
+        "with-rail",
+        "with-tree-view"
+      ]
+    },
+    {
+      "id": "toast",
+      "examples": [
+        "basic",
+        "types",
+        "promise-toast",
+        "update",
+        "action",
+        "duration",
+        "max-toasts",
+        "placement"
+      ]
+    },
+    {
+      "id": "toggle",
+      "examples": [
+        "basic",
+        "controlled",
+        "disabled",
+        "indicator"
+      ]
+    },
+    {
+      "id": "toggle-group",
+      "examples": [
+        "basic",
+        "controlled",
+        "root-provider",
+        "multiple",
+        "with-tooltip"
+      ]
+    },
+    {
+      "id": "tooltip",
+      "examples": [
+        "basic",
+        "controlled",
+        "root-provider",
+        "arrow",
+        "delay",
+        "positioning",
+        "context",
+        "within-fixed",
+        "multiple-triggers"
+      ]
+    },
+    {
+      "id": "tour",
+      "examples": [
+        "basic",
+        "mixed-types",
+        "progress-bar",
+        "skip-tour",
+        "keyboard-navigation",
+        "events",
+        "wait-for-click",
+        "wait-for-input",
+        "wait-for-element",
+        "async-step"
+      ]
+    },
+    {
+      "id": "tree-view",
+      "examples": [
+        "basic",
+        "controlled-expanded",
+        "controlled-selected",
+        "root-provider",
+        "async-loading",
+        "lazy-mount",
+        "filtering",
+        "links",
+        "virtualized",
+        "checkbox-tree",
+        "expand-collapse-all",
+        "mutation",
+        "rename-node"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,209 @@
+{
+  "errors": {
+    "2041": {
+      "CERT_NUM": "验证码不匹配。",
+      "STAKING_KYC_REQUIRED": "KYC审核通过后即可申请。",
+      "TICKET_INSUFFICIENT_BALANCE": "USDT余额不足。"
+    },
+    "2042": {
+      "ADVERTISEMENT_STATUS": "该状态无法更改。",
+      "ADVERTISEMENT_ORDER_STATUS": "该状态无法更改。",
+      "ADVERTISEMENT_ORDER": "该广告状态无法更改。请联系管理员。",
+      "YOU_CANNOT_TRANSACT_WITH_ADVERTISEMENTS_THAT_YOU_HAVE_POSTED": "无法与自己发布的广告进行交易。",
+      "CERT_EMAIL_NO": "这不是用户的验证识别号。",
+      "UNABLE_TO_FINISH_THE_ADVERTISEMENT_BECAUSE_THERE_ARE_TRANSACTIONS_IN_PROGRESS": "由于有进行中的交易，无法完成广告。",
+      "THIS_IS_NOT_AN_APPROPRIATE_QUANTITY_PLEASE_CHECK_AGAIN": "数量不合适，请重新确认。",
+      "ADVERTISEMENT_PRICE": "获取币种信息失败，请稍后再试。",
+      "ID": "请输入ID。",
+      "THE_MERCHANT_HAS_INSUFFICIENT_QUANTITY": "持有数量不足。",
+      "MEMBER_USDP_QUANTITY": "持有数量不足。",
+      "KYC_STATUS": "该状态无法更改。",
+      "CERT_NUM": "验证码不匹配。",
+      "THE_ADVERTISEMENT_MINIMUM_QUANTITY_MIN_LIMIT_OF_AN_ORDER_CANNOT_BE_LESS_THAN_10": "广告订单的最小数量（最低限额）不能小于10。",
+      "THE_ADVERTISEMENT_MAXIMUM_QUANTITY_MAX_LIMIT_OF_AN_ORDER_CANNOT_BE_LESS_THAN_MINIMUM_QUANTITY_MIN_LIMIT": "广告订单的最大数量（最高限额）不能小于最小数量（最低限额）。",
+      "THE_ADVERTISEMENT_MAXIMUM_QUANTITY_MAX_LIMIT_OF_AN_ORDER_CANNOT_BE_LESS_THAN_10": "广告订单的最大数量（最高限额）不能小于10。",
+      "FILE_TYPES_THAT_CAN_T_BE_UPLOADED_ONLY_PNG_JPEG_AND_JPG_ARE_ALLOWED": "不支持的文件格式。仅允许PNG、JPEG和JPG。",
+      "NOT_ADMIN": "需要管理员权限。",
+      "INVALID_WALLET": "钱包地址无效。",
+      "INVALID_SYMBOL": "钱包地址无效。",
+      "LEVEL_AMOUNT": "已超过当前等级的交易限额。请联系管理员。",
+      "OTP_CERT_NUM": "OTP验证码不匹配。",
+      "INVALID_TRANSACTION": "无效的交易。",
+      "REFERRAL_LINK_INACTIVE": "该代码已过期，请重新确认注册代码。",
+      "ALIAS": "请输入 3 到 29 个字符的注册代码。"
+    },
+    "2043": {
+      "MEMBER": "该邮箱已存在。",
+      "KYC": "已存在正在进行或已注册的KYC。",
+      "AGENT": "该推荐人已注册。",
+      "BINANCE_UID": "该UID已存在。",
+      "ALIAS": "该代码已存在。"
+    },
+    "2044": {
+      "ADMIN": "需要管理员权限。",
+      "UID": "该UID不存在。",
+      "UID_NOT_FOUND": "找不到UID。",
+      "ADMIN_MEMBER": "该管理员不存在。",
+      "BLOCK_IP_HISTORY": "不存在该IP封禁记录。",
+      "BLOCK_MEMBER": "该被封禁用户不存在。",
+      "BLOCK_MEMBER_HISTORY": "不存在该用户的封禁记录。",
+      "BUYER_MEMBER": "买家不是现有会员。请联系管理员。",
+      "SELLER_MEMBER": "卖家不是现有会员。请联系管理员。",
+      "ADVERTISEMENT": "该广告不存在。",
+      "ADVERTISEMENT_ORDER": "该订单不存在。",
+      "MEMBER": "该会员不存在。",
+      "NO_MESSAGE_FOUND": "该消息不存在。",
+      "MEMBER_EMAIL": "需要注册邮箱。",
+      "CERT_MOBILE_NO": "用户的验证识别号不存在。",
+      "CERT_EMAIL_NO": "用户的验证识别号不存在。",
+      "KYC": "KYC信息不存在。",
+      "BINANCE_UID": "请输入Binance UID。",
+      "REFERRAL_TREE": "Binance UID不存在。",
+      "KYC_ATTACH": "请上传文件。",
+      "APPLY": "商户申请信息不存在。",
+      "AGENT": "推荐码不存在。",
+      "USDC_WALLET": "该钱包地址不存在。",
+      "SYSTEM_WALLET": "钱包信息不存在。请联系管理员。",
+      "ERROR_OCCURRED_WHILE_SENDING_SMS": "消息发送失败。请联系管理员。",
+      "BINANCE_REFERRAL_RATE": "该会员不存在。",
+      "REFERRAL_LINK": "该代码不存在。",
+      "VIRTUAL_ACCOUNT": "该虚拟账户不存在。"
+    },
+    "2045": {
+      "CERT_EMAIL_NO": "这不是用户的验证识别号。",
+      "CERT_MOBILE_NO": "这不是用户的验证识别号。",
+      "CERT_NUM": "无效的验证码。",
+      "NEW_PASSWORD_CONF_PASSWORD": "新密码与确认密码不一致。",
+      "PASSWORD_PRE_PASSWORD": "密码不匹配。",
+      "EMAIL": "这不是用户的邮箱地址。"
+    },
+    "2046": {
+      "ORDER_TO_00_03AM": "韩国时间00:00~03:00为结算时间，服务不可用。"
+    },
+    "2047": {
+      "NO_USED_COIN_INFO_API": "获取币种信息失败。"
+    },
+    "4000": {
+      "INVALID_WALLET_ADDRESS": "钱包地址无效。",
+      "TOO_MANY_REQUESTS_OF_PUBLISH_ADVERTISEMENT": "发布广告请求过多。"
+    },
+    "4001": {
+      "MISSING_REQUIRED_PARAMETER": "请求的信息不足或不正确。"
+    },
+    "4002": {
+      "ONLY_JPG_JPEG_AND_PNG_IMAGES_ARE_ALLOWED": "仅允许jpg、jpeg和png图片。",
+      "PARTIALLY_FULFILLED": "部分票券已被转送或使用。请通过单张取消处理。"
+    },
+    "4011": {
+      "MISSING_ACCESS_TOKEN": "会话已过期，请重新登录。"
+    },
+    "4013": {
+      "EXPIRED_AUTH_TOKEN": "令牌已过期。"
+    },
+    "4014": {
+      "FAILED_LOGIN": "账号或密码不匹配。",
+      "INVALID_ID_OR_PASSWORD": "账号或密码不匹配。"
+    },
+    "4017": {
+      "EXPIRED_REFRESH_TOKEN": "令牌已过期。"
+    },
+    "4018": {
+      "INVALID_REFRESH_TOKEN": "无效的令牌。"
+    },
+    "4031": {
+      "BLOCK_IP_OR_ACCOUNT": "该IP或账户已被封禁。",
+      "NEED_TO_ROLE_ADMIN": "需要最高管理员权限。",
+      "NEED_TO_ROLE_MANAGER": "需要管理员权限。",
+      "NEED_TO_KYC_APPROVAL": "需要KYC批准。",
+      "THE_ACCOUNT_IS_INACCESSIBLE_IT_HAS_BEEN_DELETED_BY_AN_ADMINISTRATOR": "该账户无法访问，已被管理员删除。",
+      "THE_USER_IS_NOT_A_RECIPIENT_OF_THIS_MESSAGE": "该用户不是此消息的接收者。",
+      "ACCESS_NOT_ALLOWED_FROM_THIS_IP_ADDRESS": "不允许从该IP地址访问。",
+      "TICKET_NOT_OWNED": "这不是您本人拥有的门票。"
+    },
+    "4042": {
+      "NOT_FOUND": "路径无效。",
+      "BINANCE_REFERRAL_RATE": "该会员不存在。"
+    },
+    "4051": {},
+    "4091": {
+      "WALLET_ADDRESS_ALREADY_REGISTERED": "该钱包地址已注册。",
+      "ALREADY_REGISTERED_PHONE_NUMBER": "该号码已注册。",
+      "GAME_MONEY_INSUFFICIENT": "可扣除的游戏币不足。"
+    },
+    "4092": {
+      "BINANCE_REFERRAL_RATE": "该会员已存在。",
+      "WALLET_LIMIT_EXCEEDED": "已超过钱包最大数量。请联系管理员。"
+    },
+    "4200": {
+      "UNEXPECTED_EXCEPTION": "发生系统错误。"
+    },
+    "5000": {
+      "CREATEBANNER_API_CALL_HAS_FAILED_DUE_TO_AN_UPLOAD_FAILURE": "保存图片失败。",
+      "CREATENOTICE_API_CALL_HAS_FAILED_DUE_TO_AN_UPLOAD_FAILURE": "保存文件失败。",
+      "CREATEPOPUP_API_CALL_HAS_FAILED_DUE_TO_AN_UPLOAD_FAILURE": "保存图片失败。",
+      "FAILED_TO_CREATEBANNER": "发生系统错误。",
+      "FAILED_TO_CREATENOTICE": "发生系统错误。",
+      "FAILED_TO_CREATEPOPUP": "发生系统错误。",
+      "FAILED_TO_DELETENOTICE": "发生系统错误。",
+      "FAILED_TO_INSERTBLOCKIP": "发生系统错误。",
+      "FAILED_TO_INSERTBLOCKMEMBER": "发生系统错误。",
+      "FAILED_TO_LOAD_CANCELCHARGE": "发生系统错误。",
+      "FAILED_TO_LOAD_CANCELCHARGETOADMIN": "发生系统错误。",
+      "FAILED_TO_LOAD_CANCELPACKAGE": "发生系统错误。",
+      "FAILED_TO_LOAD_CHARGELIST": "发生系统错误。",
+      "FAILED_TO_LOAD_CHARGELISTTOADMIN": "发生系统错误。",
+      "FAILED_TO_LOAD_CHARGESTATISTIC": "发生系统错误。",
+      "FAILED_TO_LOAD_CHECKOTP": "发生系统错误。",
+      "FAILED_TO_LOAD_CONFIRMCHARGE": "发生系统错误。",
+      "FAILED_TO_LOAD_CONFIRMEXCHANGE": "发生系统错误。",
+      "FAILED_TO_LOAD_CONFIRMWITHDRAWAL": "发生系统错误。",
+      "FAILED_TO_LOAD_CREATEOTP": "发生系统错误。",
+      "FAILED_TO_LOAD_GETCHARGEINFO": "发生系统错误。",
+      "FAILED_TO_LOAD_GETCOININFO": "发生系统错误。",
+      "FAILED_TO_LOAD_GETEXCHANGEINFO": "发生系统错误。",
+      "FAILED_TO_LOAD_GETEXCHANGELIST": "发生系统错误。",
+      "FAILED_TO_LOAD_GETEXCHANGELISTTOADMIN": "发生系统错误。",
+      "FAILED_TO_LOAD_GETLASTBANNER": "发生系统错误。",
+      "FAILED_TO_LOAD_GETLASTPOPUP": "发生系统错误。",
+      "FAILED_TO_LOAD_GETNOTICEDETAIL": "发生系统错误。",
+      "FAILED_TO_LOAD_GETTERMINATELIST": "发生系统错误。",
+      "FAILED_TO_LOAD_GETTERMINATEPACKAGEINFO": "发生系统错误。",
+      "FAILED_TO_LOAD_GETWITHDRAWALLISTTOADMIN": "发生系统错误。",
+      "FAILED_TO_LOAD_INSERTIP": "发生系统错误。",
+      "FAILED_TO_LOAD_LINE_SALES_LIST": "发生系统错误。",
+      "FAILED_TO_LOAD_LISTBLOCKHISTORY": "发生系统错误。",
+      "FAILED_TO_LOAD_LISTBLOCKIPHISTORY": "发生系统错误。",
+      "FAILED_TO_LOAD_LISTIPHISTORY": "发生系统错误。",
+      "FAILED_TO_LOAD_MEMBERINFO": "发生系统错误。",
+      "FAILED_TO_LOAD_NOTICEINFO": "发生系统错误。",
+      "FAILED_TO_LOAD_ORDERCHARGE": "发生系统错误。",
+      "FAILED_TO_LOAD_ORDEREXCHANGE": "发生系统错误。",
+      "FAILED_TO_LOAD_ORDERPACKAGE": "发生系统错误。",
+      "FAILED_TO_LOAD_ORDERWITHDRAWAL": "发生系统错误。",
+      "FAILED_TO_LOAD_PACKAGELIST": "发生系统错误。",
+      "FAILED_TO_LOAD_PACKAGELISTTOADMIN": "发生系统错误。",
+      "FAILED_TO_LOAD_PACKAGESTATISTIC": "发生系统错误。",
+      "FAILED_TO_LOAD_POINTINFO": "发生系统错误。",
+      "FAILED_TO_LOAD_POINTLIST": "发生系统错误。",
+      "FAILED_TO_LOAD_SENDCERTMAIL": "发生系统错误。",
+      "FAILED_TO_LOAD_SETISAPPROVETOADMIN": "发生系统错误。",
+      "FAILED_TO_LOAD_SETPOINT": "发生系统错误。",
+      "FAILED_TO_LOAD_SETTXHSAH": "发生系统错误。",
+      "FAILED_TO_LOAD_TERMINATECANCELTOADMIN": "发生系统错误。",
+      "FAILED_TO_LOAD_TERMINATEPACKAGE": "发生系统错误。",
+      "FAILED_TO_LOAD_WITHDRAWALLIST": "发生系统错误。",
+      "FAILED_TO_SETACTIVEPOPUP": "发生系统错误。",
+      "FAILED_TO_UNBLOCKIP": "发生系统错误。",
+      "FAILED_TO_UNBLOCKMEMBER": "发生系统错误。",
+      "FAILED_TO_UPDATENOTICE": "发生系统错误。",
+      "INTERNAL_SERVER_ERROR": "发生系统错误。",
+      "FAILED_TO_LOAD_GET_ADVERTISEMENT": "发生系统错误。",
+      "FAILED_TO_LOAD_GET_MAIN_BOARD_INFO": "发生系统错误。",
+      "LOGIN_FAILED": "发生系统错误。",
+      "NO_EXIST_MEMBER": "用户不存在。",
+      "THERE_WAS_A_PROBLEM_WITH_TOKEN_VALIDATION": "发生系统错误。",
+      "UPDATENOTICE_API_CALL_HAS_FAILED_DUE_TO_AN_UPLOAD_FAILURE": "保存失败。",
+      "ERROR_OCCURRED_WHILE_SENDING_SMS": "消息发送失败。请联系管理员。"
+    }
+  }
+}

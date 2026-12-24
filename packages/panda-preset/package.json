@@ -1,0 +1,22 @@
+{
+  "name": "@repo/panda-preset",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "scripts": {
+    "lint": "eslint src --max-warnings=0",
+    "typecheck": "tsc --noEmit"
+  },
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "import": "./src/index.ts"
+    }
+  },
+  "devDependencies": {
+    "@pandacss/dev": "1.11.5",
+    "@repo/typescript-config": "workspace:*",
+    "typescript": "5.9.3"
+  }
+}

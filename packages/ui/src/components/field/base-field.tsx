@@ -1,0 +1,14 @@
+'use client';
+import { Field as ArkField, useField, useFieldContext } from '@ark-ui/react/field';
+export const BaseFieldRoot = ArkField.Root;
+export const BaseFieldRootProvider = ArkField.RootProvider;
+export const BaseFieldItem = ArkField.Item;
+export const BaseFieldLabel = ArkField.Label;
+export const BaseFieldRequiredIndicator = ArkField.RequiredIndicator;
+export const BaseFieldInput = ArkField.Input;
+export const BaseFieldTextarea = ArkField.Textarea;
+export const BaseFieldSelect = ArkField.Select;
+export const BaseFieldHelperText = ArkField.HelperText;
+export const BaseFieldErrorText = ArkField.ErrorText;
+export const BaseFieldContext = ArkField.Context;
+export { useField, useFieldContext };

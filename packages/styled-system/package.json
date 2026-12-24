@@ -1,0 +1,39 @@
+{
+  "name": "@repo/styled-system",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    "./types": {
+      "types": "./generated/types/index.d.ts"
+    },
+    "./css": {
+      "types": "./generated/css/index.d.ts",
+      "import": "./generated/css/index.mjs"
+    },
+    "./jsx": {
+      "types": "./generated/jsx/index.d.ts",
+      "import": "./generated/jsx/index.mjs"
+    },
+    "./patterns": {
+      "types": "./generated/patterns/index.d.ts",
+      "import": "./generated/patterns/index.mjs"
+    },
+    "./recipes": {
+      "types": "./generated/recipes/index.d.ts",
+      "import": "./generated/recipes/index.mjs"
+    },
+    "./tokens": {
+      "types": "./generated/tokens/index.d.ts",
+      "import": "./generated/tokens/index.mjs"
+    },
+    "./themes": {
+      "types": "./generated/themes/index.d.ts",
+      "import": "./generated/themes/index.mjs"
+    }
+  },
+  "devDependencies": {
+    "@repo/typescript-config": "workspace:*"
+  }
+}

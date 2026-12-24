@@ -1,0 +1,126 @@
+import { defineSlotRecipe } from '@pandacss/dev';
+
+import { controlFontSize, controlHeight, controlPaddingX } from '../shared/control-size';
+import {
+  disabledControlStyles,
+  disabledSelector,
+  invalidSelector,
+  invalidSurfaceStyles,
+  readOnlySelector,
+} from '../shared/state-styles';
+
+export const listboxSlotRecipe = defineSlotRecipe({
+  className: 'listbox',
+  slots: [
+    'root',
+    'label',
+    'input',
+    'content',
+    'valueText',
+    'itemGroup',
+    'itemGroupLabel',
+    'item',
+    'itemText',
+    'itemIndicator',
+    'empty',
+  ],
+  base: {
+    root: {
+      color: 'text',
+      display: 'grid',
+      gap: '2',
+      minW: '0',
+      [invalidSelector]: invalidSurfaceStyles,
+    },
+    label: { fontSize: 'sm', fontWeight: 'medium' },
+    input: {
+      bg: 'surface',
+      borderColor: 'border',
+      borderRadius: 'md',
+      borderStyle: 'solid',
+      borderWidth: '1px',
+      color: 'text',
+      outline: 'none',
+      _focusVisible: { boxShadow: 'focus' },
+      [disabledSelector]: disabledControlStyles,
+      [readOnlySelector]: { borderStyle: 'dashed', cursor: 'default' },
+    },
+    content: {
+      bg: 'surface',
+      borderColor: 'border',
+      borderRadius: 'lg',
+      borderStyle: 'solid',
+      borderWidth: '1px',
+      maxH: '20rem',
+      minW: '12rem',
+      outline: 'none',
+      overflowY: 'auto',
+      overscrollBehavior: 'contain',
+      p: '1',
+      _focusVisible: { boxShadow: 'focus' },
+      [disabledSelector]: disabledControlStyles,
+    },
+    valueText: { color: 'mutedText', fontSize: 'sm' },
+    itemGroup: { display: 'grid', gap: '1' },
+    itemGroupLabel: {
+      color: 'mutedText',
+      fontSize: 'xs',
+      fontWeight: 'semibold',
+      px: '3',
+      py: '2',
+    },
+    item: {
+      alignItems: 'center',
+      borderRadius: 'md',
+      cursor: 'pointer',
+      display: 'flex',
+      gap: '2',
+      justifyContent: 'space-between',
+      minH: '11',
+      outline: 'none',
+      px: '3',
+      transitionDuration: 'fast',
+      transitionProperty: 'background-color, color, box-shadow',
+      '&[data-highlighted]': {
+        bg: 'subtleSurface',
+      },
+      '&[data-selected]': { color: 'interactive', fontWeight: 'semibold' },
+      _focusVisible: { boxShadow: 'focus' },
+      [disabledSelector]: disabledControlStyles,
+      _motionReduce: { transitionDuration: 'instant', scrollBehavior: 'auto' },
+    },
+    itemText: { minW: '0' },
+    itemIndicator: {
+      color: 'interactive',
+      display: 'inline-flex',
+      '& svg': { height: '4', width: '4' },
+    },
+    empty: { color: 'mutedText', fontSize: 'sm', px: '3', py: '4', textAlign: 'center' },
+  },
+  variants: {
+    size: {
+      sm: {
+        content: { fontSize: 'sm' },
+        input: { fontSize: controlFontSize.sm, minH: controlHeight.sm, px: controlPaddingX.sm },
+        item: { minH: '10' },
+      },
+      md: {
+        content: { fontSize: 'sm' },
+        input: { fontSize: controlFontSize.md, minH: controlHeight.md, px: controlPaddingX.md },
+      },
+      lg: {
+        content: { fontSize: 'md' },
+        input: { fontSize: controlFontSize.lg, minH: controlHeight.lg, px: controlPaddingX.lg },
+        item: { minH: '12' },
+      },
+    },
+    variant: {
+      outline: {},
+      subtle: {
+        content: { bg: 'subtleSurface', borderColor: '[transparent]' },
+        input: { bg: 'subtleSurface', borderColor: '[transparent]' },
+      },
+    },
+  },
+  defaultVariants: { size: 'md', variant: 'outline' },
+});

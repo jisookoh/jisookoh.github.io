@@ -1,0 +1,10 @@
+'use client';
+import { Marquee as ArkMarquee, useMarquee, useMarqueeContext } from '@ark-ui/react/marquee';
+export const BaseMarqueeRoot = ArkMarquee.Root;
+export const BaseMarqueeRootProvider = ArkMarquee.RootProvider;
+export const BaseMarqueeViewport = ArkMarquee.Viewport;
+export const BaseMarqueeContent = ArkMarquee.Content;
+export const BaseMarqueeItem = ArkMarquee.Item;
+export const BaseMarqueeEdge = ArkMarquee.Edge;
+export const BaseMarqueeContext = ArkMarquee.Context;
+export { useMarquee, useMarqueeContext };

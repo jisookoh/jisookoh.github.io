@@ -1,0 +1,79 @@
+{
+  "metadata": {
+    "title": "组件设计系统",
+    "description": "可复用 UI 组件与设计令牌目录"
+  },
+  "home": {
+    "eyebrow": "Ark UI Component Lab",
+    "title": "组件设计系统",
+    "description": "体验 Ark UI 官方文档中的全部 52 个组件和 474 个功能示例。搜索组件或功能，并使用 Tab 与方向键验证键盘交互。",
+    "catalogNavigation": "组件分类",
+    "sections": {
+      "foundations": {
+        "kicker": "01 Foundations",
+        "title": "基础与操作",
+        "description": "展示语义颜色以及最常用展示和操作组件的完整变体。"
+      },
+      "forms": {
+        "kicker": "02 Forms",
+        "title": "表单与输入",
+        "description": "验证原生表单行为、泛型集合、校验状态和键盘输入。"
+      },
+      "navigation": {
+        "kicker": "03 Navigation",
+        "title": "导航与展开",
+        "description": "检查用于内容跳转或渐进展开组件的焦点流程。"
+      },
+      "overlays": {
+        "kicker": "04 Overlays",
+        "title": "浮层与反馈",
+        "description": "依赖 Portal、焦点管理、Escape 关闭和实时区域的浮层组件。"
+      },
+      "advanced": {
+        "kicker": "05 Advanced",
+        "title": "数据与高级交互",
+        "description": "验证树、分栏面板和图像工具等复杂状态与指针交互组件。"
+      }
+    }
+  },
+  "common": {
+    "tableEmpty": "暂无数据",
+    "tableSort": "排序",
+    "tableSortBy": "按{column}排序",
+    "language": "语言",
+    "confirm": "确认",
+    "cancel": "取消",
+    "closeModal": "关闭对话框",
+    "closeToast": "关闭通知",
+    "toastRegion": "通知",
+    "requestFailed": "请求失败"
+  },
+  "notFound": {
+    "title": "页面未找到",
+    "description": "找不到您请求的页面。",
+    "backHome": "返回首页"
+  },
+  "errorPage": {
+    "title": "出现错误",
+    "description": "无法加载页面，请重试。",
+    "retry": "重试"
+  },
+  "apiErrors": {
+    "requestFailed": "无法处理您的请求，请稍后重试。",
+    "network": "请检查网络连接后重试。",
+    "badRequest": "请检查请求内容。",
+    "authRequired": "请登录后继续。",
+    "sessionExpired": "登录会话已过期，请重新登录。",
+    "forbidden": "您无权执行此操作。",
+    "notFound": "找不到您请求的信息。",
+    "timeout": "请求超时，请重试。",
+    "conflict": "请求与当前状态冲突。",
+    "payloadTooLarge": "发送的数据过大。",
+    "validation": "请检查您输入的信息。",
+    "rateLimited": "请求过于频繁，请稍后重试。",
+    "internal": "服务器暂时不可用，请稍后重试。",
+    "invalidResponse": "服务器返回了无效响应，请稍后重试。",
+    "refreshUnavailable": "暂时无法刷新登录会话，请稍后重试。",
+    "retryUnsafe": "登录会话已刷新，请先确认操作是否已完成，再决定是否重试。"
+  }
+}

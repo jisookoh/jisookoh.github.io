@@ -1,0 +1,16 @@
+node_modules/
+.DS_Store
+.pnpm-store/
+.next/
+.next-dev/
+coverage/
+dist/
+*.tsbuildinfo
+apps/*/next-env.d.ts
+packages/styled-system/generated/
+.env
+.env.local
+apps/*/.env.production
+.claude
+
+apps/web/public/catalog/

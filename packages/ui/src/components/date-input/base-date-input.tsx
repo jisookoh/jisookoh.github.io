@@ -1,0 +1,12 @@
+'use client';
+import { DateInput as Ark, useDateInput, useDateInputContext } from '@ark-ui/react/date-input';
+export const BaseDateInputRoot = Ark.Root;
+export const BaseDateInputRootProvider = Ark.RootProvider;
+export const BaseDateInputLabel = Ark.Label;
+export const BaseDateInputControl = Ark.Control;
+export const BaseDateInputSegmentGroup = Ark.SegmentGroup;
+export const BaseDateInputSegment = Ark.Segment;
+export const BaseDateInputSegmentContext = Ark.SegmentContext;
+export const BaseDateInputHiddenInput = Ark.HiddenInput;
+export const BaseDateInputContext = Ark.Context;
+export { useDateInput, useDateInputContext };

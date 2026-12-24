@@ -1,0 +1,209 @@
+{
+  "errors": {
+    "2041": {
+      "CERT_NUM": "The verification code does not match.",
+      "STAKING_KYC_REQUIRED": "You can apply after KYC approval.",
+      "TICKET_INSUFFICIENT_BALANCE": "Insufficient USDT balance."
+    },
+    "2042": {
+      "ADVERTISEMENT_STATUS": "This status cannot be changed.",
+      "ADVERTISEMENT_ORDER_STATUS": "This status cannot be changed.",
+      "ADVERTISEMENT_ORDER": "This advertisement's status cannot be changed. Please contact an administrator.",
+      "YOU_CANNOT_TRANSACT_WITH_ADVERTISEMENTS_THAT_YOU_HAVE_POSTED": "You cannot transact with advertisements you posted.",
+      "CERT_EMAIL_NO": "It is not the user's verification identifier.",
+      "UNABLE_TO_FINISH_THE_ADVERTISEMENT_BECAUSE_THERE_ARE_TRANSACTIONS_IN_PROGRESS": "Cannot complete the advertisement because there are transactions in progress.",
+      "THIS_IS_NOT_AN_APPROPRIATE_QUANTITY_PLEASE_CHECK_AGAIN": "This is not an appropriate quantity. Please check again.",
+      "ADVERTISEMENT_PRICE": "Failed to retrieve coin information. Please try again later.",
+      "ID": "Please enter an ID.",
+      "THE_MERCHANT_HAS_INSUFFICIENT_QUANTITY": "Insufficient quantity.",
+      "MEMBER_USDP_QUANTITY": "Insufficient quantity.",
+      "KYC_STATUS": "This status cannot be changed.",
+      "CERT_NUM": "The verification code does not match.",
+      "THE_ADVERTISEMENT_MINIMUM_QUANTITY_MIN_LIMIT_OF_AN_ORDER_CANNOT_BE_LESS_THAN_10": "The minimum quantity (min limit) for an advertisement order cannot be less than 10.",
+      "THE_ADVERTISEMENT_MAXIMUM_QUANTITY_MAX_LIMIT_OF_AN_ORDER_CANNOT_BE_LESS_THAN_MINIMUM_QUANTITY_MIN_LIMIT": "The maximum quantity (max limit) for an advertisement order cannot be less than the minimum quantity (min limit).",
+      "THE_ADVERTISEMENT_MAXIMUM_QUANTITY_MAX_LIMIT_OF_AN_ORDER_CANNOT_BE_LESS_THAN_10": "The maximum quantity (max limit) for an advertisement order cannot be less than 10.",
+      "FILE_TYPES_THAT_CAN_T_BE_UPLOADED_ONLY_PNG_JPEG_AND_JPG_ARE_ALLOWED": "Unsupported file type. Only PNG, JPEG, and JPG are allowed.",
+      "NOT_ADMIN": "Administrator permission is required.",
+      "INVALID_WALLET": "The wallet address is invalid.",
+      "INVALID_SYMBOL": "The wallet address is invalid.",
+      "LEVEL_AMOUNT": "You have exceeded the transaction limit for your current level. Please contact an administrator.",
+      "OTP_CERT_NUM": "The OTP code does not match.",
+      "INVALID_TRANSACTION": "Invalid transaction.",
+      "REFERRAL_LINK_INACTIVE": "This code has expired. Please check the sign-up code again.",
+      "ALIAS": "Please enter a signup code between 3 and 29 characters."
+    },
+    "2043": {
+      "MEMBER": "This email already exists.",
+      "KYC": "There is already a KYC in progress or registered.",
+      "AGENT": "This referrer is already registered.",
+      "BINANCE_UID": "This UID already exists.",
+      "ALIAS": "This code already exists."
+    },
+    "2044": {
+      "ADMIN": "Administrator permission is required.",
+      "UID": "The UID does not exist.",
+      "UID_NOT_FOUND": "UID could not be found.",
+      "ADMIN_MEMBER": "The administrator does not exist.",
+      "BLOCK_IP_HISTORY": "No IP block history exists.",
+      "BLOCK_MEMBER": "The blocked user does not exist.",
+      "BLOCK_MEMBER_HISTORY": "No user block history exists.",
+      "BUYER_MEMBER": "The buyer is not an existing member. Please contact an administrator.",
+      "SELLER_MEMBER": "The seller is not an existing member. Please contact an administrator.",
+      "ADVERTISEMENT": "The advertisement does not exist.",
+      "ADVERTISEMENT_ORDER": "The order does not exist.",
+      "MEMBER": "The member does not exist.",
+      "NO_MESSAGE_FOUND": "The message does not exist.",
+      "MEMBER_EMAIL": "Email registration is required.",
+      "CERT_MOBILE_NO": "The user's verification identifier does not exist.",
+      "CERT_EMAIL_NO": "The user's verification identifier does not exist.",
+      "KYC": "KYC information does not exist.",
+      "BINANCE_UID": "Please enter the Binance UID.",
+      "REFERRAL_TREE": "Binance UID does not exist.",
+      "KYC_ATTACH": "Please upload a file.",
+      "APPLY": "Merchant application information does not exist.",
+      "AGENT": "The referral code does not exist.",
+      "USDC_WALLET": "The wallet address does not exist.",
+      "SYSTEM_WALLET": "Wallet information does not exist. Please contact an administrator.",
+      "ERROR_OCCURRED_WHILE_SENDING_SMS": "Failed to send the message. Please contact an administrator.",
+      "BINANCE_REFERRAL_RATE": "The member does not exist.",
+      "REFERRAL_LINK": "This code does not exist.",
+      "VIRTUAL_ACCOUNT": "The virtual account does not exist."
+    },
+    "2045": {
+      "CERT_EMAIL_NO": "It is not the user's verification identifier.",
+      "CERT_MOBILE_NO": "It is not the user's verification identifier.",
+      "CERT_NUM": "Invalid verification code.",
+      "NEW_PASSWORD_CONF_PASSWORD": "The new password and confirmation do not match.",
+      "PASSWORD_PRE_PASSWORD": "The password does not match.",
+      "EMAIL": "This is not the user's email address."
+    },
+    "2046": {
+      "ORDER_TO_00_03AM": "From 00:00 to 03:00 (KST) is settlement time, so this service is unavailable."
+    },
+    "2047": {
+      "NO_USED_COIN_INFO_API": "Failed to retrieve coin information."
+    },
+    "4000": {
+      "INVALID_WALLET_ADDRESS": "The wallet address is invalid.",
+      "TOO_MANY_REQUESTS_OF_PUBLISH_ADVERTISEMENT": "Too many advertisement posting requests."
+    },
+    "4001": {
+      "MISSING_REQUIRED_PARAMETER": "The request information is insufficient or invalid."
+    },
+    "4002": {
+      "ONLY_JPG_JPEG_AND_PNG_IMAGES_ARE_ALLOWED": "Only jpg, jpeg, and png images are allowed.",
+      "PARTIALLY_FULFILLED": "Some tickets have already been transferred or used. Please handle them with individual cancellation."
+    },
+    "4011": {
+      "MISSING_ACCESS_TOKEN": "Your session has expired. Please log in again."
+    },
+    "4013": {
+      "EXPIRED_AUTH_TOKEN": "The token has expired."
+    },
+    "4014": {
+      "FAILED_LOGIN": "The ID or password does not match.",
+      "INVALID_ID_OR_PASSWORD": "The ID or password does not match."
+    },
+    "4017": {
+      "EXPIRED_REFRESH_TOKEN": "The token has expired."
+    },
+    "4018": {
+      "INVALID_REFRESH_TOKEN": "Invalid token."
+    },
+    "4031": {
+      "BLOCK_IP_OR_ACCOUNT": "This IP or account is blocked.",
+      "NEED_TO_ROLE_ADMIN": "Super administrator permission is required.",
+      "NEED_TO_ROLE_MANAGER": "Administrator permission is required.",
+      "NEED_TO_KYC_APPROVAL": "KYC approval is required.",
+      "THE_ACCOUNT_IS_INACCESSIBLE_IT_HAS_BEEN_DELETED_BY_AN_ADMINISTRATOR": "This account is inaccessible. It has been deleted by an administrator.",
+      "THE_USER_IS_NOT_A_RECIPIENT_OF_THIS_MESSAGE": "This user is not a recipient of this message.",
+      "ACCESS_NOT_ALLOWED_FROM_THIS_IP_ADDRESS": "Access from this IP address is not allowed.",
+      "TICKET_NOT_OWNED": "This ticket does not belong to you."
+    },
+    "4042": {
+      "NOT_FOUND": "Invalid path.",
+      "BINANCE_REFERRAL_RATE": "The member does not exist."
+    },
+    "4051": {},
+    "4091": {
+      "WALLET_ADDRESS_ALREADY_REGISTERED": "This wallet address is already registered.",
+      "ALREADY_REGISTERED_PHONE_NUMBER": "This number is already registered.",
+      "GAME_MONEY_INSUFFICIENT": "There is insufficient game money to deduct."
+    },
+    "4092": {
+      "BINANCE_REFERRAL_RATE": "The member already exists.",
+      "WALLET_LIMIT_EXCEEDED": "The maximum number of wallets has been exceeded. Please contact an administrator."
+    },
+    "4200": {
+      "UNEXPECTED_EXCEPTION": "A system error occurred."
+    },
+    "5000": {
+      "CREATEBANNER_API_CALL_HAS_FAILED_DUE_TO_AN_UPLOAD_FAILURE": "Failed to save the image.",
+      "CREATENOTICE_API_CALL_HAS_FAILED_DUE_TO_AN_UPLOAD_FAILURE": "Failed to save the file.",
+      "CREATEPOPUP_API_CALL_HAS_FAILED_DUE_TO_AN_UPLOAD_FAILURE": "Failed to save the image.",
+      "FAILED_TO_CREATEBANNER": "A system error occurred.",
+      "FAILED_TO_CREATENOTICE": "A system error occurred.",
+      "FAILED_TO_CREATEPOPUP": "A system error occurred.",
+      "FAILED_TO_DELETENOTICE": "A system error occurred.",
+      "FAILED_TO_INSERTBLOCKIP": "A system error occurred.",
+      "FAILED_TO_INSERTBLOCKMEMBER": "A system error occurred.",
+      "FAILED_TO_LOAD_CANCELCHARGE": "A system error occurred.",
+      "FAILED_TO_LOAD_CANCELCHARGETOADMIN": "A system error occurred.",
+      "FAILED_TO_LOAD_CANCELPACKAGE": "A system error occurred.",
+      "FAILED_TO_LOAD_CHARGELIST": "A system error occurred.",
+      "FAILED_TO_LOAD_CHARGELISTTOADMIN": "A system error occurred.",
+      "FAILED_TO_LOAD_CHARGESTATISTIC": "A system error occurred.",
+      "FAILED_TO_LOAD_CHECKOTP": "A system error occurred.",
+      "FAILED_TO_LOAD_CONFIRMCHARGE": "A system error occurred.",
+      "FAILED_TO_LOAD_CONFIRMEXCHANGE": "A system error occurred.",
+      "FAILED_TO_LOAD_CONFIRMWITHDRAWAL": "A system error occurred.",
+      "FAILED_TO_LOAD_CREATEOTP": "A system error occurred.",
+      "FAILED_TO_LOAD_GETCHARGEINFO": "A system error occurred.",
+      "FAILED_TO_LOAD_GETCOININFO": "A system error occurred.",
+      "FAILED_TO_LOAD_GETEXCHANGEINFO": "A system error occurred.",
+      "FAILED_TO_LOAD_GETEXCHANGELIST": "A system error occurred.",
+      "FAILED_TO_LOAD_GETEXCHANGELISTTOADMIN": "A system error occurred.",
+      "FAILED_TO_LOAD_GETLASTBANNER": "A system error occurred.",
+      "FAILED_TO_LOAD_GETLASTPOPUP": "A system error occurred.",
+      "FAILED_TO_LOAD_GETNOTICEDETAIL": "A system error occurred.",
+      "FAILED_TO_LOAD_GETTERMINATELIST": "A system error occurred.",
+      "FAILED_TO_LOAD_GETTERMINATEPACKAGEINFO": "A system error occurred.",
+      "FAILED_TO_LOAD_GETWITHDRAWALLISTTOADMIN": "A system error occurred.",
+      "FAILED_TO_LOAD_INSERTIP": "A system error occurred.",
+      "FAILED_TO_LOAD_LINE_SALES_LIST": "A system error occurred.",
+      "FAILED_TO_LOAD_LISTBLOCKHISTORY": "A system error occurred.",
+      "FAILED_TO_LOAD_LISTBLOCKIPHISTORY": "A system error occurred.",
+      "FAILED_TO_LOAD_LISTIPHISTORY": "A system error occurred.",
+      "FAILED_TO_LOAD_MEMBERINFO": "A system error occurred.",
+      "FAILED_TO_LOAD_NOTICEINFO": "A system error occurred.",
+      "FAILED_TO_LOAD_ORDERCHARGE": "A system error occurred.",
+      "FAILED_TO_LOAD_ORDEREXCHANGE": "A system error occurred.",
+      "FAILED_TO_LOAD_ORDERPACKAGE": "A system error occurred.",
+      "FAILED_TO_LOAD_ORDERWITHDRAWAL": "A system error occurred.",
+      "FAILED_TO_LOAD_PACKAGELIST": "A system error occurred.",
+      "FAILED_TO_LOAD_PACKAGELISTTOADMIN": "A system error occurred.",
+      "FAILED_TO_LOAD_PACKAGESTATISTIC": "A system error occurred.",
+      "FAILED_TO_LOAD_POINTINFO": "A system error occurred.",
+      "FAILED_TO_LOAD_POINTLIST": "A system error occurred.",
+      "FAILED_TO_LOAD_SENDCERTMAIL": "A system error occurred.",
+      "FAILED_TO_LOAD_SETISAPPROVETOADMIN": "A system error occurred.",
+      "FAILED_TO_LOAD_SETPOINT": "A system error occurred.",
+      "FAILED_TO_LOAD_SETTXHSAH": "A system error occurred.",
+      "FAILED_TO_LOAD_TERMINATECANCELTOADMIN": "A system error occurred.",
+      "FAILED_TO_LOAD_TERMINATEPACKAGE": "A system error occurred.",
+      "FAILED_TO_LOAD_WITHDRAWALLIST": "A system error occurred.",
+      "FAILED_TO_SETACTIVEPOPUP": "A system error occurred.",
+      "FAILED_TO_UNBLOCKIP": "A system error occurred.",
+      "FAILED_TO_UNBLOCKMEMBER": "A system error occurred.",
+      "FAILED_TO_UPDATENOTICE": "A system error occurred.",
+      "INTERNAL_SERVER_ERROR": "A system error occurred.",
+      "FAILED_TO_LOAD_GET_ADVERTISEMENT": "A system error occurred.",
+      "FAILED_TO_LOAD_GET_MAIN_BOARD_INFO": "A system error occurred.",
+      "LOGIN_FAILED": "A system error occurred.",
+      "NO_EXIST_MEMBER": "The user does not exist.",
+      "THERE_WAS_A_PROBLEM_WITH_TOKEN_VALIDATION": "A system error occurred.",
+      "UPDATENOTICE_API_CALL_HAS_FAILED_DUE_TO_AN_UPLOAD_FAILURE": "Failed to save.",
+      "ERROR_OCCURRED_WHILE_SENDING_SMS": "Failed to send the message. Please contact an administrator."
+    }
+  }
+}

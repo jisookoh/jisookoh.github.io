@@ -1,0 +1,59 @@
+{
+  "name": "@repo/api-server",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "scripts": {
+    "lint": "eslint src --max-warnings=0",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "import": "./src/index.ts"
+    },
+    "./auth": {
+      "types": "./src/auth/index.ts",
+      "import": "./src/auth/index.ts"
+    },
+    "./crypto": {
+      "types": "./src/crypto/index.ts",
+      "import": "./src/crypto/index.ts"
+    },
+    "./gateway": {
+      "types": "./src/gateway/index.ts",
+      "import": "./src/gateway/index.ts"
+    },
+    "./jwt": {
+      "types": "./src/jwt/index.ts",
+      "import": "./src/jwt/index.ts"
+    },
+    "./lock": {
+      "types": "./src/lock/index.ts",
+      "import": "./src/lock/index.ts"
+    },
+    "./observability": {
+      "types": "./src/observability/index.ts",
+      "import": "./src/observability/index.ts"
+    },
+    "./refresh": {
+      "types": "./src/refresh/index.ts",
+      "import": "./src/refresh/index.ts"
+    },
+    "./session": {
+      "types": "./src/session/index.ts",
+      "import": "./src/session/index.ts"
+    }
+  },
+  "dependencies": {
+    "@repo/api-core": "workspace:*"
+  },
+  "devDependencies": {
+    "@repo/typescript-config": "workspace:*",
+    "@types/node": "^24.0.0",
+    "typescript": "5.9.3",
+    "vitest": "4.1.10"
+  }
+}

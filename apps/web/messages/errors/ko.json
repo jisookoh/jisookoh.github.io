@@ -1,0 +1,209 @@
+{
+  "errors": {
+    "2041": {
+      "CERT_NUM": "인증코드가 일치하지 않습니다.",
+      "STAKING_KYC_REQUIRED": "KYC 승인 후 신청할 수 있습니다.",
+      "TICKET_INSUFFICIENT_BALANCE": "테더 잔액이 부족합니다."
+    },
+    "2042": {
+      "ADVERTISEMENT_STATUS": "해당 상태를 변경할 수 없는 상태입니다.",
+      "ADVERTISEMENT_ORDER_STATUS": "해당 상태를 변경할 수 없는 상태입니다.",
+      "ADVERTISEMENT_ORDER": "상태 변경을 할 수 없는 광고입니다. 관리자에게 문의해주세요.",
+      "YOU_CANNOT_TRANSACT_WITH_ADVERTISEMENTS_THAT_YOU_HAVE_POSTED": "자신이 게시한 광고는 거래가 불가능합니다.",
+      "CERT_EMAIL_NO": "사용자의 인증 식별 번호가 아닙니다.",
+      "UNABLE_TO_FINISH_THE_ADVERTISEMENT_BECAUSE_THERE_ARE_TRANSACTIONS_IN_PROGRESS": "진행 중인 거래가 있어 광고를 완료할 수 없습니다.",
+      "THIS_IS_NOT_AN_APPROPRIATE_QUANTITY_PLEASE_CHECK_AGAIN": "이것은 적절한 수량이 아닙니다. 다시 확인해 주세요.",
+      "ADVERTISEMENT_PRICE": "코인 정보 조회에 실패했습니다. 잠시 후 다시 시도해주세요.",
+      "ID": "ID를 입력해주세요.",
+      "THE_MERCHANT_HAS_INSUFFICIENT_QUANTITY": "보유 수량이 부족합니다.",
+      "MEMBER_USDP_QUANTITY": "보유 수량이 부족합니다.",
+      "KYC_STATUS": "해당 상태를 변경할 수 없는 상태입니다.",
+      "CERT_NUM": "인증코드가 일치하지 않습니다.",
+      "THE_ADVERTISEMENT_MINIMUM_QUANTITY_MIN_LIMIT_OF_AN_ORDER_CANNOT_BE_LESS_THAN_10": "광고 주문의 최소 수량(최소 한도)은 10개 미만일 수 없습니다.",
+      "THE_ADVERTISEMENT_MAXIMUM_QUANTITY_MAX_LIMIT_OF_AN_ORDER_CANNOT_BE_LESS_THAN_MINIMUM_QUANTITY_MIN_LIMIT": "광고 주문의 최대 수량(최대 한도)은 최소 수량(최소 한도)보다 적을 수 없습니다.",
+      "THE_ADVERTISEMENT_MAXIMUM_QUANTITY_MAX_LIMIT_OF_AN_ORDER_CANNOT_BE_LESS_THAN_10": "광고 주문의 최대 수량(최대 한도)은 10개 미만일 수 없습니다.",
+      "FILE_TYPES_THAT_CAN_T_BE_UPLOADED_ONLY_PNG_JPEG_AND_JPG_ARE_ALLOWED": "업로드할 수 없는 파일 형식입니다. PNG, JPEG 및 JPG만 허용됩니다.",
+      "NOT_ADMIN": "관리자 권한이 필요합니다.",
+      "INVALID_WALLET": "지갑 주소가 올바르지 않습니다.",
+      "INVALID_SYMBOL": "유효하지 않은 지갑 주소입니다.",
+      "LEVEL_AMOUNT": "현재 등급 거래한도를 초과하였습니다. 관리자에게 문의해주세요.",
+      "OTP_CERT_NUM": "OTP 코드가 일치하지 않습니다.",
+      "INVALID_TRANSACTION": "유효하지 않은 거래입니다.",
+      "REFERRAL_LINK_INACTIVE": "만료된 코드입니다. 가입코드를 다시 확인해주세요.",
+      "ALIAS": "가입코드는 3글자 이상 30글자 미만으로 작성해주세요."
+    },
+    "2043": {
+      "MEMBER": "존재하는 Email입니다.",
+      "KYC": "이미 등록 진행 중 또는 등록된 KYC가 존재합니다.",
+      "AGENT": "이미 등록된 추천인입니다.",
+      "BINANCE_UID": "존재하는 UID입니다.",
+      "ALIAS": "해당 코드는 이미 존재합니다."
+    },
+    "2044": {
+      "ADMIN": "관리자 권한이 필요합니다.",
+      "UID": "해당 UID가 존재하지 않습니다.",
+      "UID_NOT_FOUND": "UID를 찾을 수 없습니다.",
+      "ADMIN_MEMBER": "해당 관리자가 존재하지 않습니다.",
+      "BLOCK_IP_HISTORY": "해당 IP 차단 내역이 존재하지 않습니다.",
+      "BLOCK_MEMBER": "해당 차단 유저가 존재하지 않습니다.",
+      "BLOCK_MEMBER_HISTORY": "해당 유저 차단 내역이 존재하지 않습니다.",
+      "BUYER_MEMBER": "구매자가 현재 존재하지 않는 멤버입니다. 관리자에게 문의해주세요.",
+      "SELLER_MEMBER": "판매자가 현재 존재하지 않는 멤버입니다. 관리자에게 문의해주세요.",
+      "ADVERTISEMENT": "해당 광고가 존재하지 않습니다.",
+      "ADVERTISEMENT_ORDER": "해당 주문이 존재하지 않습니다.",
+      "MEMBER": "해당 멤버가 존재하지 않습니다.",
+      "NO_MESSAGE_FOUND": "해당 메세지가 존재하지 않습니다.",
+      "MEMBER_EMAIL": "이메일 등록이 필요합니다.",
+      "CERT_MOBILE_NO": "사용자의 인증 식별 번호가 존재하지 않습니다.",
+      "CERT_EMAIL_NO": "사용자의 인증 식별 번호가 존재하지 않습니다.",
+      "KYC": "KYC 정보가 존재하지 않습니다.",
+      "BINANCE_UID": "바이낸스 UID를 입력해주세요.",
+      "REFERRAL_TREE": "바이낸스 UID가 존재하지 않습니다.",
+      "KYC_ATTACH": "파일을 업로드해주세요.",
+      "APPLY": "머천트 신청 정보가 존재하지 않습니다.",
+      "AGENT": "추천인 코드가 존재하지 않습니다.",
+      "USDC_WALLET": "존재하지 않는 지갑주소입니다.",
+      "SYSTEM_WALLET": "지갑 정보가 존재하지 않습니다. 관리자에게 문의해주세요.",
+      "ERROR_OCCURRED_WHILE_SENDING_SMS": "메세지 전송이 실패되었습니다. 관리자에게 문의해주세요.",
+      "BINANCE_REFERRAL_RATE": "존재하지 않는 회원입니다.",
+      "REFERRAL_LINK": "존재하지 않는 코드입니다.",
+      "VIRTUAL_ACCOUNT": "존재하지 않는 가상계좌 입니다."
+    },
+    "2045": {
+      "CERT_EMAIL_NO": "사용자의 인증 식별 번호가 아닙니다.",
+      "CERT_MOBILE_NO": "사용자의 인증 식별 번호가 아닙니다.",
+      "CERT_NUM": "유효하지 않은 인증 코드입니다.",
+      "NEW_PASSWORD_CONF_PASSWORD": "새 비밀번호와 비밀번호 확인 값이 일치하지 않습니다.",
+      "PASSWORD_PRE_PASSWORD": "비밀 번호가 일치하지 않습니다.",
+      "EMAIL": "사용자의 이메일 주소가 아닙니다."
+    },
+    "2046": {
+      "ORDER_TO_00_03AM": "한국 시간 기준 00시 ~ 03시는 정산 시간으로 해당 서비스 이용이 제한됩니다."
+    },
+    "2047": {
+      "NO_USED_COIN_INFO_API": "코인 정보 조회에 실패했습니다."
+    },
+    "4000": {
+      "INVALID_WALLET_ADDRESS": "유효하지 않은 지갑 주소입니다.",
+      "TOO_MANY_REQUESTS_OF_PUBLISH_ADVERTISEMENT": "게시 광고 요청이 너무 많습니다."
+    },
+    "4001": {
+      "MISSING_REQUIRED_PARAMETER": "요청한 정보가 부족하거나 올바르지 않습니다."
+    },
+    "4002": {
+      "ONLY_JPG_JPEG_AND_PNG_IMAGES_ARE_ALLOWED": "jpg, jpeg 및 png 이미지만 허용됩니다.",
+      "PARTIALLY_FULFILLED": "일부 티켓이 이미 전송/사용되었습니다. 개별 취소로 처리해주세요."
+    },
+    "4011": {
+      "MISSING_ACCESS_TOKEN": "세션이 만료되었습니다. 다시 로그인해주세요."
+    },
+    "4013": {
+      "EXPIRED_AUTH_TOKEN": "토큰이 만료되었습니다."
+    },
+    "4014": {
+      "FAILED_LOGIN": "아이디 혹은 패스워드가 일치하지 않습니다.",
+      "INVALID_ID_OR_PASSWORD": "아이디 혹은 패스워드가 일치하지 않습니다."
+    },
+    "4017": {
+      "EXPIRED_REFRESH_TOKEN": "토큰이 만료되었습니다."
+    },
+    "4018": {
+      "INVALID_REFRESH_TOKEN": "유효하지 않은 토큰입니다."
+    },
+    "4031": {
+      "BLOCK_IP_OR_ACCOUNT": "차단된 IP 혹은 계정입니다.",
+      "NEED_TO_ROLE_ADMIN": "최고 관리자 권한이 필요합니다.",
+      "NEED_TO_ROLE_MANAGER": "관리자 권한이 필요합니다.",
+      "NEED_TO_KYC_APPROVAL": "KYC 승인이 필요합니다.",
+      "THE_ACCOUNT_IS_INACCESSIBLE_IT_HAS_BEEN_DELETED_BY_AN_ADMINISTRATOR": "해당 계정은 접근할 수 없습니다. 관리자에 의해 삭제되었습니다.",
+      "THE_USER_IS_NOT_A_RECIPIENT_OF_THIS_MESSAGE": "해당 사용자는 이 메시지의 수신자가 아닙니다",
+      "ACCESS_NOT_ALLOWED_FROM_THIS_IP_ADDRESS": "접속이 허용된 IP 주소가 아닙니다",
+      "TICKET_NOT_OWNED": "본인 소유의 티켓이 아닙니다."
+    },
+    "4042": {
+      "NOT_FOUND": "잘못된 경로 입니다.",
+      "BINANCE_REFERRAL_RATE": "존재하지 않는 회원입니다."
+    },
+    "4051": {},
+    "4091": {
+      "WALLET_ADDRESS_ALREADY_REGISTERED": "이미 등록된 지갑 주소입니다.",
+      "ALREADY_REGISTERED_PHONE_NUMBER": "이미 가입된 번호입니다.",
+      "GAME_MONEY_INSUFFICIENT": "차감할 게임머니가 부족합니다."
+    },
+    "4092": {
+      "BINANCE_REFERRAL_RATE": "이미 존재하는 회원입니다.",
+      "WALLET_LIMIT_EXCEEDED": "지갑 최대 갯수를 초과했습니다. 관리자에게 문의해주세요."
+    },
+    "4200": {
+      "UNEXPECTED_EXCEPTION": "시스템 오류가 발생했습니다."
+    },
+    "5000": {
+      "CREATEBANNER_API_CALL_HAS_FAILED_DUE_TO_AN_UPLOAD_FAILURE": "이미지 저장에 실패했습니다.",
+      "CREATENOTICE_API_CALL_HAS_FAILED_DUE_TO_AN_UPLOAD_FAILURE": "자료 저장에 실패했습니다.",
+      "CREATEPOPUP_API_CALL_HAS_FAILED_DUE_TO_AN_UPLOAD_FAILURE": "이미지 저장에 실패했습니다.",
+      "FAILED_TO_CREATEBANNER": "시스템 오류가 발생했습니다.",
+      "FAILED_TO_CREATENOTICE": "시스템 오류가 발생했습니다.",
+      "FAILED_TO_CREATEPOPUP": "시스템 오류가 발생했습니다.",
+      "FAILED_TO_DELETENOTICE": "시스템 오류가 발생했습니다.",
+      "FAILED_TO_INSERTBLOCKIP": "시스템 오류가 발생했습니다.",
+      "FAILED_TO_INSERTBLOCKMEMBER": "시스템 오류가 발생했습니다.",
+      "FAILED_TO_LOAD_CANCELCHARGE": "시스템 오류가 발생했습니다.",
+      "FAILED_TO_LOAD_CANCELCHARGETOADMIN": "시스템 오류가 발생했습니다.",
+      "FAILED_TO_LOAD_CANCELPACKAGE": "시스템 오류가 발생했습니다.",
+      "FAILED_TO_LOAD_CHARGELIST": "시스템 오류가 발생했습니다.",
+      "FAILED_TO_LOAD_CHARGELISTTOADMIN": "시스템 오류가 발생했습니다.",
+      "FAILED_TO_LOAD_CHARGESTATISTIC": "시스템 오류가 발생했습니다.",
+      "FAILED_TO_LOAD_CHECKOTP": "시스템 오류가 발생했습니다.",
+      "FAILED_TO_LOAD_CONFIRMCHARGE": "시스템 오류가 발생했습니다.",
+      "FAILED_TO_LOAD_CONFIRMEXCHANGE": "시스템 오류가 발생했습니다.",
+      "FAILED_TO_LOAD_CONFIRMWITHDRAWAL": "시스템 오류가 발생했습니다.",
+      "FAILED_TO_LOAD_CREATEOTP": "시스템 오류가 발생했습니다.",
+      "FAILED_TO_LOAD_GETCHARGEINFO": "시스템 오류가 발생했습니다.",
+      "FAILED_TO_LOAD_GETCOININFO": "시스템 오류가 발생했습니다.",
+      "FAILED_TO_LOAD_GETEXCHANGEINFO": "시스템 오류가 발생했습니다.",
+      "FAILED_TO_LOAD_GETEXCHANGELIST": "시스템 오류가 발생했습니다.",
+      "FAILED_TO_LOAD_GETEXCHANGELISTTOADMIN": "시스템 오류가 발생했습니다.",
+      "FAILED_TO_LOAD_GETLASTBANNER": "시스템 오류가 발생했습니다.",
+      "FAILED_TO_LOAD_GETLASTPOPUP": "시스템 오류가 발생했습니다.",
+      "FAILED_TO_LOAD_GETNOTICEDETAIL": "시스템 오류가 발생했습니다.",
+      "FAILED_TO_LOAD_GETTERMINATELIST": "시스템 오류가 발생했습니다.",
+      "FAILED_TO_LOAD_GETTERMINATEPACKAGEINFO": "시스템 오류가 발생했습니다.",
+      "FAILED_TO_LOAD_GETWITHDRAWALLISTTOADMIN": "시스템 오류가 발생했습니다.",
+      "FAILED_TO_LOAD_INSERTIP": "시스템 오류가 발생했습니다.",
+      "FAILED_TO_LOAD_LINE_SALES_LIST": "시스템 오류가 발생했습니다.",
+      "FAILED_TO_LOAD_LISTBLOCKHISTORY": "시스템 오류가 발생했습니다.",
+      "FAILED_TO_LOAD_LISTBLOCKIPHISTORY": "시스템 오류가 발생했습니다.",
+      "FAILED_TO_LOAD_LISTIPHISTORY": "시스템 오류가 발생했습니다.",
+      "FAILED_TO_LOAD_MEMBERINFO": "시스템 오류가 발생했습니다.",
+      "FAILED_TO_LOAD_NOTICEINFO": "시스템 오류가 발생했습니다.",
+      "FAILED_TO_LOAD_ORDERCHARGE": "시스템 오류가 발생했습니다.",
+      "FAILED_TO_LOAD_ORDEREXCHANGE": "시스템 오류가 발생했습니다.",
+      "FAILED_TO_LOAD_ORDERPACKAGE": "시스템 오류가 발생했습니다.",
+      "FAILED_TO_LOAD_ORDERWITHDRAWAL": "시스템 오류가 발생했습니다.",
+      "FAILED_TO_LOAD_PACKAGELIST": "시스템 오류가 발생했습니다.",
+      "FAILED_TO_LOAD_PACKAGELISTTOADMIN": "시스템 오류가 발생했습니다.",
+      "FAILED_TO_LOAD_PACKAGESTATISTIC": "시스템 오류가 발생했습니다.",
+      "FAILED_TO_LOAD_POINTINFO": "시스템 오류가 발생했습니다.",
+      "FAILED_TO_LOAD_POINTLIST": "시스템 오류가 발생했습니다.",
+      "FAILED_TO_LOAD_SENDCERTMAIL": "시스템 오류가 발생했습니다.",
+      "FAILED_TO_LOAD_SETISAPPROVETOADMIN": "시스템 오류가 발생했습니다.",
+      "FAILED_TO_LOAD_SETPOINT": "시스템 오류가 발생했습니다.",
+      "FAILED_TO_LOAD_SETTXHSAH": "시스템 오류가 발생했습니다.",
+      "FAILED_TO_LOAD_TERMINATECANCELTOADMIN": "시스템 오류가 발생했습니다.",
+      "FAILED_TO_LOAD_TERMINATEPACKAGE": "시스템 오류가 발생했습니다.",
+      "FAILED_TO_LOAD_WITHDRAWALLIST": "시스템 오류가 발생했습니다.",
+      "FAILED_TO_SETACTIVEPOPUP": "시스템 오류가 발생했습니다.",
+      "FAILED_TO_UNBLOCKIP": "시스템 오류가 발생했습니다.",
+      "FAILED_TO_UNBLOCKMEMBER": "시스템 오류가 발생했습니다.",
+      "FAILED_TO_UPDATENOTICE": "시스템 오류가 발생했습니다.",
+      "INTERNAL_SERVER_ERROR": "시스템 오류가 발생했습니다.",
+      "FAILED_TO_LOAD_GET_ADVERTISEMENT": "시스템 오류가 발생했습니다.",
+      "FAILED_TO_LOAD_GET_MAIN_BOARD_INFO": "시스템 오류가 발생했습니다.",
+      "LOGIN_FAILED": "시스템 오류가 발생했습니다.",
+      "NO_EXIST_MEMBER": "존재하지 않는 유저입니다.",
+      "THERE_WAS_A_PROBLEM_WITH_TOKEN_VALIDATION": "시스템 오류가 발생했습니다.",
+      "UPDATENOTICE_API_CALL_HAS_FAILED_DUE_TO_AN_UPLOAD_FAILURE": "저장에 실패했습니다.",
+      "ERROR_OCCURRED_WHILE_SENDING_SMS": "메세지 전송이 실패되었습니다. 관리자에게 문의해주세요."
+    }
+  }
+}

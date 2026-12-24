@@ -1,0 +1,62 @@
+'use client';
+
+export {
+  Combobox,
+  ComboboxClearTrigger,
+  ComboboxContent,
+  ComboboxContext,
+  ComboboxControl,
+  ComboboxEmpty,
+  ComboboxInput,
+  ComboboxItem,
+  ComboboxItemContext,
+  ComboboxItemGroup,
+  ComboboxItemGroupLabel,
+  ComboboxItemIndicator,
+  ComboboxItemText,
+  ComboboxLabel,
+  ComboboxList,
+  ComboboxPortal,
+  ComboboxPositioner,
+  ComboboxRoot,
+  ComboboxRootProvider,
+  ComboboxTrigger,
+} from './combobox';
+export { useCombobox, useComboboxContext, useComboboxItemContext } from './base-combobox';
+export { comboboxRecipe } from './combobox.recipe';
+export type { ComboboxVariants } from './combobox.recipe';
+export type {
+  ComboboxClearTriggerProps,
+  ComboboxContentProps,
+  ComboboxContextProps,
+  ComboboxControlProps,
+  ComboboxEmptyProps,
+  ComboboxInputProps,
+  ComboboxItemContextProps,
+  ComboboxItemGroupLabelProps,
+  ComboboxItemGroupProps,
+  ComboboxItemIndicatorProps,
+  ComboboxItemProps,
+  ComboboxItemTextProps,
+  ComboboxLabelProps,
+  ComboboxListProps,
+  ComboboxPortalProps,
+  ComboboxPositionerProps,
+  ComboboxRootProps,
+  ComboboxRootProviderProps,
+  ComboboxTriggerProps,
+} from './combobox.types';
+export {
+  createListCollection,
+  useListCollection,
+  type CollectionItem,
+  type ComboboxHighlightChangeDetails,
+  type ComboboxInputValueChangeDetails,
+  type ComboboxOpenChangeDetails,
+  type ComboboxValueChangeDetails,
+  type ListCollection,
+  type UseComboboxContext,
+  type UseComboboxProps,
+  type UseComboboxReturn,
+  type UseListCollectionProps,
+} from '@ark-ui/react/combobox';

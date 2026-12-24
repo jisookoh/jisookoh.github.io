@@ -1,0 +1,59 @@
+'use client';
+
+// Adapted from Ark UI (MIT). See THIRD_PARTY_NOTICES.md.
+import { css, cx } from '@repo/styled-system/css';
+import type { SystemStyleObject } from '@repo/styled-system/types';
+import { ScrollArea } from '@repo/ui/scroll-area';
+import styles from '../../styles/scroll-area';
+export const Nested = () => (
+  <ScrollArea.Root
+    className={cx(
+      styles.Root,
+      css({
+        height: '[12rem]',
+      } as SystemStyleObject),
+    )}
+  >
+    <ScrollArea.Viewport aria-label="스크롤 가능한 콘텐츠 미리보기">
+      <ScrollArea.Content>
+        <p className={styles.Paragraph}>
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt
+          ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation
+          ullamco laboris nisi ut aliquip ex ea commodo consequat.
+        </p>
+        <ScrollArea.Root
+          className={cx(
+            styles.Root,
+            css({
+              height: '[8rem]',
+              width: '[100%]',
+            } as SystemStyleObject),
+          )}
+        >
+          <ScrollArea.Viewport
+            aria-label="스크롤 가능한 콘텐츠 미리보기"
+          >
+            <ScrollArea.Content>
+              <p className={styles.Paragraph}>
+                This is a nested scroll area. Duis aute irure dolor in reprehenderit in voluptate
+                velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat
+                non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Sed ut
+                perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque
+                laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi
+                architecto beatae vitae dicta sunt explicabo.
+              </p>
+            </ScrollArea.Content>
+          </ScrollArea.Viewport>
+          <ScrollArea.Scrollbar orientation="vertical">
+            <ScrollArea.Thumb />
+          </ScrollArea.Scrollbar>
+          <ScrollArea.Corner />
+        </ScrollArea.Root>
+      </ScrollArea.Content>
+    </ScrollArea.Viewport>
+    <ScrollArea.Scrollbar orientation="vertical">
+      <ScrollArea.Thumb />
+    </ScrollArea.Scrollbar>
+    <ScrollArea.Corner />
+  </ScrollArea.Root>
+);
