@@ -598,10 +598,13 @@ export const catalogStyles = {
   }),
   promptGrid: css({
     display: 'grid',
+    gridTemplateColumns: '[minmax(0,1fr)]',
     gap: '3',
   }),
   simplePromptCard: css({
     display: 'grid',
+    gridTemplateColumns: '[minmax(0,1fr)]',
+    minW: '0',
     gap: '2.5',
     p: '4',
     bg: '[var(--catalog-accent-soft)]',
@@ -620,9 +623,12 @@ export const catalogStyles = {
     color: ink,
     fontWeight: 'medium',
     wordBreak: 'keep-all',
+    overflowWrap: 'anywhere',
   }),
   setup: css({
     display: 'grid',
+    gridTemplateColumns: '[minmax(0,1fr)]',
+    minW: '0',
     gap: '2.5',
     p: '4',
     bg: subtle,
@@ -642,6 +648,7 @@ export const catalogStyles = {
     lineHeight: '[1.6]',
     whiteSpace: 'pre-wrap',
     wordBreak: 'keep-all',
+    overflowWrap: 'anywhere',
   }),
   note: css({ fontSize: 'sm', color: muted }),
   preview: css({
