@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Callout } from '@repo/ui/callout';
+import { CalloutRoot, CalloutIcon, CalloutTitle, CalloutDescription } from '@repo/ui/callout';
 import { Chips } from '@repo/ui/chips';
 import { ArrowUpRight, Info, KeyboardIcon } from '@repo/ui/icons';
 import { TabsRoot, TabsList, TabsTrigger, TabsContent } from '@repo/ui/tabs';
@@ -103,12 +103,12 @@ export function DetailPanels({ data, locale }: { data: DetailPanelData; locale: 
 
           <div className={s.docBlock}>
             <h3>ARIA &amp; 시맨틱 정보</h3>
-            <Callout.Root tone="info" visual="outline">
-              <Callout.Icon>
+            <CalloutRoot tone="info" visual="outline">
+              <CalloutIcon>
                 <Info aria-hidden />
-              </Callout.Icon>
-              <Callout.Title>role: {a11y.role}</Callout.Title>
-              <Callout.Description>
+              </CalloutIcon>
+              <CalloutTitle>role: {a11y.role}</CalloutTitle>
+              <CalloutDescription>
                 {a11y.note}
                 <div className={s.chipWrap} style={{ marginTop: '0.5rem' }}>
                   {a11y.aria.map((attr) => (
@@ -117,8 +117,8 @@ export function DetailPanels({ data, locale }: { data: DetailPanelData; locale: 
                     </Chips>
                   ))}
                 </div>
-              </Callout.Description>
-            </Callout.Root>
+              </CalloutDescription>
+            </CalloutRoot>
           </div>
         </TabsContent>
 

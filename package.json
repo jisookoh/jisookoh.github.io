@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "pnpm catalog:build && pnpm --filter @repo/web run dev",
     "build": "pnpm panda:codegen && pnpm catalog:build && pnpm --filter @repo/web run build",
+    "compress:static": "node scripts/compress-static.mjs",
     "lint": "pnpm -r --if-present run lint",
     "typecheck": "pnpm panda:codegen && pnpm -r --if-present run typecheck",
     "test": "pnpm -r --if-present run test",

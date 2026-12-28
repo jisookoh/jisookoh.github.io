@@ -7,6 +7,8 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, expect, it, vi } from 'vitest';
 import { CatalogHero } from './catalog-hero';
+import { buildDetailPanelData } from './detail-panel-data';
+import { DetailPanels } from './detail-panels';
 import { dictionary } from './dictionary';
 import { ExampleCard } from './example-card';
 
@@ -61,4 +63,15 @@ it('applies shared options, hash navigation and reset without fetching React cod
   expect(await screen.findByRole('button', { name: '저장하기' })).toBeTruthy();
   expect(window.location.hash).toBe('');
   expect(fetchSource).not.toHaveBeenCalled();
+});
+
+it('opens the keyboard and accessibility guide on demand', async () => {
+  const entry = dictionary.find((item) => item.id === 'button');
+  if (!entry) throw new Error('Missing button');
+  const data = buildDetailPanelData(entry);
+  const user = userEvent.setup();
+  render(<DetailPanels data={data} locale="ko" />);
+  await user.click(screen.getByRole('tab', { name: '키보드 & 접근성' }));
+  expect(await screen.findByRole('heading', { name: '키보드 조작' })).toBeTruthy();
+  expect(screen.getByText(`role: ${data.a11y.role}`)).toBeTruthy();
 });

@@ -97,6 +97,7 @@ export default defineConfig([
   globalIgnores([
     '**/.next/**',
     '**/.next-dev/**',
+    'apps/web/out/**',
     '**/next-env.d.ts',
     'node_modules/**',
     'coverage/**',
