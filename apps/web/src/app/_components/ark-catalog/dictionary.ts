@@ -1,13 +1,16 @@
+import { loadComponentLabels } from '../../../i18n/messages';
+import { cache } from 'react';
+import type { Locale } from '@/i18n';
 import { catalogData, projectData } from './catalog-data';
 
 export const categories = {
-  '입력과 선택':
+  inputs:
     'button checkbox switch radio-group select combobox field fieldset editable number-input password-input pin-input tags-input slider angle-slider rating-group color-picker date-input date-picker signature-pad file-upload toggle toggle-group segment-group',
-  '알림과 피드백': 'toast dialog tooltip callout progress-linear progress-circular skeleton',
-  탐색: 'tabs menu navigation-menu pagination steps toc tree-view listbox',
-  레이아웃: 'drawer accordion collapsible popover hover-card floating-panel scroll-area splitter',
-  콘텐츠: 'avatar chips carousel marquee image-cropper qr-code table json-tree-view code-editor',
-  '기타 도구': 'clipboard timer tour swap',
+  feedback: 'toast dialog tooltip callout progress-linear progress-circular skeleton',
+  navigation: 'tabs menu navigation-menu pagination steps toc tree-view listbox',
+  layout: 'drawer accordion collapsible popover hover-card floating-panel scroll-area splitter',
+  content: 'avatar chips carousel marquee image-cropper qr-code table json-tree-view code-editor',
+  tools: 'clipboard timer tour swap',
 };
 
 export const keywords: Record<string, string> = {
@@ -90,7 +93,41 @@ export const dictionary = [
   return entry;
 });
 
-export type Entry = (typeof dictionary)[number];
+type SourceEntry = (typeof dictionary)[number];
+type Example = Omit<SourceEntry['examples'][number], 'title' | 'description'> & {
+  title: string;
+  description: string;
+};
+export type Entry = Omit<SourceEntry, 'title' | 'description' | 'examples'> & {
+  title: string;
+  description: string;
+  examples: readonly [Example, ...Example[]];
+};
+
+export const loadCatalog = cache(async (locale: Locale): Promise<readonly Entry[]> => {
+  const labels = locale === 'ko' ? undefined : await loadComponentLabels(locale);
+  const titles =
+    locale === 'zh'
+      ? (await import('../../../../messages/examples/titles.zh.json')).default
+      : undefined;
+  const notes: Record<string, Record<string, string>> | undefined =
+    locale === 'en'
+      ? undefined
+      : (await import(`../../../../messages/examples/${locale}.json`)).default;
+  return dictionary.map((entry): Entry => {
+    const [first, ...rest] = entry.examples;
+    const example = (item: Example): Example => ({
+      ...item,
+      description: item === first ? (notes?.[entry.id]?.[item.id] ?? item.description) : '',
+      title:
+        locale === 'ko'
+          ? item.title
+          : (titles?.[item.id] ??
+            item.id.replaceAll('-', ' ').replace(/^./, (c) => c.toUpperCase())),
+    });
+    return { ...entry, ...labels?.[entry.id], examples: [example(first), ...rest.map(example)] };
+  });
+});
 
 export const normalize = (text: string) => text.toLowerCase().replace(/[\s_-]/g, '');
 

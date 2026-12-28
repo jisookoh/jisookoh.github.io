@@ -1,3 +1,4 @@
+import { loadDetail, loadThumbnails } from '@/i18n/messages';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { setRequestLocale } from 'next-intl/server';
@@ -7,7 +8,7 @@ import { CatalogShell } from '../../../_components/ark-catalog/catalog-shell';
 import { ComponentDetailView } from '../../../_components/ark-catalog/component-detail-view';
 import { ScrollHint } from '../../../_components/ark-catalog/scroll-hint';
 import { buildDetailPanelData } from '../../../_components/ark-catalog/detail-panel-data';
-import { dictionary } from '../../../_components/ark-catalog/dictionary';
+import { dictionary, loadCatalog } from '../../../_components/ark-catalog/dictionary';
 
 interface ComponentPageProps {
   params: Promise<{ locale: string; id: string }>;
@@ -19,10 +20,12 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: ComponentPageProps): Promise<Metadata> {
   const { locale, id } = await params;
-  const entry = dictionary.find((item) => item.id === id);
-  if (!entry || !isLocale(locale)) return {};
+  if (!isLocale(locale)) return {};
+  const entry = (await loadCatalog(locale)).find((item) => item.id === id);
+  if (!entry) return {};
   const siteUrl = getSiteUrl();
-  const title = `${entry.title} (${entry.english}) — Limpy`;
+  const title =
+    locale === 'en' ? `${entry.title} — Limpy` : `${entry.title} (${entry.english}) — Limpy`;
   const url = `${siteUrl}/${locale}/components/${entry.id}`;
 
   return {
@@ -47,11 +50,13 @@ export async function generateMetadata({ params }: ComponentPageProps): Promise<
 export default async function ComponentDetailPage({ params }: ComponentPageProps) {
   const { locale, id } = await params;
   if (!isLocale(locale)) notFound();
-  const entry = dictionary.find((item) => item.id === id);
+  const entries = await loadCatalog(locale);
+  const entry = entries.find((item) => item.id === id);
   if (!entry) notFound();
   setRequestLocale(locale);
 
-  const panelData = buildDetailPanelData(entry);
+  const { client, server } = await loadDetail(locale);
+  const panelData = buildDetailPanelData(entry, entries, locale === 'ko' ? undefined : server);
   const siteUrl = getSiteUrl();
   const pageUrl = `${siteUrl}/${locale}/components/${entry.id}`;
   const jsonLd = {
@@ -59,7 +64,7 @@ export default async function ComponentDetailPage({ params }: ComponentPageProps
     '@graph': [
       {
         '@type': 'TechArticle',
-        headline: `${entry.title} (${entry.english})`,
+        headline: locale === 'en' ? entry.title : `${entry.title} (${entry.english})`,
         description: entry.description,
         url: pageUrl,
         inLanguage: locale,
@@ -75,12 +80,18 @@ export default async function ComponentDetailPage({ params }: ComponentPageProps
   };
 
   return (
-    <CatalogShell locale={locale}>
+    <CatalogShell locale={locale} messages={client}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
-      <ComponentDetailView locale={locale} entry={entry} panelData={panelData} />
+      <ComponentDetailView
+        thumbnails={panelData.comparisons.length ? await loadThumbnails(locale) : undefined}
+        labels={server}
+        locale={locale}
+        entry={entry}
+        panelData={panelData}
+      />
       <ScrollHint />
     </CatalogShell>
   );

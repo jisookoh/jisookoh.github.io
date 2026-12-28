@@ -3,39 +3,6 @@
     "title": "Component Design System",
     "description": "Reusable UI component and design token catalog"
   },
-  "home": {
-    "eyebrow": "Ark UI Component Lab",
-    "title": "Component Design System",
-    "description": "Explore all 52 components and 474 feature examples from the Ark UI documentation. Search by component or feature and verify keyboard behavior with Tab and arrow keys.",
-    "catalogNavigation": "Component categories",
-    "sections": {
-      "foundations": {
-        "kicker": "01 Foundations",
-        "title": "Foundations and actions",
-        "description": "Semantic colors and the complete variants of the most frequently used display and action components."
-      },
-      "forms": {
-        "kicker": "02 Forms",
-        "title": "Forms and inputs",
-        "description": "Exercise native form behavior, generic collections, validation states, and keyboard input."
-      },
-      "navigation": {
-        "kicker": "03 Navigation",
-        "title": "Navigation and disclosure",
-        "description": "Verify focus flow across components that move between or progressively reveal content."
-      },
-      "overlays": {
-        "kicker": "04 Overlays",
-        "title": "Overlays and feedback",
-        "description": "Layered components that depend on portals, focus management, Escape dismissal, and live regions."
-      },
-      "advanced": {
-        "kicker": "05 Advanced",
-        "title": "Data and advanced interactions",
-        "description": "Exercise components with complex state and pointer handling, including trees, split panels, and image tools."
-      }
-    }
-  },
   "common": {
     "tableEmpty": "No data available",
     "tableSort": "Sort",
@@ -46,7 +13,10 @@
     "closeModal": "Close dialog",
     "closeToast": "Dismiss notification",
     "toastRegion": "Notifications",
-    "requestFailed": "Request failed"
+    "requestFailed": "Request failed",
+    "variants": "Style variants",
+    "dark": "Switch to dark mode",
+    "light": "Switch to light mode"
   },
   "notFound": {
     "title": "Page not found",

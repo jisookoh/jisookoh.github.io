@@ -1,23 +1,24 @@
 'use client';
 
+import { useLocale, useTranslations } from 'next-intl';
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { showcaseStyles as styles } from './design-system-showcase.styles';
 
 const galleries = {
-  controls: lazy(() =>
-    import('./form-controls-gallery').then((m) => ({ default: m.FormControlsGallery })),
-  ),
-  inputs: lazy(() =>
-    import('./form-inputs-gallery').then((m) => ({ default: m.FormInputsGallery })),
-  ),
-  navigation: lazy(() =>
-    import('./navigation-gallery').then((m) => ({ default: m.NavigationGallery })),
-  ),
-  overlays: lazy(() => import('./overlays-gallery').then((m) => ({ default: m.OverlaysGallery }))),
-  advanced: lazy(() => import('./advanced-gallery').then((m) => ({ default: m.AdvancedGallery }))),
+  controls: 'form-controls',
+  inputs: 'form-inputs',
+  navigation: 'navigation',
+  overlays: 'overlays',
+  advanced: 'advanced',
 };
-
+function gallery(name: string, locale: string) {
+  return lazy<() => React.ReactElement>(
+    () => import(`../../../../.catalog/galleries/${locale}/${name}-gallery.tsx`),
+  );
+}
+const cache = new Map<string, ReturnType<typeof gallery>>();
 export function DeferredGallery({ name }: { name: keyof typeof galleries }) {
+  const t = useTranslations('variants');
   const [visible, setVisible] = useState(false);
   const marker = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -37,10 +38,13 @@ export function DeferredGallery({ name }: { name: keyof typeof galleries }) {
     observer.observe(marker.current);
     return () => observer.disconnect();
   }, []);
-  const Gallery = galleries[name];
+  const locale = useLocale();
+  const key = locale + '/' + name;
+  const Gallery = cache.get(key) ?? gallery(galleries[name], locale);
+  cache.set(key, Gallery);
   const fallback = (
     <div ref={marker} className={styles.placeholder} aria-busy="true">
-      예제 불러오는 중…
+      {t('loading')}
     </div>
   );
   return visible ? (

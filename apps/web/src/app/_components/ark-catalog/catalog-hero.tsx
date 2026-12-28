@@ -1,4 +1,5 @@
 'use client';
+import { useTranslations } from 'next-intl';
 
 import { lazy, Suspense, useState, type ReactNode, type RefObject } from 'react';
 import { Button } from '@repo/ui/button';
@@ -6,7 +7,6 @@ import { Field } from '@repo/ui/field';
 import { Search, X } from '@repo/ui/icons';
 import { catalogStyles as s } from './catalog.styles';
 
-const suggestions = ['말풍선', '전자 서명', '잠깐 뜨는 알림'] as const;
 const MoreSuggestions = lazy(() => import('./more-suggestions'));
 
 export function CatalogHero({
@@ -22,14 +22,15 @@ export function CatalogHero({
   onSearch: (value: string) => void;
   onSubmit: () => void;
 }) {
+  const t = useTranslations('page');
   const [showSuggestions, setShowSuggestions] = useState(false);
   return (
     <section className={s.hero}>
       <div className={s.finder}>
         <h1 className={s.heading}>
-          찾고, 만지고,
+          {t('find')}
           <br />
-          바로 쓰는 <span>UI 도감</span>
+          {t('use')} <span>{t('guide')}</span>
         </h1>
         <form
           role="search"
@@ -43,15 +44,15 @@ export function CatalogHero({
             <Field.Input
               ref={inputRef}
               type="search"
-              aria-label="컴포넌트 검색"
-              placeholder="이름이나 생김새로 검색해 보세요"
+              aria-label={t('search')}
+              placeholder={t('placeholder')}
               value={query}
               onChange={(event) => onSearch(event.currentTarget.value)}
             />
             {query ? (
               <button
                 type="button"
-                aria-label="검색어 지우기"
+                aria-label={t('clear')}
                 onClick={() => {
                   onSearch('');
                   inputRef.current?.focus();
@@ -66,24 +67,26 @@ export function CatalogHero({
         </form>
         <div className={s.hints}>
           <div className={s.hintsGroup}>
-            <span>이렇게 찾아봐요</span>
-            {suggestions.map((word) => (
-              <Button
-                type="button"
-                size="sm"
-                visual="ghost"
-                key={word}
-                onClick={() => onSearch(word)}
-              >
-                {word}
-              </Button>
-            ))}
+            <span>{t('try')}</span>
+            {t('suggestions')
+              .split(',')
+              .map((word) => (
+                <Button
+                  type="button"
+                  size="sm"
+                  visual="ghost"
+                  key={word}
+                  onClick={() => onSearch(word)}
+                >
+                  {word}
+                </Button>
+              ))}
           </div>
           {showSuggestions ? (
             <Suspense
               fallback={
                 <button type="button" className={s.moreHintBtn} aria-busy="true">
-                  불러오는 중…
+                  {t('loading')}
                 </button>
               }
             >
@@ -101,7 +104,7 @@ export function CatalogHero({
               aria-haspopup="dialog"
               onClick={() => setShowSuggestions(true)}
             >
-              더보기 +
+              {t('more')}
             </button>
           )}
         </div>

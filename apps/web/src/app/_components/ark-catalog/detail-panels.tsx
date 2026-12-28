@@ -1,3 +1,4 @@
+import type { DetailLabels, ThumbnailLabels } from '@/i18n/messages';
 import Link from 'next/link';
 import { CalloutRoot, CalloutIcon, CalloutTitle, CalloutDescription } from '@repo/ui/callout';
 import { Chips } from '@repo/ui/chips';
@@ -7,23 +8,35 @@ import { catalogStyles as s } from './catalog.styles';
 import type { DetailPanelData } from './detail-panel-data';
 import { Thumbnail } from './thumbnail';
 
-export function DetailPanels({ data, locale }: { data: DetailPanelData; locale: string }) {
+export function DetailPanels({
+  thumbnails,
+  labels,
+  data,
+  locale,
+}: {
+  thumbnails?: ThumbnailLabels | undefined;
+  labels: DetailLabels;
+  data: DetailPanelData;
+  locale: string;
+}) {
   const { entryTitle, parts, propRows, shortcuts, a11y, comparisons } = data;
 
   return (
-    <section className={s.detailDoc} aria-label="컴포넌트 상세 가이드">
+    <section className={s.detailDoc} id="component-guide" aria-label={labels.guide}>
       <TabsRoot lazyMount defaultValue="api" variant="line">
         <TabsList className={s.docTabList}>
-          <TabsTrigger value="api">API &amp; 파트 구조</TabsTrigger>
-          <TabsTrigger value="a11y">키보드 &amp; 접근성</TabsTrigger>
+          <TabsTrigger value="api">{labels.api}</TabsTrigger>
+          <TabsTrigger value="a11y">{labels.access}</TabsTrigger>
           {comparisons.length > 0 && (
-            <TabsTrigger value="compare">비슷한 컴포넌트 ({comparisons.length})</TabsTrigger>
+            <TabsTrigger value="compare">
+              {labels.compare} ({comparisons.length})
+            </TabsTrigger>
           )}
         </TabsList>
 
         <TabsContent value="api" className={s.docTabContent}>
           <div className={s.docBlock}>
-            <h3>기능 예제에서 쓰는 파트</h3>
+            <h3>{labels.parts}</h3>
             <div className={s.chipWrap}>
               {parts.map((part) => (
                 <Chips key={part} size="sm" tone="info">
@@ -35,16 +48,18 @@ export function DetailPanels({ data, locale }: { data: DetailPanelData; locale: 
 
           {propRows.length > 0 ? (
             <div className={s.docBlock}>
-              <h3>기본 예제 속성 · {data.scope}</h3>
+              <h3>
+                {labels.props} · {data.scope}
+              </h3>
               <div className={s.tableWrap}>
                 <table className={s.apiTable}>
                   <thead>
                     <tr>
-                      <th scope="col">미리보기</th>
-                      <th scope="col">적용 API</th>
-                      <th scope="col">타입</th>
-                      <th scope="col">예제 기본값</th>
-                      <th scope="col">설명</th>
+                      <th scope="col">{labels.preview}</th>
+                      <th scope="col">{labels.binding}</th>
+                      <th scope="col">{labels.type}</th>
+                      <th scope="col">{labels.defaults}</th>
+                      <th scope="col">{labels.description}</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -70,30 +85,32 @@ export function DetailPanels({ data, locale }: { data: DetailPanelData; locale: 
               </div>
             </div>
           ) : (
-            <p className={s.note}>이 컴포넌트는 기본 예제 구조로 사용됩니다.</p>
+            <p className={s.note}>{labels.basic}</p>
           )}
         </TabsContent>
 
         <TabsContent value="a11y" className={s.docTabContent}>
           <div className={s.docBlock}>
             <h3>
-              <KeyboardIcon size={16} aria-hidden /> 키보드 조작
+              <KeyboardIcon size={16} aria-hidden /> {labels.keyboard}
             </h3>
             <div className={s.tableWrap}>
               <table className={s.apiTable}>
                 <thead>
                   <tr>
-                    <th scope="col">키</th>
-                    <th scope="col">동작</th>
+                    <th scope="col">{labels.key}</th>
+                    <th scope="col">{labels.action}</th>
                   </tr>
                 </thead>
                 <tbody>
                   {shortcuts.map((item) => (
                     <tr key={item.keys}>
                       <td>
-                        <kbd className={s.kbdKey}>{item.keys}</kbd>
+                        <kbd className={s.kbdKey}>
+                          {item.keys === 'digits' ? labels.guideText.digits : item.keys}
+                        </kbd>
                       </td>
-                      <td>{item.action}</td>
+                      <td>{labels.guideText[item.action]}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -102,18 +119,18 @@ export function DetailPanels({ data, locale }: { data: DetailPanelData; locale: 
           </div>
 
           <div className={s.docBlock}>
-            <h3>ARIA &amp; 시맨틱 정보</h3>
+            <h3>{labels.aria}</h3>
             <CalloutRoot tone="info" visual="outline">
               <CalloutIcon>
                 <Info aria-hidden />
               </CalloutIcon>
               <CalloutTitle>role: {a11y.role}</CalloutTitle>
               <CalloutDescription>
-                {a11y.note}
+                {labels.guideText[a11y.note]}
                 <div className={s.chipWrap} style={{ marginTop: '0.5rem' }}>
                   {a11y.aria.map((attr) => (
                     <Chips key={attr} size="sm" tone="info">
-                      {attr}
+                      {attr === 'busy' ? labels.guideText.busy : attr}
                     </Chips>
                   ))}
                 </div>
@@ -137,18 +154,18 @@ export function DetailPanels({ data, locale }: { data: DetailPanelData; locale: 
                       {entryTitle} vs {item.otherTitle}
                     </strong>
                     <span className={s.compareLink}>
-                      이동 <ArrowUpRight size={14} aria-hidden />
+                      {labels.go} <ArrowUpRight size={14} aria-hidden />
                     </span>
                   </div>
-                  <Thumbnail id={item.otherId} />
+                  {thumbnails && <Thumbnail copy={thumbnails} id={item.otherId} />}
                   <dl className={s.compareDl}>
                     <div>
                       <dt>{entryTitle}</dt>
-                      <dd>{item.whenToUse}</dd>
+                      <dd>{labels.guideText[item.whenToUse]}</dd>
                     </div>
                     <div>
                       <dt>{item.otherTitle}</dt>
-                      <dd>{item.otherWhenToUse}</dd>
+                      <dd>{labels.guideText[item.otherWhenToUse]}</dd>
                     </div>
                   </dl>
                 </Link>

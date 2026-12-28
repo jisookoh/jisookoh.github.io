@@ -1,0 +1,242 @@
+{
+  "accordion": {
+    "title": "Accordion",
+    "description": "Expand or collapse sections using their headings."
+  },
+  "angle-slider": {
+    "title": "Angle Slider",
+    "description": "Set an angle by rotating a handle."
+  },
+  "avatar": {
+    "title": "Avatar",
+    "description": "Display a profile image with a fallback."
+  },
+  "carousel": {
+    "title": "Carousel",
+    "description": "Browse slides using buttons or gestures."
+  },
+  "checkbox": {
+    "title": "Checkbox",
+    "description": "Turn individual options on or off."
+  },
+  "clipboard": {
+    "title": "Clipboard",
+    "description": "Copy content to the clipboard."
+  },
+  "collapsible": {
+    "title": "Collapsible",
+    "description": "Show or hide a block of content."
+  },
+  "color-picker": {
+    "title": "Color Picker",
+    "description": "Choose a color visually or enter its value."
+  },
+  "combobox": {
+    "title": "Combobox",
+    "description": "Filter a list by typing and select a result."
+  },
+  "date-input": {
+    "title": "Date Input",
+    "description": "Enter a date one segment at a time."
+  },
+  "date-picker": {
+    "title": "Date Picker",
+    "description": "Pick a date or range on a calendar."
+  },
+  "dialog": {
+    "title": "Dialog",
+    "description": "Present a focused task in a modal window."
+  },
+  "drawer": {
+    "title": "Drawer",
+    "description": "Slide a panel in from the edge of the screen."
+  },
+  "editable": {
+    "title": "Editable",
+    "description": "Edit text directly in place."
+  },
+  "field": {
+    "title": "Field",
+    "description": "Connect an input to its label, hint and error message."
+  },
+  "fieldset": {
+    "title": "Fieldset",
+    "description": "Group related fields under one legend."
+  },
+  "file-upload": {
+    "title": "File Upload",
+    "description": "Select or drop files to upload."
+  },
+  "floating-panel": {
+    "title": "Floating Panel",
+    "description": "Move and resize a floating window."
+  },
+  "image-cropper": {
+    "title": "Image Cropper",
+    "description": "Select and adjust the area of an image to keep."
+  },
+  "hover-card": {
+    "title": "Hover Card",
+    "description": "Preview additional content on hover or focus."
+  },
+  "listbox": {
+    "title": "Listbox",
+    "description": "Select one or more items from a list."
+  },
+  "marquee": {
+    "title": "Marquee",
+    "description": "Scroll content continuously across the screen."
+  },
+  "menu": {
+    "title": "Menu",
+    "description": "Choose an action from a menu."
+  },
+  "navigation-menu": {
+    "title": "Navigation Menu",
+    "description": "Explore grouped navigation links."
+  },
+  "number-input": {
+    "title": "Number Input",
+    "description": "Enter a number or adjust it in steps."
+  },
+  "pagination": {
+    "title": "Pagination",
+    "description": "Navigate between pages of results."
+  },
+  "password-input": {
+    "title": "Password Input",
+    "description": "Enter a password and toggle its visibility."
+  },
+  "pin-input": {
+    "title": "Pin Input",
+    "description": "Enter a PIN or one-time password (OTP) across multiple fields."
+  },
+  "popover": {
+    "title": "Popover",
+    "description": "Show contextual content next to a trigger."
+  },
+  "progress-circular": {
+    "title": "Progress - Circular",
+    "description": "Show task progress around a circle."
+  },
+  "progress-linear": {
+    "title": "Progress - Linear",
+    "description": "Show task progress along a bar."
+  },
+  "qr-code": {
+    "title": "QR Code",
+    "description": "Generate a QR code from text or a link."
+  },
+  "radio-group": {
+    "title": "Radio Group",
+    "description": "Choose one option from a group."
+  },
+  "rating-group": {
+    "title": "Rating Group",
+    "description": "Select a rating using a row of icons."
+  },
+  "scroll-area": {
+    "title": "Scroll Area",
+    "description": "Scroll through content inside a bounded area."
+  },
+  "segment-group": {
+    "title": "Segment Group",
+    "description": "Switch between related options or views."
+  },
+  "select": {
+    "title": "Select",
+    "description": "Choose an option from a dropdown list."
+  },
+  "signature-pad": {
+    "title": "Signature Pad",
+    "description": "Draw a signature with a pointer or touch."
+  },
+  "slider": {
+    "title": "Slider",
+    "description": "Drag a handle to set a value or range."
+  },
+  "splitter": {
+    "title": "Splitter",
+    "description": "Resize adjacent panels by dragging a divider."
+  },
+  "steps": {
+    "title": "Steps",
+    "description": "Track and navigate a multi-step process."
+  },
+  "switch": {
+    "title": "Switch",
+    "description": "Turn a setting on or off."
+  },
+  "tabs": {
+    "title": "Tabs",
+    "description": "Switch between related panels of content."
+  },
+  "tags-input": {
+    "title": "Tags Input",
+    "description": "Enter, edit and remove tags."
+  },
+  "timer": {
+    "title": "Timer",
+    "description": "Count up or down and control the timer."
+  },
+  "toc": {
+    "title": "Table of Contents",
+    "description": "Navigate between headings on a page."
+  },
+  "toast": {
+    "title": "Toast",
+    "description": "Show a temporary notification without interrupting work."
+  },
+  "toggle": {
+    "title": "Toggle",
+    "description": "Toggle a button between pressed and unpressed states."
+  },
+  "toggle-group": {
+    "title": "Toggle Group",
+    "description": "Select one or more related toggle buttons."
+  },
+  "tooltip": {
+    "title": "Tooltip",
+    "description": "Show a short hint on hover or keyboard focus."
+  },
+  "tour": {
+    "title": "Tour",
+    "description": "Guide users through an interface step by step."
+  },
+  "tree-view": {
+    "title": "Tree View",
+    "description": "Explore hierarchical data by expanding nodes."
+  },
+  "button": {
+    "title": "Button",
+    "description": "Trigger an action with a click or a key press."
+  },
+  "chips": {
+    "title": "Chips",
+    "description": "Display compact labels for categories or states."
+  },
+  "skeleton": {
+    "title": "Skeleton",
+    "description": "Reserve space while content loads."
+  },
+  "callout": {
+    "title": "Callout",
+    "description": "Highlight important information within a page."
+  },
+  "code-editor": {
+    "title": "Code editor",
+    "description": "View and edit source code."
+  },
+  "table": {
+    "title": "Table",
+    "description": "Organize data into rows and columns."
+  },
+  "json-tree-view": {
+    "title": "JSON tree view",
+    "description": "Inspect nested JSON data by expanding nodes."
+  },
+  "swap": {
+    "title": "Swap",
+    "description": "Switch between two pieces of content."
+  }
+}

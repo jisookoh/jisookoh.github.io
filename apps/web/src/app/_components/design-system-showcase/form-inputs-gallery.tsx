@@ -26,7 +26,7 @@ import { SignaturePad } from '@repo/ui/signature-pad';
 import { Slider } from '@repo/ui/slider';
 import { TagsInput } from '@repo/ui/tags-input';
 
-import { displayLabel, ShowcaseCard, VariantRow } from './showcase-card';
+import { VariantLabel, ShowcaseCard, VariantRow } from './showcase-card';
 import { showInteractionResult } from './showcase-feedback';
 
 interface OptionItem {
@@ -88,12 +88,7 @@ function DatePickerCalendar() {
 export function FormInputsGallery() {
   return (
     <>
-      <ShowcaseCard
-        description="solid/subtle 형태와 단일·범위 값을 키보드 및 포인터로 조작합니다."
-        id="slider"
-        interactive
-        name="슬라이더"
-      >
+      <ShowcaseCard id="slider" interactive>
         <VariantRow label="range">
           {(['solid', 'subtle'] as const).map((variant) => (
             <Slider.Root
@@ -107,7 +102,9 @@ export function FormInputsGallery() {
               thumbCollisionBehavior="push"
               variant={variant}
             >
-              <Slider.Label>{displayLabel(variant)} 범위</Slider.Label>
+              <Slider.Label>
+                <VariantLabel value={variant} /> 범위
+              </Slider.Label>
               <Slider.ValueText />
               <Slider.Control>
                 <Slider.Track>
@@ -177,12 +174,7 @@ export function FormInputsGallery() {
         </VariantRow>
       </ShowcaseCard>
 
-      <ShowcaseCard
-        description="0–359° 값을 원형 제스처와 방향키로 조절합니다."
-        id="angle-slider"
-        interactive
-        name="각도 슬라이더"
-      >
+      <ShowcaseCard id="angle-slider" interactive>
         <AngleSlider.Root
           aria-label="회전"
           defaultValue={45}
@@ -205,12 +197,7 @@ export function FormInputsGallery() {
         </AngleSlider.Root>
       </ShowcaseCard>
 
-      <ShowcaseCard
-        description="별점의 선택·호버 상태와 방향키/Home/End 동작을 확인합니다."
-        id="rating-group"
-        interactive
-        name="별점"
-      >
+      <ShowcaseCard id="rating-group" interactive>
         <VariantRow label="half step">
           <RatingGroup.Root
             allowHalf
@@ -247,12 +234,7 @@ export function FormInputsGallery() {
         </VariantRow>
       </ShowcaseCard>
 
-      <ShowcaseCard
-        description="Enter로 태그를 추가하고 각 태그를 키보드로 편집·삭제할 수 있습니다."
-        id="tags-input"
-        interactive
-        name="태그 입력"
-      >
+      <ShowcaseCard id="tags-input" interactive>
         <TagsInput.Root
           addOnPaste
           blurBehavior="add"
@@ -293,12 +275,7 @@ export function FormInputsGallery() {
         </TagsInput.Root>
       </ShowcaseCard>
 
-      <ShowcaseCard
-        description="드래그 앤 드롭, 파일 선택, 개별 삭제와 전체 삭제를 제공합니다."
-        id="file-upload"
-        interactive
-        name="파일 업로드"
-      >
+      <ShowcaseCard id="file-upload" interactive>
         <FileUpload.Root
           accept={['image/*']}
           maxFileSize={2_000_000}
@@ -341,12 +318,7 @@ export function FormInputsGallery() {
         </FileUpload.Root>
       </ShowcaseCard>
 
-      <ShowcaseCard
-        description="포인터 입력 경로를 유지하며 명시적인 지우기 버튼과 숨은 폼 값을 제공합니다."
-        id="signature-pad"
-        interactive
-        name="서명 패드"
-      >
+      <ShowcaseCard id="signature-pad" interactive>
         <SignaturePad.Root
           defaultPaths={['M10 40L45 68L95 18']}
           name="signature"
@@ -365,12 +337,7 @@ export function FormInputsGallery() {
         </SignaturePad.Root>
       </ShowcaseCard>
 
-      <ShowcaseCard
-        description="날짜 세그먼트마다 spinbutton 의미와 숫자 편집 규칙을 제공합니다."
-        id="date-input"
-        interactive
-        name="날짜 입력"
-      >
+      <ShowcaseCard id="date-input" interactive>
         <DateInput.Root
           defaultValue={[parseDate('2026-10-16')]}
           locale="ko-KR"
@@ -391,12 +358,7 @@ export function FormInputsGallery() {
         </DateInput.Root>
       </ShowcaseCard>
 
-      <ShowcaseCard
-        description="입력 필드와 달력 그리드가 연결되며 방향키·PageUp/PageDown을 지원합니다."
-        id="date-picker"
-        interactive
-        name="날짜 선택"
-      >
+      <ShowcaseCard id="date-picker" interactive>
         <DatePicker.Root
           defaultValue={[parseDate('2026-10-16')]}
           locale="ko-KR"
@@ -430,12 +392,7 @@ export function FormInputsGallery() {
         </DatePicker.Root>
       </ShowcaseCard>
 
-      <ShowcaseCard
-        description="제네릭 컬렉션을 사용한 단일 선택 드롭다운입니다."
-        id="select"
-        interactive
-        name="선택 목록"
-      >
+      <ShowcaseCard id="select" interactive>
         <Select.Root
           collection={optionCollection}
           defaultValue={['react']}
@@ -506,12 +463,7 @@ export function FormInputsGallery() {
         </Select.Root>
       </ShowcaseCard>
 
-      <ShowcaseCard
-        description="검색 입력, 필터링, 방향키 탐색과 선택을 결합합니다."
-        id="combobox"
-        interactive
-        name="콤보박스"
-      >
+      <ShowcaseCard id="combobox" interactive>
         <Combobox.Root
           closeOnSelect={false}
           collection={optionCollection}
@@ -544,12 +496,7 @@ export function FormInputsGallery() {
         </Combobox.Root>
       </ShowcaseCard>
 
-      <ShowcaseCard
-        description="항상 보이는 선택 목록으로 방향키, typeahead, Enter 선택을 지원합니다."
-        id="listbox"
-        interactive
-        name="목록 상자"
-      >
+      <ShowcaseCard id="listbox" interactive>
         <Listbox.Root
           collection={optionCollection}
           defaultValue={['next']}
@@ -573,12 +520,7 @@ export function FormInputsGallery() {
         </Listbox.Root>
       </ShowcaseCard>
 
-      <ShowcaseCard
-        description="2D 색상 영역, hue 슬라이더, hex 입력과 빠른 색상 선택을 제공합니다."
-        id="color-picker"
-        interactive
-        name="색상 선택"
-      >
+      <ShowcaseCard id="color-picker" interactive>
         <ColorPicker.Root
           defaultValue={parseColor('hsla(260, 90%, 58%, 1)')}
           name="brandColor"

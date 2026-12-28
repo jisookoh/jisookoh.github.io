@@ -24,12 +24,7 @@ export const Horizontal = () => (
             } as SystemStyleObject),
           )}
         >
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt
-          ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation
-          ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in
-          reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur
-          sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id
-          est laborum.
+          {'오른쪽으로 스크롤해 화면 너비를 넘어 이어지는 내용을 읽어 보세요. 가로 스크롤바를 끌면 원하는 위치로 이동할 수 있습니다. '.repeat(5)}
         </p>
       </ScrollArea.Content>
     </ScrollArea.Viewport>

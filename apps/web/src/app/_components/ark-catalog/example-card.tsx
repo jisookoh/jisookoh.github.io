@@ -1,4 +1,5 @@
 'use client';
+import { useTranslations } from 'next-intl';
 
 import { useEffect, useState } from 'react';
 import dynamic from 'next/dynamic';
@@ -8,14 +9,15 @@ import { catalogStyles as styles } from './catalog.styles';
 import type { Entry } from './dictionary';
 import { buildDetailHash, parseDetailHash } from './url-options';
 import { recordRecentItem } from './use-storage-list';
-import type { ExampleOptions } from './options';
+import type { ExampleOptions, OptionSchema } from './options';
 
 function PickerSkeleton() {
   return <div className={styles.pickerSkeleton} aria-hidden />;
 }
 
 function PanelSkeleton() {
-  return <div className={styles.codeSkeleton} role="status" aria-label="예제를 불러오는 중" />;
+  const t = useTranslations('page');
+  return <div className={styles.codeSkeleton} role="status" aria-label={t('loading')} />;
 }
 
 const ExamplePicker = dynamic(() => import('./example-panels').then((m) => m.ExamplePicker), {
@@ -31,7 +33,14 @@ const CodePane = dynamic(() => import('./example-panels').then((m) => m.CodePane
   loading: PanelSkeleton,
 });
 
-export function ExampleCard({ entry }: { entry: Entry }) {
+export function ExampleCard({
+  entry,
+  defaultSchema,
+}: {
+  entry: Entry;
+  defaultSchema: OptionSchema | undefined;
+}) {
+  const t = useTranslations('page');
   const [hash, setHash] = useState('');
   const { exampleId, options: selectedOptions } = parseDetailHash(hash, entry.id);
   useEffect(() => {
@@ -42,6 +51,7 @@ export function ExampleCard({ entry }: { entry: Entry }) {
     return () => window.removeEventListener('hashchange', sync);
   }, [entry.id]);
   const example = entry.examples.find((item) => item.id === exampleId) ?? entry.examples[0];
+  const schema = example === entry.examples[0] ? defaultSchema : undefined;
   const [revision, setRevision] = useState(0);
   function select(id: string, next?: ExampleOptions, defaults?: ExampleOptions) {
     const nextHash = buildDetailHash(id, next, defaults, entry.examples[0].id);
@@ -53,7 +63,7 @@ export function ExampleCard({ entry }: { entry: Entry }) {
     <div className={styles.workspace}>
       <section className={styles.pane}>
         <div className={styles.tools}>
-          <h2>미리보기</h2>
+          <h2>{t('preview')}</h2>
           <Button
             size="sm"
             visual="ghost"
@@ -63,19 +73,17 @@ export function ExampleCard({ entry }: { entry: Entry }) {
             }}
           >
             <RotateCcw size={16} aria-hidden />
-            초기화
+            {t('reset')}
           </Button>
         </div>
 
         <ExamplePicker entry={entry} example={example} select={select} />
 
-        {example.description && (
-          <p lang="en" className={styles.note}>
-            {example.description}
-          </p>
-        )}
+        {example.description && <p className={styles.note}>{example.description}</p>}
 
         <PreviewBody
+          entry={entry}
+          schema={schema}
           example={example}
           selectedOptions={selectedOptions}
           select={select}
@@ -83,7 +91,7 @@ export function ExampleCard({ entry }: { entry: Entry }) {
         />
       </section>
 
-      <CodePane entry={entry} example={example} selectedOptions={selectedOptions} />
+      <CodePane schema={schema} entry={entry} example={example} selectedOptions={selectedOptions} />
     </div>
   );
 }

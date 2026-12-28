@@ -1,22 +1,13 @@
 import { defineSlotRecipe } from '@pandacss/dev';
 export const toastSlotRecipe = defineSlotRecipe({
   className: 'toast',
-  slots: [
-    'toaster',
-    'root',
-    'statusIcon',
-    'title',
-    'description',
-    'actionTrigger',
-    'closeTrigger',
-  ],
+  slots: ['toaster', 'root', 'statusIcon', 'title', 'description', 'actionTrigger', 'closeTrigger'],
   base: {
     toaster: {
       display: 'flex',
       flexDirection: 'column',
       gap: 'var(--gap)',
-      maxW:
-        'calc(100vw - var(--viewport-offset-left) - var(--viewport-offset-right) - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px))',
+      maxW: 'calc(100vw - var(--viewport-offset-left) - var(--viewport-offset-right) - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px))',
       pointerEvents: 'none',
       width: '20rem',
       zIndex: 'toast',
@@ -48,8 +39,7 @@ export const toastSlotRecipe = defineSlotRecipe({
       scale: 'var(--scale, 1)',
       touchAction: 'none',
       transformOrigin: 'bottom center',
-      transition:
-        'translate 400ms, scale 400ms, opacity 400ms, height 400ms, box-shadow 200ms',
+      transition: 'translate 400ms, scale 400ms, opacity 400ms, height 400ms, box-shadow 200ms',
       transitionTimingFunction: 'cubic-bezier(0.21, 1.02, 0.73, 1)',
       translate: 'var(--x) var(--y)',
       width: 'full',
@@ -59,39 +49,9 @@ export const toastSlotRecipe = defineSlotRecipe({
         transition: 'translate 400ms, scale 400ms, opacity 200ms',
         transitionTimingFunction: 'cubic-bezier(0.06, 0.71, 0.55, 1)',
       },
-      '&[data-type=success]': {
-        bg: 'success',
-        borderColor: 'success',
-        color: 'neutral.0',
-        '& [data-part=action-trigger]': { _inactiveHover: { bg: 'success.700' } },
-        '& [data-part=close-trigger]': { _active: { bg: 'success.700' }, _inactiveHover: { bg: 'success.700' } },
-      },
-      '&[data-type=warning]': {
-        borderColor: 'warning',
-        bg: 'warning',
-        color: 'neutral.0',
-        '& [data-part=action-trigger]': { _inactiveHover: { bg: 'warning.700' } },
-        '& [data-part=close-trigger]': { _active: { bg: 'warning.700' }, _inactiveHover: { bg: 'warning.700' } },
-      },
-      '&[data-type=error]': {
-        bg: 'danger',
-        borderColor: 'danger',
-        color: 'neutral.0',
-        '& [data-part=action-trigger]': { _inactiveHover: { bg: 'danger.700' } },
-        '& [data-part=close-trigger]': { _active: { bg: 'danger.700' }, _inactiveHover: { bg: 'danger.700' } },
-      },
       '&[data-type=info], &[data-type=loading]': {
         '& [data-part=status-icon]': {
           color: 'interactive',
-        },
-      },
-      '&[data-type=success], &[data-type=warning], &[data-type=error]': {
-        '& [data-part=action-trigger]': {
-          borderColor: 'neutral.0',
-          color: 'neutral.0',
-        },
-        '& [data-part=close-trigger], & [data-part=description], & [data-part=status-icon]': {
-          color: 'neutral.0',
         },
       },
       _focusWithin: { boxShadow: 'focus' },
@@ -169,7 +129,66 @@ export const toastSlotRecipe = defineSlotRecipe({
       md: {},
       lg: { root: { p: '5', pr: '12' }, toaster: { width: '24rem' } },
     },
-    variant: { solid: {}, subtle: { root: { bg: 'surface' } } },
+    variant: {
+      solid: {
+        root: {
+          '&[data-type=success]': {
+            bg: 'success',
+            borderColor: 'success',
+            '& [data-part=action-trigger]': { _inactiveHover: { bg: 'success.700' } },
+            '& [data-part=close-trigger]': {
+              _active: { bg: 'success.700' },
+              _inactiveHover: { bg: 'success.700' },
+            },
+          },
+          '&[data-type=warning]': {
+            bg: 'warning',
+            borderColor: 'warning',
+            '& [data-part=action-trigger]': { _inactiveHover: { bg: 'warning.700' } },
+            '& [data-part=close-trigger]': {
+              _active: { bg: 'warning.700' },
+              _inactiveHover: { bg: 'warning.700' },
+            },
+          },
+          '&[data-type=error]': {
+            bg: 'danger',
+            borderColor: 'danger',
+            '& [data-part=action-trigger]': { _inactiveHover: { bg: 'danger.700' } },
+            '& [data-part=close-trigger]': {
+              _active: { bg: 'danger.700' },
+              _inactiveHover: { bg: 'danger.700' },
+            },
+          },
+          '&[data-type=success], &[data-type=warning], &[data-type=error]': {
+            color: 'neutral.0',
+            '& [data-part=action-trigger]': {
+              borderColor: 'neutral.0',
+              color: 'neutral.0',
+            },
+            '& [data-part=close-trigger], & [data-part=description], & [data-part=status-icon]': {
+              color: 'neutral.0',
+            },
+          },
+        },
+      },
+      subtle: {
+        root: {
+          bg: 'surface',
+          '&[data-type=success]': {
+            borderColor: 'success',
+            '& [data-part=status-icon]': { color: 'successText' },
+          },
+          '&[data-type=warning]': {
+            borderColor: 'warning',
+            '& [data-part=status-icon]': { color: 'warningText' },
+          },
+          '&[data-type=error]': {
+            borderColor: 'danger',
+            '& [data-part=status-icon]': { color: 'dangerText' },
+          },
+        },
+      },
+    },
   },
   defaultVariants: { size: 'md', variant: 'solid' },
 });

@@ -1,0 +1,536 @@
+{
+  "accordion": {
+    "basic": "用 defaultValue 指定初始展开项。",
+    "controlled": "用 value 和 onValueChange 控制展开项。",
+    "root-provider": "结合 RootProvider 和 useAccordion 钩子，可在组件外部访问状态并调用方法。",
+    "collapsible": "启用 collapsible 后可收起所有面板。",
+    "multiple": "启用 multiple 后可同时展开多个面板。",
+    "horizontal": "用 orientation 将默认的垂直布局改为水平布局。",
+    "lazy-mount": "lazyMount 在首次展开时渲染内容，unmountOnExit 在收起时移除内容。",
+    "context": "使用 Accordion.Context 或 useAccordionContext 读取状态。",
+    "item-context": "用 Accordion.ItemContext 或 useAccordionItemContext 读取单个项目的状态。"
+  },
+  "angle-slider": {
+    "basic": "Angle Slider 组件的基础用法。",
+    "controlled": "用 value 和 onValueChange 控制角度。",
+    "step": "用 step 设置角度步长。"
+  },
+  "avatar": {
+    "basic": "显示用户头像，加载失败时显示备用内容。",
+    "events": "用 onStatusChange 监听加载状态变化。",
+    "root-provider": "结合 RootProvider 和 useAvatar 钩子，可在组件外部访问状态并调用方法。"
+  },
+  "carousel": {
+    "controlled": "用 page 指定当前页，在 onPageChange 中更新状态来控制轮播。",
+    "root-provider": "结合 RootProvider 和 useCarousel 钩子，可在组件外部访问状态并调用方法。",
+    "autoplay": "为 Carousel.Root 设置 autoplay 和 loop 实现自动循环播放。",
+    "pause-on-hover": "悬停暂停需要自行实现，可调用 Carousel.Context 的 pause() 和 play()。",
+    "thumbnail-indicator": "在 Carousel.Indicator 中用缩略图替代默认圆点，预览各张幻灯片。",
+    "vertical": "为 Carousel.Root 设置 orientation=\"vertical\" 以纵向滚动。",
+    "dynamic-slides": "将幻灯片列表保存在状态中，增删时用 page 和 onPageChange 同步当前页。",
+    "scroll-to": "在 Carousel.Context 中调用 api.scrollToIndex(index) 跳到指定幻灯片。",
+    "slides-per-page": "用 Carousel.Root 的 slidesPerPage 同时显示多张，通过 api.pageSnapPoints 获取各页吸附点。",
+    "spacing": "用 Carousel.Root 的 spacing 设置间距，配合 slidesPerPage 调整每页数量。",
+    "variable-size": "启用 Carousel.Root 的 autoSize 后，各 Carousel.Item 可设置不同宽度。"
+  },
+  "checkbox": {
+    "default-checked": "用 defaultChecked 设置初始选中状态，后续状态由复选框自行管理。",
+    "controlled": "用 checked 和 onCheckedChange 控制勾选状态。",
+    "root-provider": "结合 RootProvider 和 useCheckbox 钩子，可在组件外部访问状态并调用方法。",
+    "disabled": "用 disabled 禁用复选框。",
+    "indeterminate": "用 indeterminate 显示部分选中状态。",
+    "with-field": "结合 Field 管理表单状态，关联复选框的帮助与错误信息。",
+    "with-form": "在 Checkbox.Root 上设置 name 和 value，使选中值随表单提交。",
+    "context": "通过 Checkbox.Context 或 useCheckboxContext 访问勾选状态和方法。",
+    "group": "用 Checkbox.Context 或 useCheckboxContext 访问状态和方法，用 Checkbox.Group 组合多个复选框。",
+    "group-controlled": "用 value 和 onValueChange 控制复选框组的选中值。",
+    "group-provider": "将 useCheckboxGroup 创建的状态传给 Checkbox.GroupProvider，从外部控制选项组。",
+    "group-with-invalid": "用 Checkbox.Group 的 invalid 将整组标记为无效。",
+    "group-with-max-selected": "用 maxSelectedValues 限制选择数量，达到上限后禁用其余选项。",
+    "group-with-select-all": "用父复选框控制全选，部分选中时自动显示半选状态。",
+    "group-with-form": "为表单内的 Checkbox.Group 设置 name，一起提交多个选中值。",
+    "group-with-fieldset": "用 Fieldset 包裹 Checkbox.Group，关联组标题、帮助和错误信息。"
+  },
+  "clipboard": {
+    "controlled": "在外部管理剪贴板的值，用 onValueChange 更新。",
+    "root-provider": "结合 RootProvider 和 useClipboard 钩子，可在组件外部访问状态并调用方法。",
+    "context": "通过 Clipboard.Context 或 useClipboardContext 访问 copied、value 等状态和方法。",
+    "copy-status": "在 onStatusChange 中检查 copied，显示复制成功提示。",
+    "timeout": "用 timeout 设置复制状态持续时间，默认 3000 毫秒。",
+    "value-text": "用 Clipboard.ValueText 展示当前待复制的值。"
+  },
+  "collapsible": {
+    "disabled": "用 disabled 禁止展开和折叠。",
+    "partial-collapse": "用 collapsedHeight 或 collapsedWidth 保留折叠尺寸，实现展开更多与收起。",
+    "nested": "嵌套折叠区域以创建层级结构。",
+    "lazy-mount": "用 lazyMount 在首次打开时挂载，用 unmountOnExit 在折叠时从 DOM 移除。",
+    "root-provider": "结合 RootProvider 和 useCollapsible 钩子，可在组件外部访问状态并调用方法。"
+  },
+  "color-picker": {
+    "controlled": "用 value 和 onValueChange 控制选中的颜色。",
+    "open-controlled": "用 open 和 onOpenChange 控制颜色选择器弹出框的开关。",
+    "root-provider": "结合 RootProvider 和 useColorPicker 钩子，可在组件外部访问状态并调用方法。",
+    "disabled": "用 disabled 禁用颜色选择器。",
+    "inline": "用 inline 将颜色选择器直接嵌入页面，无需弹出框。",
+    "input-only": "仅显示输入框、色块和取色器按钮。",
+    "slider-only": "仅用 RGB 通道滑块选色。",
+    "swatch-only": "仅显示预设色块。",
+    "swatches": "在选择器中添加预设色块以快速选色。",
+    "value-swatch": "在颜色区域和滑块旁显示当前色块。",
+    "with-field": "用 Field 管理选色器表单状态，关联 ARIA 标签、帮助与错误信息。",
+    "form-usage": "通过 HiddenInput 集成 React Hook Form 等表单库。",
+    "inside-dialog": "在对话框中使用颜色选择器。"
+  },
+  "combobox": {
+    "auto-highlight": "设置 inputBehavior=\"autohighlight\"，输入时自动高亮首个匹配项。",
+    "inline-autocomplete": "设置 inputBehavior=\"autocomplete\"，配合 startsWith 筛选自动补全首个匹配项。",
+    "grouping": "用集合的 groupBy 分组，通过 collection.group() 遍历各组。",
+    "with-field": "用 Field 管理组合框表单状态、ARIA 标签、帮助与错误信息。",
+    "context": "用 Combobox.Context 或 useComboboxContext 读取选中值与输入状态。",
+    "root-provider": "结合 RootProvider 和 useCombobox 钩子，可在组件外部访问状态并调用方法。",
+    "links": "用 asChild 将组合框选项渲染为链接。",
+    "rehydrate-value": "集合加载前已有 defaultValue 或 value 时，补载对应选项以恢复显示值。",
+    "highlight-matching-text": "高亮选项中与输入文字匹配的部分。",
+    "dynamic": "根据输入动态生成建议或自动补全选项。",
+    "creatable": "没有匹配项时允许新建标签、分类等选项。",
+    "multiple": "用 multiple 开启多选，在输入框上方显示选中标签。",
+    "async-search": "用 useAsyncList 根据输入异步加载大型列表或远程选项。",
+    "virtualized": "用 @tanstack/virtual 只渲染可见项，通过 scrollToIndexFn 同步键盘导航和滚动。",
+    "custom-object": "用 itemToString 和 itemToValue 将自定义对象映射为显示文本和选中值。",
+    "limit-results": "用 useListCollection 的 limit 限制 DOM 中渲染的项数。"
+  },
+  "date-input": {
+    "default-value": "用 parseDate 转换日期并设置 defaultValue。",
+    "controlled": "用 value 和 onValueChange 控制日期输入值。",
+    "root-provider": "结合 RootProvider 和 useDateInput 钩子，可在组件外部访问状态并调用方法。",
+    "granularity": "用 granularity 设置显示精度（day、hour、minute 或 second）。",
+    "time-only": "将 granularity 设为 minute 或 second，格式化时仅保留时间字段。",
+    "range": "将 selectionMode 设为 range，用两个 SegmentGroup 输入起止日期。",
+    "min-max": "用 parseDate 设置 min 和 max，超出范围的日期标为无效。",
+    "disabled": "用 disabled 禁用日期输入。",
+    "read-only": "设置 readOnly 后仍可聚焦，但无法编辑。",
+    "invalid": "用 invalid 标记日期输入错误。",
+    "leading-zeros": "用 shouldForceLeadingZeros 控制是否在个位数前补零。",
+    "localized": "用 locale 设置日期字段的语言和地区格式。",
+    "rtl": "将 dir 设为 rtl，从右向左显示。",
+    "with-clear-button": "结合 RootProvider 和 useDateInput，添加调用 clearValue 的清除按钮。",
+    "with-date-picker": "用 onValueChange 同步 DateInput 和 DatePicker，支持手动输入及日历选择。"
+  },
+  "date-picker": {
+    "default-value": "用 parseDate 转换日期并设置 defaultValue。",
+    "controlled": "用 value 和 onValueChange 控制选中的日期。",
+    "root-provider": "结合 RootProvider 和 useDatePicker 钩子，可在组件外部访问状态并调用方法。",
+    "default-view": "用 defaultView 设置日历初始视图（day、month 或 year）。",
+    "month-year-select": "在页头放置 MonthSelect 和 YearSelect 下拉框，快速切换月份和年份。",
+    "range-selection": "将 selectionMode 设为 range，分别显示开始和结束日期输入框。",
+    "multi-selection": "用 selectionMode=\"multiple\" 选择并显示多个日期。",
+    "max-selected-dates": "在 selectionMode=\"multiple\" 下用 maxSelectedDates 限制可选日期数量。",
+    "multiple-months": "用 numOfMonths 指定月份数，并排显示各月日历。",
+    "presets": "用 DatePicker.PresetTrigger 添加“最近 7 天”“本月”等快捷选项。",
+    "min-max": "用 parseDate 设置 min 和 max，禁用范围外的日期。",
+    "unavailable": "用 isDateUnavailable 禁用特定日期，此处禁用周末。",
+    "locale": "用 locale 设置语言和格式，用 startOfWeek 设置每周首日（0 为周日，1 为周一）。",
+    "month-picker": "将 defaultView 和 minView 设为 month，用 format 和 parse 处理月份的显示与输入。",
+    "year-picker": "将 defaultView 和 minView 设为 year，用 format 和 parse 处理年份的显示与输入。",
+    "inline": "用 inline 在页面内直接显示日历，无需弹窗。",
+    "format-parse": "自定义 parse 以支持“25/12”等日期输入格式。",
+    "month-picker-range": "将 selectionMode 设为 range，defaultView 和 minView 设为 month，选择月份范围。",
+    "year-picker-range": "将 selectionMode 设为 range，defaultView 和 minView 设为 year，选择年份范围。",
+    "select-today": "用上下文的 selectToday 添加选择当天日期的按钮。",
+    "fixed-weeks": "用 fixedWeeks 固定显示六周，避免切换月份时布局跳动。",
+    "form": "设置 name 后，选中日期随 HTML 表单一起提交。",
+    "with-time": "用 @internationalized/date 的 CalendarDateTime 将时间输入与日期选择联动。"
+  },
+  "dialog": {
+    "controlled": "用 open 和 onOpenChange 控制对话框的开关。",
+    "root-provider": "结合 RootProvider 和 useDialog 钩子，可在组件外部访问状态并调用方法。",
+    "alert-dialog": "重要确认或删除等破坏性操作使用 role=\"alertdialog\"。",
+    "lazy-mount": "用 lazyMount 在首次打开时渲染内容，用 unmountOnExit 在关闭时卸载。",
+    "initial-focus": "用 initialFocusEl 指定打开时聚焦的元素。",
+    "final-focus": "用 finalFocusEl 指定关闭后聚焦的元素，默认为触发器。",
+    "non-modal": "设置 modal={false} 解除焦点和滚动限制，允许操作外部元素。",
+    "inside-scroll": "用 maxHeight 和 overflow: auto 固定页眉页脚，仅滚动正文。",
+    "outside-scroll": "允许定位容器滚动，以显示高于视口的对话框。",
+    "context": "用 Dialog.Context 或 useDialogContext 访问状态和方法。",
+    "open-from-menu": "在菜单项的 onClick 中打开对话框。",
+    "nested": "嵌套对话框时，可用父级的 data-has-nested 和 CSS 变量 --nested-layer-count 设置样式。",
+    "multiple-triggers": "为各 Dialog.Trigger 指定 value，通过 onTriggerValueChange 更新共用对话框的内容。",
+    "confirmation": "关闭前请求确认，防止未保存的更改丢失。"
+  },
+  "drawer": {
+    "swipe-direction": "用 swipeDirection 设置抽屉滑入的方向。",
+    "snap-points": "用 snapPoints 设置抽屉的中间停靠位置。",
+    "modal": "将 modal 设为 false，打开抽屉时仍可操作页面。",
+    "controlled": "用 open 和 onOpenChange 控制抽屉的开关。",
+    "no-drag-area": "为抽屉内的元素添加 data-no-drag，防止从该元素开始拖动。",
+    "non-draggable": "将 draggable 设为 false，禁用拖动关闭。",
+    "indent-background": "用 Drawer.IndentBackground 让抽屉后的页面呈现内缩效果。",
+    "multiple-triggers": "通过 Drawer.Trigger 的 value 和 onTriggerValueChange 让多个触发器共用一个抽屉。",
+    "root-provider": "用 useDrawer 和 Drawer.RootProvider 在组件树外控制抽屉。"
+  },
+  "editable": {
+    "controlled": "用 value 和 onValueChange 控制编辑值。",
+    "root-provider": "结合 RootProvider 和 useEditable 钩子，可在组件外部访问状态并调用方法。",
+    "context": "用 Editable.Context 或 useEditableContext 读取编辑状态并显示键盘提示。",
+    "controls": "用渲染属性自定义编辑和阅读模式的切换控件。",
+    "textarea": "用 Editable.Input 的 asChild 渲染 textarea，支持多行编辑。",
+    "with-field": "用 Field 管理编辑字段的表单状态和 ARIA 标签等无障碍属性。"
+  },
+  "field": {
+    "input": "将 Field 与标准输入框组合使用。",
+    "textarea": "将 Field 与 textarea 组合使用。",
+    "textarea-autoresize": "为 Textarea 设置 autoresize，使高度随输入内容自动调整。",
+    "select": "将 Field 与下拉选择框结合使用。",
+    "with-field": "将 Field 与 Checkbox 结合使用。",
+    "root-provider": "结合 RootProvider 和 useField 钩子，可在组件外部访问状态并调用方法。",
+    "custom-control": "用 Field.Context 或 useFieldContext 读取内部状态并连接自定义控件。"
+  },
+  "fieldset": {
+    "with-field": "在 Fieldset 中放置 Field 和标准输入框。",
+    "with-checkbox": "用 Fieldset 对 Checkbox 等 Ark UI 表单元素分组。",
+    "root-provider": "结合 RootProvider 和 useFieldset 钩子，可在组件外部访问状态并调用方法。",
+    "phone-input": "在 Fieldset 中组合 Field.Input 和 Select 创建电话号码输入控件。"
+  },
+  "file-upload": {
+    "initial-files": "用 defaultAcceptedFiles 设置初始文件列表。",
+    "clear-trigger": "用 ClearTrigger 一次移除所有上传的文件。",
+    "dropzone": "用 Dropzone 支持拖放，通过 data-dragging 设置拖动时的样式。",
+    "directory-upload": "用 directory 上传整个文件夹，通过 file.webkitRelativePath 获取相对路径。",
+    "accepted-file-types": "用 accept 指定 MIME 类型（image/png）或扩展名（.pdf）来限制文件类型。",
+    "error-handling": "用 maxFiles、maxFileSize、minFileSize 和 accept 设置限制，检查 TOO_MANY_FILES 等拒绝原因。",
+    "transform-files": "用 transformFiles 在添加文件前压缩图片、转换格式或调整尺寸。",
+    "with-field": "用 Field 显示帮助和错误信息。",
+    "root-provider": "结合 RootProvider 和 useFileUpload 钩子，可在组件外部访问状态并调用方法。",
+    "pasting-files": "用 setClipboardFiles 支持从剪贴板粘贴图片。",
+    "media-capture": "用 capture 调用相机，environment 为后置，user 为前置。",
+    "rejected-files": "通过上下文的 rejectedFiles 显示文件验证错误。"
+  },
+  "floating-panel": {
+    "controlled-size": "用 size, onResize 控制浮动面板尺寸。",
+    "controlled-position": "用 position, onPositionChange 控制浮动面板位置。",
+    "anchor-position": "打开时在 getAnchorPosition 中根据 triggerRect 和 boundaryRect 计算初始位置。",
+    "controlled-open": "用 open, onOpenChange 控制面板的开关。",
+    "lazy-mount": "用 lazyMount 在首次打开时渲染面板。",
+    "context": "用 useFloatingPanelContext 访问浮动面板上下文。"
+  },
+  "image-cropper": {
+    "basic": "拖动手柄调整选区大小，拖动选区移动位置。",
+    "aspect-ratio": "用 aspectRatio 锁定裁剪区域的宽高比。",
+    "circle": "用 cropShape=\"circle\" 将头像裁剪为圆形。",
+    "initial-crop": "用 initialCrop 指定初始裁剪区域的位置与大小。",
+    "controlled-zoom": "用 zoom, onZoomChange 控制缩放比例。",
+    "zoom-limits": "用 minZoom, maxZoom 限制缩放范围。",
+    "rotation": "用 rotation, onRotationChange 控制图片旋转角度，单位为度。",
+    "flip": "用 flip 水平或垂直翻转图片。",
+    "min-max-size": "用 minWidth, minHeight, maxWidth, maxHeight 限制裁剪区域尺寸。",
+    "fixed": "将 fixedCropArea 设为 true，固定裁剪区域并移动图片。",
+    "crop-preview": "调用上下文的 getCroppedImage() 获取裁剪结果。",
+    "reset": "调用上下文的 reset() 恢复图片初始状态。",
+    "events": "用 onCropChange, onZoomChange 跟踪裁剪位置和缩放比例。",
+    "context": "通过 ImageCropper.Context 在子元素中访问裁剪 API。",
+    "root-provider": "结合 RootProvider, useImageCropper 在外部控制裁剪工具。"
+  },
+  "hover-card": {
+    "controlled": "用 open, onOpenChange 控制悬浮卡片的开关。",
+    "root-provider": "结合 RootProvider 和 useHoverCard 钩子，可在组件外部访问状态并调用方法。",
+    "delay": "用 openDelay, closeDelay 设置卡片打开和关闭的延迟。",
+    "positioning": "用 positioning 设置卡片相对触发器的位置和距离。",
+    "context": "用 HoverCard.Context 或 useHoverCardContext 读取卡片状态。",
+    "multiple-triggers": "为各 HoverCard.Trigger 设置 value，共用同一张卡片。"
+  },
+  "listbox": {
+    "basic": "Listbox 组件的基础用法。",
+    "controlled": "用 value, onValueChange 控制列表选中值。",
+    "root-provider": "结合 RootProvider 和 useListbox 钩子，可在组件外部访问状态并调用方法。",
+    "disabled-item": "用集合项的 disabled 禁用该项。",
+    "multiple": "用 selectionMode=\"multiple\" 支持多选。",
+    "group": "用 groupBy 对列表项分组。",
+    "extended-select": "在扩展选择模式下用组合键选择多项。",
+    "horizontal": "将 orientation 设为 horizontal，横向排列列表项。",
+    "grid": "用 createGridCollection 创建支持键盘导航的网格。",
+    "filtering": "向 useListCollection 传入 filter 函数来筛选列表。",
+    "select-all": "用 useListboxContext 实现全选功能。",
+    "value-text": "用 Listbox.ValueText 显示以逗号分隔的选中值。"
+  },
+  "marquee": {
+    "auto-fill": "用 autoFill 自动复制内容以填满视口。",
+    "reverse": "用 reverse 反转滚动方向。",
+    "vertical": "用 side=\"bottom\" 或 side=\"top\" 实现纵向滚动。",
+    "speed": "用 speed 设置每秒移动的像素数。",
+    "pause-on-interaction": "启用 pauseOnInteraction，在悬停或聚焦时暂停。",
+    "programmatic-control": "结合 useMarquee 和 Marquee.RootProvider 访问滚动内容的 API。",
+    "finite-loops": "用 loopCount 设置循环次数，用 onLoopComplete 监听每轮结束，用 onComplete 监听全部结束。",
+    "with-edges": "用 Marquee.Edge 在两端添加渐隐效果。"
+  },
+  "menu": {
+    "controlled": "在 onSelect 中接收所选项的 id。",
+    "root-provider": "结合 RootProvider 和 useMenu 钩子，可在组件外部访问状态并调用方法。",
+    "group": "用 Menu.ItemGroup 和 Menu.ItemGroupLabel 为相关菜单项分组并命名。",
+    "links": "用 asChild 将菜单项渲染为链接。",
+    "checkbox-items": "用 Menu.Checkbox 在菜单项中添加复选框。",
+    "radio-items": "用 Menu.RadioGroup 对单选项分组。",
+    "context": "用 Menu.ContextTrigger 在右键单击时打开菜单。",
+    "nested": "用 Menu.TriggerItem 打开另一个 Menu，构建子菜单。",
+    "menu-in-dialog": "在对话框中用 lazyMount, unmountOnExit 仅在菜单打开时渲染内容。",
+    "menu-item-dialog": "执行删除等操作前，从菜单项打开确认对话框。",
+    "multiple-triggers": "为各 Menu.Trigger 指定 value，共用一个菜单。"
+  },
+  "navigation-menu": {
+    "viewport": "用 NavigationMenu.Viewport 让菜单项共用一个带动画的面板。",
+    "current-link": "为当前页面对应的链接设置 current。",
+    "vertical": "在根组件上设置 orientation=\"vertical\"，创建侧栏导航。",
+    "indicator": "在列表中加入 NavigationMenu.Indicator 突出显示当前触发器。",
+    "controlled": "用 value, onValueChange 控制当前菜单项。",
+    "root-provider": "结合 RootProvider 和 useNavigationMenu 钩子，可在组件外部访问状态并调用方法。",
+    "context": "用 NavigationMenu.Context 或 useNavigationMenuContext 读取菜单状态。"
+  },
+  "number-input": {
+    "min-max": "用 min, max 设置输入值的上下限。",
+    "fraction-digits": "在 formatOptions 中设置 maximumFractionDigits 或 minimumFractionDigits 控制小数位数。",
+    "scrubber": "拖动 NumberInput.Scrubber 调整数值。",
+    "mouse-wheel": "开启 allowMouseWheel 后可用鼠标滚轮增减数值。",
+    "formatting": "用 formatOptions 自定义数值显示格式。",
+    "with-field": "用 Field 管理数字输入框的表单状态和无障碍属性。",
+    "root-provider": "结合 RootProvider 和 useNumberInput 钩子，可在组件外部访问状态并调用方法。"
+  },
+  "pagination": {
+    "controlled": "用 page, onPageChange 控制当前页。",
+    "root-provider": "结合 RootProvider 和 usePagination 钩子，可在组件外部访问状态并调用方法。",
+    "customized": "用 dir, pageSize, siblingCount, translations 设置方向、每页条数、相邻页数和提示语。",
+    "context": "通过 Pagination.Context 或 usePaginationContext 访问状态和方法。",
+    "data-slicing": "用 slice() 从数据数组中提取当前页的项目。",
+    "page-range": "用 pageRange 显示当前页的数据范围。",
+    "page-size-control": "用 setPageSize() 动态更改每页条数。",
+    "link": "用 type=\"link\" 和 getPageUrl 为各页生成可导航的链接。"
+  },
+  "password-input": {
+    "autocomplete": "为 autoComplete 指定 new-password 或 current-password 来配置自动填充。",
+    "controlled-visibility": "用 visible, onVisibilityChange 控制密码是否可见。",
+    "root-provider": "结合 RootProvider 和 usePasswordInput 钩子，可在组件外部访问状态并调用方法。",
+    "with-field": "将 PasswordInput 与 Field 结合使用。",
+    "ignore-password-manager": "用 ignorePasswordManager 忽略 1Password 等密码管理器。",
+    "strength-meter": "将 PasswordInput 与密码强度库结合，直观显示密码强度。",
+    "with-validation": "结合自定义验证规则和 invalid 实时反馈验证结果。"
+  },
+  "pin-input": {
+    "custom-placeholder": "用 placeholder 替换每个输入框的默认占位符 ○。",
+    "blur-on-complete": "输入完成后触发 onValueComplete，开启 blurOnComplete 可让最后一格失焦。",
+    "otp-mode": "开启 otp 会设置 autocomplete=\"one-time-code\"，支持手机自动建议验证码。",
+    "mask": "用 mask 遮盖敏感输入。",
+    "with-field": "用 Field 管理 PIN 输入框的表单状态和无障碍属性。",
+    "root-provider": "结合 RootProvider 和 usePinInput 钩子，可在组件外部访问状态并调用方法。"
+  },
+  "popover": {
+    "controlled": "用 open, onOpenChange 控制弹出层的开关。",
+    "root-provider": "结合 RootProvider 和 usePopover 钩子，可在组件外部访问状态并调用方法。",
+    "arrow": "用 Popover.Arrow 和 Popover.ArrowTip 绘制指向触发器的箭头。",
+    "positioning": "用 positioning 调整弹出层的位置。",
+    "close-behavior": "用 closeOnInteractOutside, closeOnEscape 设置在外部交互或按 Esc 时是否关闭。",
+    "modal": "开启 modal 将焦点限制在弹出层内。",
+    "anchor": "用 Popover.Anchor 相对触发器以外的元素定位。",
+    "same-width": "用 positioning.sameWidth 使弹出层与触发器等宽。",
+    "with-dialog": "在对话框中嵌入弹出层并调整两个图层的显示顺序。",
+    "nested": "嵌套弹出层，每层独立管理状态。",
+    "multiple-triggers": "为各 Popover.Trigger 设置 value，共用一个弹出层。"
+  },
+  "progress-circular": {
+    "min-max": "用 max 更改默认上限 100。",
+    "indeterminate": "将 value 设为 null，表示进度未知。",
+    "with-label": "添加标签说明进度指示器对应的任务。",
+    "root-provider": "结合 RootProvider 和 useProgress 钩子，可在组件外部访问状态并调用方法。"
+  },
+  "progress-linear": {
+    "min-max": "用 max 更改默认上限 100。",
+    "indeterminate": "将 value 设为 null，表示进度未知。",
+    "value-text": "用 Progress.ValueText 提供文字形式的进度信息。",
+    "vertical": "用 orientation=\"vertical\" 垂直显示进度条。",
+    "root-provider": "结合 RootProvider 和 useProgress 钩子，可在组件外部访问状态并调用方法。"
+  },
+  "qr-code": {
+    "overlay": "在二维码上叠加标志或图片。",
+    "error-correction": "链接较长或标志较大时，可通过 encoding.ecc 或 encoding.boostEcc 提高纠错等级。恢复率为 L（默认）7%、M 15%、Q 25%、H 30%。",
+    "root-provider": "结合 RootProvider 和 useQrCode 钩子，可在组件外部访问状态并调用方法。",
+    "download": "用 QrCode.DownloadTrigger 下载二维码。"
+  },
+  "radio-group": {
+    "initial-value": "用 defaultValue 设置单选组的初始值。",
+    "controlled": "用 value, onValueChange 控制单选组的选中值。",
+    "root-provider": "结合 RootProvider 和 useRadioGroup 钩子，可在组件外部访问状态并调用方法。",
+    "disabled": "用 disabled 禁用单选组。"
+  },
+  "rating-group": {
+    "controlled": "用 value, onValueChange 控制评分。",
+    "root-provider": "结合 RootProvider 和 useRatingGroup 钩子，可在组件外部访问状态并调用方法。",
+    "with-field": "用 Field 管理评分的表单状态和无障碍属性。",
+    "half-star": "启用 allowHalf 支持半分选择，并显示半星。",
+    "form-usage": "设置 name 后通过隐藏输入框随表单提交评分。",
+    "disabled": "用 disabled 禁用评分。"
+  },
+  "scroll-area": {
+    "basic": "创建带自定义滚动条的基础滚动区域。",
+    "horizontal": "设置为仅允许水平滚动。",
+    "both-directions": "同时支持水平和垂直滚动。",
+    "nested": "在复杂布局中嵌套滚动区域。"
+  },
+  "segment-group": {
+    "controlled": "用 value, onValueChange 控制选中的分段。",
+    "root-provider": "结合 RootProvider 和 useSegmentGroup 钩子，可在组件外部访问状态并调用方法。",
+    "disabled": "为 SegmentGroup.Item 设置 disabled 来禁用该项。"
+  },
+  "select": {
+    "controlled": "用 value, onValueChange 控制选中项。",
+    "root-provider": "结合 RootProvider 和 useSelect 钩子，可在组件外部访问状态并调用方法。",
+    "multiple": "用 multiple 启用多选。",
+    "grouping": "按类别对相关选项分组。",
+    "with-field": "用 Field 管理表单状态、ARIA 标签、帮助和错误信息。",
+    "form-library": "将 Select 与表单库集成。",
+    "async": "打开选择框时异步加载选项。",
+    "lazy-mount": "用 lazyMount, unmountOnExit 控制挂载时机，仅在列表打开时渲染。",
+    "select-on-highlight": "自动选中高亮项。",
+    "max-selected": "限制多选时可选的项数。",
+    "select-all": "调用上下文的 selectAll() 一次选中所有项。",
+    "overflow": "用 positioning.fitViewport 让长下拉列表保持在视口内。"
+  },
+  "signature-pad": {
+    "controlled": "用 paths 和 onDraw（React/Solid）、v-model:paths（Vue）或 bind:paths（Svelte）控制签名路径。",
+    "image-preview": "完成签名后显示预览。",
+    "with-field": "用 Field 管理签名区的表单状态和无障碍属性。",
+    "root-provider": "结合 RootProvider 和 useSignaturePad 钩子，可在组件外部访问状态并调用方法。"
+  },
+  "slider": {
+    "range": "添加多个 Slider.Thumb 以选择范围。",
+    "with-marks": "用 Slider.MarkerGroup 和 Slider.Marker 在轨道上显示刻度。",
+    "min-max": "用 min, max 修改默认的 0 到 100 范围。",
+    "step": "用 step 修改默认步长 1，支持小数步长。",
+    "on-event": "用 onValueChange, onValueChangeEnd 监听数值变化及操作结束。",
+    "vertical": "用 orientation=\"vertical\" 垂直排列滑块。",
+    "center-origin": "用 origin=\"center\" 将轨道原点从起点移至中心。",
+    "root-provider": "结合 RootProvider 和 useSlider 钩子，可在组件外部访问状态并调用方法。",
+    "dragging-indicator": "在 Slider.Thumb 中加入 Slider.DraggingIndicator 显示拖动状态。",
+    "thumb-overlap": "用 minStepsBetweenThumbs 设置手柄最小间距以防重叠。",
+    "thumb-collision": "用 thumbCollisionBehavior 设置手柄相碰时的行为。"
+  },
+  "splitter": {
+    "context": "用 Splitter.Context 或 useSplitterContext 访问分隔面板 API。",
+    "vertical": "用 orientation=\"vertical\" 将面板上下分隔。",
+    "collapsible": "将可折叠面板的 collapsible 设为 true。",
+    "multiple-panels": "用 Splitter 排列多个面板。",
+    "root-provider": "结合 RootProvider 和 useSplitter 钩子，可在组件外部访问状态并调用方法。",
+    "resize-indicator": "用 Splitter.ResizeTriggerIndicator 标示调整大小的位置。",
+    "dynamic-collapsible": "调用 collapsePanel(), expandPanel() 折叠和展开面板。",
+    "nested": "嵌套分隔面板构建网格，用 Splitter.createRegistry() 管理面板。"
+  },
+  "steps": {
+    "basic": "Steps 组件的基础用法。",
+    "controlled": "在 RootProvider 中用 step 和 onStepChange 控制当前步骤。",
+    "root-provider": "结合 RootProvider 和 useSteps 钩子，可在组件外部访问状态并调用方法。",
+    "vertical": "用 orientation=\"vertical\" 纵向显示步骤。"
+  },
+  "switch": {
+    "controlled": "用 checked, onCheckedChange 控制开关状态。",
+    "root-provider": "结合 RootProvider 和 useSwitch 钩子，可在组件外部访问状态并调用方法。",
+    "with-field": "用 Field 管理开关的表单状态和无障碍属性。",
+    "context": "用 Switch.Context 或 useSwitchContext 读取开关状态。"
+  },
+  "tabs": {
+    "controlled": "用 value, onValueChange 控制当前标签页。",
+    "root-provider": "结合 RootProvider 和 useTabs 钩子，可在组件外部访问状态并调用方法。",
+    "indicator": "用 Tabs.Indicator 突出显示选中的标签页。",
+    "disabled-tab": "为 Tabs.Trigger 设置 disabled 来禁用标签页。",
+    "vertical": "用 orientation=\"vertical\" 纵向排列标签页。",
+    "lazy-mount": "用 lazyMount 在首次选中标签页时渲染内容。",
+    "manual-activation": "用 activationMode=\"manual\" 将焦点移动与标签选择分开。",
+    "links": "用 asChild 将标签触发器渲染为链接。"
+  },
+  "tags-input": {
+    "controlled": "用 value, onValueChange 控制标签列表。",
+    "controlled-input-value": "用 inputValue, onInputValueChange 控制正在输入的文本。",
+    "root-provider": "结合 RootProvider 和 useTagsInput 钩子，可在组件外部访问状态并调用方法。",
+    "with-field": "用 Field 管理标签输入的表单状态和无障碍属性。",
+    "max-with-overflow": "用 max 限制标签数量。",
+    "delimiter": "向 delimiter 传入正则表达式，支持多种分隔符。",
+    "disabled": "用 disabled 禁用标签输入和操作。",
+    "invalid": "用 invalid 标记标签输入验证错误。",
+    "max-tag-length": "用 maxLength 限制单个标签的字符数。",
+    "readonly": "用 readOnly 将标签设为只读。",
+    "validation": "添加标签前调用 validate 验证有效性。",
+    "blur-behavior": "用 blurBehavior 设置输入框失焦时的行为。",
+    "paste-behavior": "开启 addOnPaste 后用 delimiter 拆分粘贴内容，经 validate 验证后添加标签。",
+    "disabled-editing": "双击标签或用键盘聚焦后编辑标签。",
+    "programmatic-control": "通过 useTagsInput 和 RootProvider 访问标签输入 API。",
+    "sanitize-value": "用 sanitizeValue 在添加前规范化标签值。",
+    "with-combobox": "结合 TagsInput 和 Combobox 实现标签自动补全。"
+  },
+  "timer": {
+    "countdown": "开启 countdown 并设置初始时间以创建倒计时。",
+    "interval": "用 interval 设置计时器更新间隔。",
+    "events": "监听计时器事件跟踪状态变化。",
+    "pomodoro": "创建交替安排专注与休息时间的番茄钟。",
+    "root-provider": "结合 RootProvider 和 useTimer 钩子，可在组件外部访问状态并调用方法。"
+  },
+  "toc": {
+    "basic": "将标题传给 items，将 scrollEl 指向滚动容器。",
+    "nested": "根据 depth 自行设置子标题缩进。",
+    "root-provider": "用 useToc 和 Toc.RootProvider 在组件树外读取 activeIds。",
+    "with-collapsible": "用 Collapsible 包裹 Toc.Nav，实现目录折叠和展开。",
+    "with-hover": "在 onMouseEnter 时展开目录，在 onMouseLeave 时折叠。",
+    "with-indicator": "在 Toc.List 中加入 Toc.Indicator，让指示器滑向当前项。",
+    "with-rail": "根据 depth 调整各项的 SVG 偏移量，连接相邻项。",
+    "with-tree-view": "结合 Toc.Root 和 TreeView 创建分层目录，在 onActiveChange 时展开当前路径。"
+  },
+  "toast": {
+    "types": "创建成功、错误、警告和信息类型的提示。",
+    "promise-toast": "用 toaster.promise() 根据异步任务的等待、成功和失败状态自动更新提示。",
+    "update": "用 toast.update 更新正在显示的提示。",
+    "action": "用 toast.action 为提示添加操作按钮。",
+    "duration": "用 duration 设置提示显示时长。",
+    "max-toasts": "用 createToaster 的 max 限制同时显示的提示数量。",
+    "placement": "用 createToaster 的 placement 设置提示位置。"
+  },
+  "toggle": {
+    "controlled": "用 pressed, onPressedChange 控制按钮的按下状态。",
+    "disabled": "用 disabled 禁用切换按钮。",
+    "indicator": "用 Toggle.Indicator 根据按下状态显示不同标记。"
+  },
+  "toggle-group": {
+    "controlled": "用 value, onValueChange 控制按钮组的选中值。",
+    "root-provider": "结合 RootProvider 和 useToggleGroup 钩子，可在组件外部访问状态并调用方法。",
+    "multiple": "允许在组内选择多项。",
+    "with-tooltip": "通过 asChild 组合按钮与 Tooltip.Trigger，并用 ids 匹配标识符。"
+  },
+  "tooltip": {
+    "controlled": "用 open, onOpenChange 控制工具提示的开关。",
+    "root-provider": "结合 RootProvider 和 useTooltip 钩子，可在组件外部访问状态并调用方法。",
+    "arrow": "用 Tooltip.Arrow 和 Tooltip.ArrowTip 显示指向触发器的箭头。",
+    "delay": "用 openDelay, closeDelay 设置工具提示打开和关闭的延迟。",
+    "positioning": "用 positioning 设置工具提示相对于触发器的位置。",
+    "context": "用 Tooltip.Context 或 useTooltipContext 访问状态和方法。",
+    "within-fixed": "在固定定位容器中将 positioning.strategy 设为 fixed，确保工具提示定位正确。",
+    "multiple-triggers": "为各 Tooltip.Trigger 设置 value，共用一个工具提示。"
+  },
+  "tour": {
+    "mixed-types": "在一次导览中组合欢迎和完成对话框、元素提示与等待步骤。",
+    "progress-bar": "在导览内容底部显示当前进度。",
+    "skip-tour": "添加跳过操作，允许在任意步骤跳过整个导览。",
+    "keyboard-navigation": "用 keyboardNavigation 支持方向键切换步骤。",
+    "events": "用 onStepChange, onStatusChange 跟踪导览步骤和状态变化。",
+    "wait-for-click": "在 effect 中通过 waitForEvent 等待用户操作后继续。",
+    "wait-for-input": "创建仅在输入有效后才进入下一步的表单教程。",
+    "wait-for-element": "等待动态元素出现在 DOM 中再显示对应步骤。",
+    "async-step": "在 effect 中异步加载数据，在显示步骤前更新内容。"
+  },
+  "tree-view": {
+    "controlled-expanded": "用 TreeView.Root 的 expandedValue, onExpandedChange 控制展开的节点。",
+    "controlled-selected": "用 TreeView.Root 的 selectedValue, onSelectionChange 控制选中的节点。",
+    "root-provider": "结合 RootProvider 和 useTreeView 钩子，可在组件外部访问状态并调用方法。",
+    "async-loading": "首次展开节点时加载子节点数据。",
+    "lazy-mount": "仅在展开节点时渲染子树。",
+    "filtering": "在大型树中筛选符合条件的节点。",
+    "links": "将树节点渲染为指向其他页面或网站的链接。",
+    "virtualized": "对大型树使用虚拟化，仅渲染可见节点。",
+    "checkbox-tree": "用 defaultCheckedValue 启用复选框模式并设置初始勾选项。",
+    "expand-collapse-all": "调用树上下文的 expand(), collapse() 展开和折叠节点。",
+    "mutation": "用集合的 remove(), replace() 动态增删节点。",
+    "rename-node": "用 canRename 允许就地重命名节点，通过 onRenameComplete 处理更改。"
+  }
+}

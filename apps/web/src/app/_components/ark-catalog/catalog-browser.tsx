@@ -1,4 +1,6 @@
 'use client';
+import type { ThumbnailLabels } from '@/i18n/messages';
+import { useTranslations } from 'next-intl';
 
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -30,19 +32,22 @@ function resolveEntries(
 }
 
 export function CatalogBrowser({
+  thumbnails,
   locale,
   items,
   groups,
   art,
 }: {
+  thumbnails: ThumbnailLabels;
   locale: string;
   items: readonly CatalogListItem[];
   groups: Record<string, string[]>;
   art: ReactNode;
 }) {
+  const t = useTranslations('page');
   const router = useRouter();
   const [query, setQuery] = useState('');
-  const [category, setCategory] = useState('전체');
+  const [category, setCategory] = useState('');
   const inputRef = useRef<HTMLInputElement>(null);
 
   const favorites = useStorageList(FAVORITES_KEY);
@@ -82,8 +87,7 @@ export function CatalogBrowser({
     () =>
       items.filter(
         (item) =>
-          (category === '전체' || groups[category]?.includes(item.id)) &&
-          matchesListItem(item, query),
+          (category === '' || groups[category]?.includes(item.id)) && matchesListItem(item, query),
       ),
     [category, groups, items, query],
   );
@@ -99,7 +103,7 @@ export function CatalogBrowser({
 
   function search(value: string) {
     setQuery(value);
-    setCategory('전체');
+    setCategory('');
   }
 
   function openFirst() {
@@ -131,29 +135,30 @@ export function CatalogBrowser({
           recentEntries={recentEntries}
         />
       )}
-      <nav aria-label="컴포넌트 분류" className={s.filters}>
-        {['전체', ...Object.keys(groups)].map((group) => (
+      <nav aria-label={t('categories')} className={s.filters}>
+        {['', ...Object.keys(groups)].map((group) => (
           <Button
-            key={group}
+            key={group || t('all')}
             size="sm"
             visual="ghost"
             className={s.pill}
             aria-pressed={category === group}
             onClick={() => setCategory(group)}
           >
-            {group}
+            {group || t('all')}
           </Button>
         ))}
       </nav>
       <div className={s.sectionHeader}>
         <h2 className={s.sectionTitle} aria-live="polite">
-          {query ? '찾은 컴포넌트' : category === '전체' ? '전체 컴포넌트' : category}
+          {query ? t('results') : category === '' ? t('components') : category}
         </h2>
-        <span className={s.sectionCount}>{filtered.length}개</span>
+        <span className={s.sectionCount}>{t('count', { count: filtered.length })}</span>
       </div>
       <div className={s.cards}>
         {filtered.map((item, index) => (
           <CatalogCard
+            thumbnails={thumbnails}
             key={item.id}
             item={item}
             index={index}
@@ -164,9 +169,9 @@ export function CatalogBrowser({
       </div>
       {!filtered.length && (
         <div className={s.empty}>
-          <p>일치하는 컴포넌트가 없습니다.</p>
+          <p>{t('none')}</p>
           <Button visual="outline" onClick={() => search('')}>
-            전체 보기
+            {t('showAll')}
           </Button>
         </div>
       )}
@@ -177,20 +182,23 @@ export function CatalogBrowser({
 const CatalogCard = memo(function CatalogCard({
   item,
   index,
+  thumbnails,
   locale,
   isFav,
 }: {
   item: CatalogListItem;
   index: number;
+  thumbnails: ThumbnailLabels;
   locale: string;
   isFav: boolean;
 }) {
+  const t = useTranslations('page');
   return (
     <div className={s.cardWrap}>
       <button
         type="button"
         className={s.favBtn}
-        aria-label={`${item.title} 즐겨찾기 ${isFav ? '해제' : '추가'}`}
+        aria-label={t(isFav ? 'remove' : 'add', { name: item.title })}
         aria-pressed={isFav}
         onClick={() => toggleStorageListItem(FAVORITES_KEY, item.id)}
       >
@@ -202,14 +210,14 @@ const CatalogCard = memo(function CatalogCard({
         href={`/${locale}/components/${item.id}`}
         id={`card-${item.id}`}
       >
-        <Thumbnail id={item.id} />
+        <Thumbnail copy={thumbnails} id={item.id} />
         <div className={s.caption}>
           <div>
             <strong>
               <span>{String(index + 1).padStart(2, '0')}</span>
               {item.title}
             </strong>
-            <small>{item.english}</small>
+            {item.title !== item.english && <small>{item.english}</small>}
           </div>
           <ChevronRight size={18} aria-hidden />
         </div>

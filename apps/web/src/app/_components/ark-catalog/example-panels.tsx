@@ -1,4 +1,5 @@
 'use client';
+import { useLocale, useTranslations } from 'next-intl';
 
 import '../../examples.css';
 import {
@@ -23,8 +24,8 @@ import { catalogStyles as styles } from './catalog.styles';
 
 import { exampleStyles } from './example.styles';
 import type { Entry } from './dictionary';
-import { getExampleComponent } from './example-components';
-import { getOptionSchema, resolveOptions, type ExampleOptions } from './options';
+import { getExample } from './example-components';
+import { type OptionSchema, resolveOptions, type ExampleOptions } from './options';
 import {
   buildAiPrompt,
   buildSimpleAiPrompt,
@@ -41,7 +42,10 @@ const CodeEditorBlock = dynamic(
     loading: () => <div className={styles.codeSkeleton} aria-hidden="true" />,
   },
 );
-class ExampleBoundary extends Component<{ children: ReactNode }, { error: boolean }> {
+class ExampleBoundary extends Component<
+  { children: ReactNode; message: string },
+  { error: boolean }
+> {
   state = { error: false };
 
   static getDerivedStateFromError() {
@@ -57,7 +61,7 @@ class ExampleBoundary extends Component<{ children: ReactNode }, { error: boolea
       return (
         <p role="alert" className={styles.fallback}>
           <CircleAlert aria-hidden />
-          예제를 실행하지 못했습니다. 초기화 후 다시 시도해 주세요.
+          {this.props.message}
         </p>
       );
     }
@@ -66,6 +70,7 @@ class ExampleBoundary extends Component<{ children: ReactNode }, { error: boolea
 }
 
 function CopyButton({ text, label }: { text: string; label: string }) {
+  const t = useTranslations('page');
   const [status, setStatus] = useState<'idle' | 'done' | 'error'>('idle');
   const fallback = useRef<HTMLTextAreaElement>(null);
   useEffect(() => {
@@ -86,13 +91,13 @@ function CopyButton({ text, label }: { text: string; label: string }) {
     <>
       <Button size="sm" className={styles.copy} onClick={copy} disabled={!text}>
         {status === 'done' ? <Check aria-hidden size={16} /> : <Copy aria-hidden size={16} />}
-        <span aria-live="polite">{status === 'done' ? '복사 완료' : label}</span>
+        <span aria-live="polite">{status === 'done' ? t('copied') : label}</span>
       </Button>
       {status === 'error' && (
         <div className={styles.manual}>
-          <p role="alert">자동 복사가 차단됐습니다. 선택된 코드를 직접 복사하세요.</p>
+          <p role="alert">{t('manual')}</p>
           <textarea
-            aria-label="직접 복사할 코드"
+            aria-label={t('codeLabel')}
             readOnly
             ref={fallback}
             value={text}
@@ -166,18 +171,21 @@ function SourcePanel({
   example: Entry['examples'][number];
   framework: Framework;
 }) {
-  const [source, setSource] = useState(() => sourceCache.get(example.source) ?? '');
+  const t = useTranslations('page');
+  const locale = useLocale();
+  const sourceKey = locale === 'ko' ? example.source : locale + '/' + example.source;
+  const [source, setSource] = useState(() => sourceCache.get(sourceKey) ?? '');
   const [failed, setFailed] = useState(false);
   const [retry, setRetry] = useState(0);
   useEffect(() => {
     if (framework !== 'React') return;
-    const cached = sourceCache.get(example.source);
+    const cached = sourceCache.get(sourceKey);
     if (cached !== undefined) {
       setSource(cached);
       return;
     }
     const controller = new AbortController();
-    fetch('/catalog/' + example.source + '.txt', { signal: controller.signal })
+    fetch('/catalog/' + sourceKey + '.txt', { signal: controller.signal })
       .then((response) => {
         if (!response.ok || !response.headers.get('content-type')?.includes('text/plain'))
           throw new Error();
@@ -185,23 +193,38 @@ function SourcePanel({
       })
       .then((value) => {
         const trimmed = value.trim();
-        sourceCache.set(example.source, trimmed);
+        sourceCache.set(sourceKey, trimmed);
         if (!controller.signal.aborted) setSource(trimmed);
       })
       .catch(() => {
         if (!controller.signal.aborted) setFailed(true);
       });
     return () => controller.abort();
-  }, [example.source, framework, retry]);
+  }, [sourceKey, framework, retry]);
   const hasHtml =
     framework === 'Angular' || framework === 'JavaScript' || framework === 'TypeScript';
-  const code = snippet(framework, example.source, source, options);
-  const simplePrompt = buildSimpleAiPrompt({
-    title: entry.title,
-    description: entry.description,
-    options,
-  });
+  const code = snippet(framework, example.source, source, options, locale);
+
+  const summary = options ? JSON.stringify(options) : '';
+  const simplePrompt =
+    locale !== 'ko'
+      ? t('simple', { name: entry.title, description: entry.description, options: summary }).trim()
+      : buildSimpleAiPrompt({
+          title: entry.title,
+          description: entry.description,
+          options,
+        });
   const prompt = buildAiPrompt({
+    translate:
+      locale === 'ko'
+        ? undefined
+        : (target) =>
+            t('generate', {
+              framework,
+              target,
+              name: entry.title + ' · ' + example.title,
+              options: summary,
+            }).trim(),
     componentId: entry.id,
     title: entry.title,
     english: entry.english,
@@ -214,16 +237,16 @@ function SourcePanel({
       <div className={styles.tools}>
         <span>
           {framework === 'React'
-            ? '프로젝트 내 TSX 파일'
+            ? t('tsx')
             : framework === 'Angular'
-              ? 'Angular 17+ · 독립 컴포넌트'
+              ? t('angular')
               : framework === 'Vue'
-                ? 'Vue 3 · 단일 파일 컴포넌트'
+                ? t('vue')
                 : framework === 'TypeScript'
-                  ? 'Vite · TypeScript 모듈'
-                  : 'Vite · JavaScript 모듈'}
+                  ? t('ts')
+                  : t('js')}
         </span>
-        <CopyButton label="코드 복사" text={code} />
+        <CopyButton label={t('copyCode')} text={code} />
       </div>
       {failed ? (
         <Button
@@ -232,32 +255,32 @@ function SourcePanel({
             setRetry((v) => v + 1);
           }}
         >
-          코드 다시 불러오기
+          {t('retry')}
         </Button>
       ) : code ? (
-        <CodeEditorBlock label={framework + ' 예제 코드'} code={code} />
+        <CodeEditorBlock label={t('code', { name: framework })} code={code} />
       ) : (
-        <div className={styles.codeSkeleton} role="status" aria-label="코드를 불러오는 중…" />
+        <div className={styles.codeSkeleton} role="status" aria-label={t('codeLoading')} />
       )}
       {hasHtml && (
         <>
           <div className={styles.tools}>
             <span>HTML</span>
-            <CopyButton label="HTML 복사" text={htmlSnippet(framework)} />
+            <CopyButton label={t('html')} text={htmlSnippet(framework)} />
           </div>
-          <CodeEditorBlock label="HTML 예제 코드" code={htmlSnippet(framework)} />
+          <CodeEditorBlock label={t('code', { name: 'HTML' })} code={htmlSnippet(framework)} />
         </>
       )}
       <div className={styles.promptGrid}>
         <div className={styles.simplePromptCard}>
-          <span className={styles.simplePromptBadge}>AI한테 이렇게 말해요</span>
+          <span className={styles.simplePromptBadge}>{t('ask')}</span>
           <p className={styles.simplePromptText}>{simplePrompt}</p>
-          <CopyButton label="문장 복사" text={simplePrompt} />
+          <CopyButton label={t('copyText')} text={simplePrompt} />
         </div>
         <div className={styles.setup}>
           <div className={styles.tools}>
-            <strong>디자인 시스템용 프롬프트</strong>
-            <CopyButton label="프롬프트 복사" text={prompt} />
+            <strong>{t('prompt')}</strong>
+            <CopyButton label={t('copyPrompt')} text={prompt} />
           </div>
           <p className={styles.promptBox}>{prompt}</p>
         </div>
@@ -269,6 +292,7 @@ function SourcePanel({
 interface PanelProps {
   entry: Entry;
   example: Entry['examples'][number];
+  schema: OptionSchema | undefined;
   selectedOptions: ExampleOptions;
 }
 type SelectExample = (id: string, options?: ExampleOptions, defaults?: ExampleOptions) => void;
@@ -277,7 +301,8 @@ export function ExamplePicker({
   entry,
   example,
   select,
-}: Omit<PanelProps, 'selectedOptions'> & { select: SelectExample }) {
+}: Pick<PanelProps, 'entry' | 'example'> & { select: SelectExample }) {
+  const t = useTranslations('page');
   const collection = useMemo(
     () =>
       createListCollection({
@@ -293,10 +318,10 @@ export function ExamplePicker({
         if (value[0]) select(value[0]);
       }}
     >
-      <Select.Label>기능 예제 · {entry.examples.length}개</Select.Label>
+      <Select.Label>{t('examples', { count: entry.examples.length })}</Select.Label>
       <Select.Control>
         <Select.Trigger>
-          <Select.ValueText placeholder="예제 선택" />
+          <Select.ValueText placeholder={t('select')} />
           <Select.Indicator>
             <ChevronDown aria-hidden />
           </Select.Indicator>
@@ -322,24 +347,33 @@ export function ExamplePicker({
 }
 
 export function PreviewBody({
+  entry,
   example,
+  schema,
   selectedOptions,
   revision,
   select,
-}: Omit<PanelProps, 'entry'> & { revision: number; select: SelectExample }) {
-  const schema = getOptionSchema(example.source);
+}: PanelProps & { revision: number; select: SelectExample }) {
+  const t = useTranslations('page');
   const defaults = schema?.defaults;
   const options = resolveOptions(schema, selectedOptions);
   function updateOptions(patch: ExampleOptions) {
     select(example.id, resolveOptions(schema, { ...options, ...patch }), defaults);
   }
-  const Demo = getExampleComponent(example.source);
+  const { Demo, Description } = getExample(example.source, useLocale());
   return (
-    <>
+    <ExampleBoundary message={t('failed')} key={example.source + revision}>
+      {example !== entry.examples[0] && !example.description && (
+        <Suspense fallback={null}>
+          <p className={styles.note}>
+            <Description id={entry.id} />
+          </p>
+        </Suspense>
+      )}
       {schema && (
         <div className={styles.optionPanel}>
           <div className={styles.optionHeader}>
-            <strong>속성</strong>
+            <strong>{t('props')}</strong>
             <span>{schema.scope}</span>
           </div>
           {(schema.selects.length > 0 || (schema.numbers?.length ?? 0) > 0 || schema.hasLabel) && (
@@ -380,7 +414,7 @@ export function PreviewBody({
               {schema.hasLabel && (
                 <Field.Root size="sm">
                   <Field.Label>
-                    텍스트 <code>{schema.bindings?.label ?? 'label'}</code>
+                    {t('text')} <code>{schema.bindings?.label ?? 'label'}</code>
                   </Field.Label>
                   <Field.Input
                     value={options.label ?? ''}
@@ -421,27 +455,25 @@ export function PreviewBody({
       )}
       <div className={styles.stage}>
         <div className={styles.preview + ' ' + exampleStyles}>
-          <ExampleBoundary key={example.source + revision}>
-            <Suspense fallback={<p role="status">예제 불러오는 중…</p>}>
-              <Demo
-                key={[
-                  options.defaultChecked,
-                  options.defaultOpen,
-                  options.count,
-                  options.multiple,
-                ].join(':')}
-                {...(defaults ? options : {})}
-              />
-            </Suspense>
-          </ExampleBoundary>
+          <Suspense fallback={<p role="status">{t('loadingDemo')}</p>}>
+            <Demo
+              key={[
+                options.defaultChecked,
+                options.defaultOpen,
+                options.count,
+                options.multiple,
+              ].join(':')}
+              {...(defaults ? options : {})}
+            />
+          </Suspense>
         </div>
       </div>
-    </>
+    </ExampleBoundary>
   );
 }
 
-export function CodePane({ entry, example, selectedOptions }: PanelProps) {
-  const schema = getOptionSchema(example.source);
+export function CodePane({ entry, example, selectedOptions, schema }: PanelProps) {
+  const t = useTranslations('page');
   const [framework, setFramework] = useState<Framework>(() => {
     try {
       const preference = localStorage.getItem('catalog-framework');
@@ -453,9 +485,9 @@ export function CodePane({ entry, example, selectedOptions }: PanelProps) {
   });
   return (
     <section className={styles.pane}>
-      <h2>사용 코드</h2>
+      <h2>{t('usage')}</h2>
       <SegmentGroup.Root
-        aria-label="프레임워크"
+        aria-label={t('framework')}
         className={styles.tabList}
         orientation="horizontal"
         value={framework}

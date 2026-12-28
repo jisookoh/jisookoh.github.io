@@ -3,39 +3,6 @@
     "title": "组件设计系统",
     "description": "可复用 UI 组件与设计令牌目录"
   },
-  "home": {
-    "eyebrow": "Ark UI Component Lab",
-    "title": "组件设计系统",
-    "description": "体验 Ark UI 官方文档中的全部 52 个组件和 474 个功能示例。搜索组件或功能，并使用 Tab 与方向键验证键盘交互。",
-    "catalogNavigation": "组件分类",
-    "sections": {
-      "foundations": {
-        "kicker": "01 Foundations",
-        "title": "基础与操作",
-        "description": "展示语义颜色以及最常用展示和操作组件的完整变体。"
-      },
-      "forms": {
-        "kicker": "02 Forms",
-        "title": "表单与输入",
-        "description": "验证原生表单行为、泛型集合、校验状态和键盘输入。"
-      },
-      "navigation": {
-        "kicker": "03 Navigation",
-        "title": "导航与展开",
-        "description": "检查用于内容跳转或渐进展开组件的焦点流程。"
-      },
-      "overlays": {
-        "kicker": "04 Overlays",
-        "title": "浮层与反馈",
-        "description": "依赖 Portal、焦点管理、Escape 关闭和实时区域的浮层组件。"
-      },
-      "advanced": {
-        "kicker": "05 Advanced",
-        "title": "数据与高级交互",
-        "description": "验证树、分栏面板和图像工具等复杂状态与指针交互组件。"
-      }
-    }
-  },
   "common": {
     "tableEmpty": "暂无数据",
     "tableSort": "排序",
@@ -46,7 +13,10 @@
     "closeModal": "关闭对话框",
     "closeToast": "关闭通知",
     "toastRegion": "通知",
-    "requestFailed": "请求失败"
+    "requestFailed": "请求失败",
+    "variants": "样式变体",
+    "dark": "切换至深色模式",
+    "light": "切换至浅色模式"
   },
   "notFound": {
     "title": "页面未找到",

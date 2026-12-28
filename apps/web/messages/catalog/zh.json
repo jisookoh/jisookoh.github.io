@@ -1,0 +1,242 @@
+{
+  "accordion": {
+    "title": "手风琴",
+    "description": "点击标题展开或折叠各个区域。"
+  },
+  "angle-slider": {
+    "title": "角度滑块",
+    "description": "旋转手柄设置角度。"
+  },
+  "avatar": {
+    "title": "头像",
+    "description": "显示个人头像或备用内容。"
+  },
+  "carousel": {
+    "title": "轮播图",
+    "description": "通过按钮或手势浏览幻灯片。"
+  },
+  "checkbox": {
+    "title": "复选框",
+    "description": "单独勾选或取消选项。"
+  },
+  "clipboard": {
+    "title": "剪贴板",
+    "description": "将内容复制到剪贴板。"
+  },
+  "collapsible": {
+    "title": "折叠面板",
+    "description": "显示或隐藏一段内容。"
+  },
+  "color-picker": {
+    "title": "颜色选择器",
+    "description": "直观选色或输入颜色值。"
+  },
+  "combobox": {
+    "title": "组合框",
+    "description": "输入文字筛选列表并选择结果。"
+  },
+  "date-input": {
+    "title": "日期输入",
+    "description": "分段输入日期。"
+  },
+  "date-picker": {
+    "title": "日期选择器",
+    "description": "从日历中选择日期或日期范围。"
+  },
+  "dialog": {
+    "title": "对话框",
+    "description": "在模态窗口中完成特定任务。"
+  },
+  "drawer": {
+    "title": "抽屉",
+    "description": "从屏幕边缘滑出面板。"
+  },
+  "editable": {
+    "title": "行内编辑",
+    "description": "直接在原位置编辑文本。"
+  },
+  "field": {
+    "title": "表单字段",
+    "description": "关联输入框、标签、提示及错误信息。"
+  },
+  "fieldset": {
+    "title": "字段组",
+    "description": "用同一标题组织相关表单字段。"
+  },
+  "file-upload": {
+    "title": "文件上传",
+    "description": "选择或拖放文件进行上传。"
+  },
+  "floating-panel": {
+    "title": "浮动面板",
+    "description": "移动浮动窗口并调整大小。"
+  },
+  "image-cropper": {
+    "title": "图片裁剪",
+    "description": "选择并调整要保留的图片区域。"
+  },
+  "hover-card": {
+    "title": "悬停卡片",
+    "description": "悬停或聚焦时预览更多内容。"
+  },
+  "listbox": {
+    "title": "列表框",
+    "description": "从列表中选择一个或多个项目。"
+  },
+  "marquee": {
+    "title": "滚动字幕",
+    "description": "在屏幕上连续滚动内容。"
+  },
+  "menu": {
+    "title": "菜单",
+    "description": "从菜单中选择操作。"
+  },
+  "navigation-menu": {
+    "title": "导航菜单",
+    "description": "浏览分组导航链接。"
+  },
+  "number-input": {
+    "title": "数字输入",
+    "description": "输入数字或逐步调整数值。"
+  },
+  "pagination": {
+    "title": "分页",
+    "description": "在多页结果之间切换。"
+  },
+  "password-input": {
+    "title": "密码输入",
+    "description": "输入密码并切换可见性。"
+  },
+  "pin-input": {
+    "title": "验证码输入",
+    "description": "在多个输入框中输入 PIN 或一次性验证码 (OTP)。"
+  },
+  "popover": {
+    "title": "弹出框",
+    "description": "在触发元素旁显示相关内容。"
+  },
+  "progress-circular": {
+    "title": "环形进度条",
+    "description": "使用圆环显示任务进度。"
+  },
+  "progress-linear": {
+    "title": "线性进度条",
+    "description": "使用进度条显示任务进度。"
+  },
+  "qr-code": {
+    "title": "二维码",
+    "description": "使用文本或链接生成二维码。"
+  },
+  "radio-group": {
+    "title": "单选组",
+    "description": "从一组选项中选择一项。"
+  },
+  "rating-group": {
+    "title": "评分",
+    "description": "使用一排图标进行评分。"
+  },
+  "scroll-area": {
+    "title": "滚动区域",
+    "description": "在限定区域内滚动浏览内容。"
+  },
+  "segment-group": {
+    "title": "分段控件",
+    "description": "切换相关选项或视图。"
+  },
+  "select": {
+    "title": "选择器",
+    "description": "从下拉列表中选择选项。"
+  },
+  "signature-pad": {
+    "title": "签名板",
+    "description": "用鼠标或触控笔签名。"
+  },
+  "slider": {
+    "title": "滑块",
+    "description": "拖动手柄设置数值或范围。"
+  },
+  "splitter": {
+    "title": "分隔面板",
+    "description": "拖动分隔线调整相邻面板的大小。"
+  },
+  "steps": {
+    "title": "步骤条",
+    "description": "查看并切换流程步骤。"
+  },
+  "switch": {
+    "title": "开关",
+    "description": "开启或关闭设置。"
+  },
+  "tabs": {
+    "title": "选项卡",
+    "description": "切换相关内容面板。"
+  },
+  "tags-input": {
+    "title": "标签输入",
+    "description": "输入、编辑和删除标签。"
+  },
+  "timer": {
+    "title": "计时器",
+    "description": "控制正计时或倒计时。"
+  },
+  "toc": {
+    "title": "目录",
+    "description": "在页面各标题之间跳转。"
+  },
+  "toast": {
+    "title": "通知",
+    "description": "通过短暂通知提供反馈，不打断当前操作。"
+  },
+  "toggle": {
+    "title": "切换按钮",
+    "description": "切换按钮的按下状态。"
+  },
+  "toggle-group": {
+    "title": "切换按钮组",
+    "description": "选择一个或多个相关切换按钮。"
+  },
+  "tooltip": {
+    "title": "工具提示",
+    "description": "悬停或键盘聚焦时显示简短提示。"
+  },
+  "tour": {
+    "title": "引导",
+    "description": "逐步引导用户了解界面。"
+  },
+  "tree-view": {
+    "title": "树形视图",
+    "description": "展开节点浏览层级数据。"
+  },
+  "button": {
+    "title": "按钮",
+    "description": "点击或按键执行操作。"
+  },
+  "chips": {
+    "title": "标签",
+    "description": "用简短标签展示分类或状态。"
+  },
+  "skeleton": {
+    "title": "骨架屏",
+    "description": "在内容加载时预留空间。"
+  },
+  "callout": {
+    "title": "提示框",
+    "description": "在页面中突出显示重要信息。"
+  },
+  "code-editor": {
+    "title": "代码编辑器",
+    "description": "查看和编辑源代码。"
+  },
+  "table": {
+    "title": "表格",
+    "description": "按行和列展示数据。"
+  },
+  "json-tree-view": {
+    "title": "JSON 树形视图",
+    "description": "展开节点查看嵌套的 JSON 数据。"
+  },
+  "swap": {
+    "title": "内容切换",
+    "description": "在两段内容之间切换。"
+  }
+}

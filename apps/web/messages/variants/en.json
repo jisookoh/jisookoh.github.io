@@ -1,0 +1,133 @@
+{
+  "eyebrow": "Project design system",
+  "title": "Size, color and style variants",
+  "description": "Compare sizes, colors and styles and try each component.",
+  "catalogNavigation": "Component categories",
+  "sections": {
+    "foundations": {
+      "kicker": "01 Foundations",
+      "title": "Foundations and actions",
+      "description": "Semantic colors and the complete variants of the most frequently used display and action components."
+    },
+    "forms": {
+      "kicker": "02 Forms",
+      "title": "Forms and inputs",
+      "description": "Exercise native form behavior, generic collections, validation states, and keyboard input."
+    },
+    "navigation": {
+      "kicker": "03 Navigation",
+      "title": "Navigation and disclosure",
+      "description": "Verify focus flow across components that move between or progressively reveal content."
+    },
+    "overlays": {
+      "kicker": "04 Overlays",
+      "title": "Overlays and feedback",
+      "description": "Layered components that depend on portals, focus management, Escape dismissal, and live regions."
+    },
+    "advanced": {
+      "kicker": "05 Advanced",
+      "title": "Data and advanced interactions",
+      "description": "Exercise components with complex state and pointer handling, including trees, split panels, and image tools."
+    }
+  },
+  "back": "← Back to Ark UI examples",
+  "client": {
+    "hint": "Try it and check the result on screen or in a toast.",
+    "loading": "Loading examples…",
+    "undo": "Undo",
+    "close": "Close notification",
+    "success": "Success",
+    "warning": "Warning",
+    "error": "Error",
+    "info": "Info",
+    "notification": "{type} toast",
+    "announced": "The {type} notification is announced in a live region.",
+    "labels": {
+      "countdown": "Countdown",
+      "disabled": "Disabled",
+      "double click": "Double click",
+      "explicit": "Explicit",
+      "formatted": "Formatted",
+      "half step": "Half step",
+      "horizontal": "Horizontal",
+      "interactive": "Interactive",
+      "masked": "Masked",
+      "multiple": "Multiple",
+      "non-modal": "Non-modal",
+      "numeric OTP": "Numeric otp",
+      "pulse": "Pulse",
+      "range": "Range",
+      "read only": "Read only",
+      "single + markers": "Single + markers",
+      "single": "Single",
+      "static": "Static",
+      "step + scrub": "Step + scrub",
+      "stopwatch": "Stopwatch",
+      "style": "Style",
+      "vertical": "Vertical",
+      "circular + indeterminate": "Circular + indeterminate",
+      "context menu": "Context menu",
+      "linear": "Linear",
+      "options": "Options",
+      "sm": "Small",
+      "md": "Medium",
+      "lg": "Large",
+      "solid": "Solid",
+      "outline": "Outline",
+      "ghost": "Ghost",
+      "danger": "Danger",
+      "primary": "Primary",
+      "success": "Success",
+      "warning": "Warning",
+      "info": "Info",
+      "circle": "Circle",
+      "rounded": "Rounded",
+      "email": "Email",
+      "push": "Push",
+      "none": "None",
+      "dark": "Dark",
+      "light": "Light",
+      "system": "System",
+      "daily": "Daily",
+      "weekly": "Weekly",
+      "monthly": "Monthly",
+      "pill": "Pill",
+      "underline": "Underline",
+      "subtle": "Subtle",
+      "neutral": "Neutral",
+      "enclosed": "Enclosed",
+      "line": "Line",
+      "plain": "Plain",
+      "size": "Size",
+      "state": "State"
+    },
+    "cards": {
+      "progress": {
+        "title": "Progress",
+        "description": "Compare linear, circular and indeterminate indicators."
+      },
+      "color-tokens": {
+        "title": "Semantic colors",
+        "description": "Colors for backgrounds, surfaces, interactions and states."
+      }
+    },
+    "demo": {
+      "next": "Continue",
+      "copied": "Component code copied",
+      "blocked": "Check your clipboard permissions.",
+      "copy": "Copy",
+      "example": "Button example",
+      "play": "Play",
+      "pause": "Pause",
+      "ready": "Ready",
+      "caption": "Component status",
+      "component": "Component",
+      "status": "Status",
+      "variants": "Variants",
+      "busy": "Loading",
+      "action": "Explain the current status and the next action.",
+      "sorted": "Sorted by component ({direction})",
+      "clicked": "Clicked {variant}"
+    }
+  }
+}

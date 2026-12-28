@@ -1,4 +1,5 @@
 'use client';
+import { useTranslations } from 'next-intl';
 
 import { useEffect, useState } from 'react';
 import { css } from '@repo/styled-system/css';
@@ -49,6 +50,7 @@ const MIN_OVERFLOW = 40;
 const SCROLL_THRESHOLD = 200;
 
 export function ScrollHint() {
+  const t = useTranslations('page');
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -72,7 +74,7 @@ export function ScrollHint() {
   }, []);
 
   function handleClick() {
-    const target = document.querySelector('[aria-label="컴포넌트 상세 가이드"]');
+    const target = document.getElementById('component-guide');
     if (target instanceof HTMLElement) {
       target.scrollIntoView({ behavior: 'smooth', block: 'start' });
     } else {
@@ -89,9 +91,9 @@ export function ScrollHint() {
       onClick={handleClick}
       tabIndex={visible ? 0 : -1}
       aria-hidden={!visible}
-      aria-label="아래 API 및 가이드로 스크롤"
+      aria-label={t('scroll')}
     >
-      아래에 API · 가이드 더 보기
+      {t('see')}
       <ChevronDown size={15} aria-hidden />
     </button>
   );

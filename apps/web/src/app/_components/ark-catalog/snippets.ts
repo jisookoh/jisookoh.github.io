@@ -49,10 +49,16 @@ export function snippet(
   source: keyof typeof exampleLoaders,
   react: string,
   selected?: ExampleOptions,
+  locale = 'ko',
 ) {
   const imports =
     "import { mount } from '@design-system/ui';\nimport '@design-system/ui/styles.css';";
-  const options = selected ? `, ${JSON.stringify(selected)}` : '';
+  const options =
+    locale !== 'ko'
+      ? `, ${JSON.stringify(selected ?? {})}, '${locale}'`
+      : selected
+        ? `, ${JSON.stringify(selected)}`
+        : '';
   switch (framework) {
     case 'React':
       return selected ? applyReactOptions(react, selected) : react;
@@ -81,10 +87,10 @@ export class ExampleComponent {
       return `${imports}
 
 const host${framework === 'TypeScript' ? ': HTMLElement | null' : ''} = document.getElementById('ui-example');
-if (!host) throw new Error('예제 영역을 찾을 수 없습니다.');
+if (!host) throw new Error('${locale === 'ko' ? '예제 영역을 찾을 수 없습니다.' : locale === 'zh' ? '找不到示例容器。' : 'Example container not found.'}');
 const unmount = mount(host, '${source}'${options});
 
-// 화면에서 제거할 때 unmount()를 호출하세요.
+// ${locale === 'ko' ? '화면에서 제거할 때 unmount()를 호출하세요.' : locale === 'zh' ? '移除时调用 unmount()。' : 'Call unmount() on removal.'}
 if (import.meta.hot) {
   import.meta.hot.dispose(() => {
     unmount();
@@ -217,6 +223,7 @@ export function buildSimpleAiPrompt({
 }
 
 export function buildAiPrompt({
+  translate,
   componentId,
   title,
   english,
@@ -224,6 +231,7 @@ export function buildAiPrompt({
   framework,
   options,
 }: {
+  translate?: ((target: string) => string) | undefined;
   componentId: string;
   title: string;
   english: string;
@@ -238,6 +246,7 @@ export function buildAiPrompt({
         : `@repo/ui/${componentId}`
       : '@design-system/ui';
 
+  if (translate) return translate(target);
   const propSummary = options
     ? Object.entries(options)
         .filter(([, value]) => value !== undefined && value !== false)

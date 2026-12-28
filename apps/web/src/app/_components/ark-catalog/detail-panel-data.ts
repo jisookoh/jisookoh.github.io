@@ -1,3 +1,5 @@
+import type { DetailLabels } from '@/i18n/messages';
+import type { ComparisonItem as Comparison } from './component-meta';
 import {
   getA11yInfo,
   getComparisons,
@@ -17,16 +19,15 @@ export interface PropRow {
   label: string;
 }
 
-export interface ComparisonItem {
+export interface ComparisonItem extends Omit<Comparison, 'compareId'> {
   otherId: Entry['id'];
   otherTitle: string;
-  whenToUse: string;
-  otherWhenToUse: string;
 }
 
 export interface DetailPanelData {
   entryTitle: string;
   scope: string | undefined;
+  schema: OptionSchema | undefined;
   parts: readonly string[];
   propRows: readonly PropRow[];
   shortcuts: readonly KeyboardShortcut[];
@@ -34,11 +35,12 @@ export interface DetailPanelData {
   comparisons: readonly ComparisonItem[];
 }
 
-function buildPropRows(schema?: OptionSchema): PropRow[] {
+function buildPropRows(schema?: OptionSchema, labels?: DetailLabels): PropRow[] {
   if (!schema) return [];
   const row = (name: keyof OptionSchema['defaults'], type: string, label: string): PropRow => ({
     name,
-    binding: schema.bindings?.[name] ?? (name === 'label' ? '예제 문구' : name),
+    binding:
+      schema.bindings?.[name] ?? (name === 'label' ? (labels?.fields.label ?? '예제 문구') : name),
     type,
     defaultValue: JSON.stringify(schema.defaults[name]),
     label: label.split(' · ')[0] ?? label,
@@ -50,16 +52,43 @@ function buildPropRows(schema?: OptionSchema): PropRow[] {
     ...(schema.numbers ?? []).map(({ key, min, max, label }) =>
       row(key, 'number', `${label} (${min}–${max})`),
     ),
-    ...(schema.hasLabel ? [row('label', 'string', '텍스트')] : []),
+    ...(schema.hasLabel ? [row('label', 'string', labels?.fields.label ?? '텍스트')] : []),
     ...schema.toggles.map(({ key, label }) => row(key, 'boolean', label)),
   ];
 }
 
-export function buildDetailPanelData(entry: Entry): DetailPanelData {
+function getPreviewSchema(entry: Entry, labels?: DetailLabels): OptionSchema | undefined {
   const schema = getOptionSchema(entry.examples[0].source);
+  if (!schema || !labels) return schema;
+  const sample: Record<string, string> = labels.sample;
+  const label = sample[entry.id];
+  return {
+    ...schema,
+    defaults: label ? { ...schema.defaults, label } : schema.defaults,
+    selects: schema.selects.map((option) => ({
+      ...option,
+      label: labels.fields[option.key] + ' · ' + option.key,
+      items: option.items.map(({ value }) => ({ value, label: value })),
+    })),
+    ...(schema.numbers && {
+      numbers: schema.numbers.map((option) => ({ ...option, label: labels.fields[option.key] })),
+    }),
+    toggles: schema.toggles.map((option) => ({
+      ...option,
+      label: labels.fields[option.key] + ' (' + option.key + ')',
+    })),
+  };
+}
+
+export function buildDetailPanelData(
+  entry: Entry,
+  entries: readonly Entry[] = dictionary,
+  labels?: DetailLabels,
+): DetailPanelData {
+  const schema = getPreviewSchema(entry, labels);
   const comparisons: ComparisonItem[] = [];
   for (const item of getComparisons(entry.id)) {
-    const other = dictionary.find((d) => d.id === item.compareId);
+    const other = entries.find((d) => d.id === item.compareId);
     if (!other) continue;
     comparisons.push({
       otherId: other.id,
@@ -73,7 +102,8 @@ export function buildDetailPanelData(entry: Entry): DetailPanelData {
     entryTitle: entry.title,
     parts: getCompoundParts(entry.id),
     scope: schema?.scope,
-    propRows: buildPropRows(schema),
+    schema,
+    propRows: buildPropRows(schema, labels),
     shortcuts: getKeyboardShortcuts(entry.id),
     a11y: getA11yInfo(entry.id),
     comparisons,

@@ -17,9 +17,7 @@ export const Nested = () => (
     <ScrollArea.Viewport aria-label="스크롤 가능한 콘텐츠 미리보기">
       <ScrollArea.Content>
         <p className={styles.Paragraph}>
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt
-          ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation
-          ullamco laboris nisi ut aliquip ex ea commodo consequat.
+          {'바깥 영역을 아래로 스크롤하면 별도의 스크롤 영역이 나타납니다. 두 영역은 스크롤 위치를 각각 기억합니다. '.repeat(5)}
         </p>
         <ScrollArea.Root
           className={cx(
@@ -35,12 +33,7 @@ export const Nested = () => (
           >
             <ScrollArea.Content>
               <p className={styles.Paragraph}>
-                This is a nested scroll area. Duis aute irure dolor in reprehenderit in voluptate
-                velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat
-                non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Sed ut
-                perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque
-                laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi
-                architecto beatae vitae dicta sunt explicabo.
+                {'여기는 안쪽 스크롤 영역입니다. 이 안에서 스크롤하면 바깥 영역의 위치를 유지하면서 나머지 글을 읽을 수 있습니다. '.repeat(5)}
               </p>
             </ScrollArea.Content>
           </ScrollArea.Viewport>

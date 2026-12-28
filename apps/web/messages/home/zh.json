@@ -1,0 +1,40 @@
+{
+  "server": {
+    "title": "Limpy — 交互式 UI 组件库",
+    "description": "探索 Ark UI 和 Panda CSS 组件的实时预览、属性、代码片段和 AI 提示词。",
+    "groups": {
+      "inputs": "输入与选择",
+      "feedback": "通知与反馈",
+      "navigation": "导航",
+      "layout": "布局",
+      "content": "内容",
+      "tools": "其他工具"
+    }
+  },
+  "client": {
+    "find": "探索、体验，",
+    "use": "即刻使用",
+    "guide": "UI 组件库",
+    "search": "搜索组件",
+    "placeholder": "按名称或外观搜索",
+    "clear": "清空搜索",
+    "try": "试试搜索",
+    "loading": "加载中…",
+    "more": "更多 +",
+    "browse": "按外观或用途浏览",
+    "categories": "组件分类",
+    "results": "搜索结果",
+    "components": "全部组件",
+    "none": "没有匹配的组件。",
+    "showAll": "显示全部",
+    "all": "全部",
+    "count": "{count} 个",
+    "add": "收藏{name}",
+    "remove": "取消收藏{name}",
+    "favorites": "收藏",
+    "recent": "最近浏览",
+    "empty": "{title}暂无组件。",
+    "suggestions": "工具提示,签名,通知",
+    "extra": "抽屉,开关,骨架屏,OTP,标签输入,分隔面板,日期选择,选择器,组合框,手风琴,进度,标签"
+  }
+}

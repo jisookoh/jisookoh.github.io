@@ -1,11 +1,16 @@
-import { categories, dictionary, keywords, normalize, type Entry } from './dictionary';
+import type { Locale } from '@/i18n';
+import { categories, keywords, normalize, type Entry } from './dictionary';
 import type { CatalogListItem } from './catalog-list.types';
 
-export function buildCatalogListData(): {
+export function buildCatalogListData(
+  entries: readonly Entry[],
+  groupLabels: Record<string, string>,
+  locale: Locale,
+): {
   items: CatalogListItem[];
   groups: Record<string, string[]>;
 } {
-  const items: CatalogListItem[] = dictionary.map((entry: Entry) => ({
+  const items: CatalogListItem[] = entries.map((entry: Entry) => ({
     id: entry.id,
     title: entry.title,
     english: entry.english,
@@ -14,7 +19,7 @@ export function buildCatalogListData(): {
       entry.english,
       entry.id,
       entry.description,
-      keywords[entry.id] ?? '',
+      locale === 'ko' ? (keywords[entry.id] ?? '') : '',
     ]
       .map(normalize)
       .join(' '),
@@ -25,7 +30,10 @@ export function buildCatalogListData(): {
   }));
 
   const groups: Record<string, string[]> = Object.fromEntries(
-    Object.entries(categories).map(([name, group]) => [name, group.split(' ')]),
+    Object.entries(categories).map(([name, group]) => [
+      groupLabels[name] ?? name,
+      group.split(' '),
+    ]),
   );
 
   return { items, groups };

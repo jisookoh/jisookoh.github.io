@@ -1,0 +1,536 @@
+{
+  "accordion": {
+    "basic": "defaultValue로 처음 펼쳐 둘 항목을 지정합니다.",
+    "controlled": "value와 onValueChange로 펼친 항목을 제어합니다.",
+    "root-provider": "RootProvider와 useAccordion 훅을 함께 쓰면 컴포넌트 외부에서도 상태를 읽고 메서드를 호출할 수 있습니다.",
+    "collapsible": "collapsible을 켜면 모든 패널을 접을 수 있습니다.",
+    "multiple": "multiple을 켜면 여러 패널을 동시에 펼칠 수 있습니다.",
+    "horizontal": "기본 세로 배치를 orientation으로 가로 배치로 바꿉니다.",
+    "lazy-mount": "lazyMount로 처음 펼칠 때 내용을 렌더링하고 unmountOnExit로 접을 때 제거합니다.",
+    "context": "Accordion.Context 또는 useAccordionContext로 상태를 확인합니다.",
+    "item-context": "Accordion.ItemContext 또는 useAccordionItemContext로 개별 항목의 상태를 읽습니다."
+  },
+  "angle-slider": {
+    "basic": "Angle Slider 컴포넌트의 기본 사용 예제입니다.",
+    "controlled": "value와 onValueChange로 각도를 제어합니다.",
+    "step": "step으로 각도 조절 단위를 정합니다."
+  },
+  "avatar": {
+    "basic": "프로필 이미지를 표시하고 불러올 수 없을 때 대체 콘텐츠를 보여줍니다.",
+    "events": "onStatusChange로 로딩 상태 변화를 감지합니다.",
+    "root-provider": "RootProvider와 useAvatar 훅을 함께 쓰면 컴포넌트 외부에서도 상태를 읽고 메서드를 호출할 수 있습니다."
+  },
+  "carousel": {
+    "controlled": "page로 현재 페이지를 지정하고 onPageChange에서 상태를 갱신해 캐러셀을 제어합니다.",
+    "root-provider": "RootProvider와 useCarousel 훅을 함께 쓰면 컴포넌트 외부에서도 상태를 읽고 메서드를 호출할 수 있습니다.",
+    "autoplay": "Carousel.Root에 autoplay와 loop를 설정해 자동으로 반복 재생합니다.",
+    "pause-on-hover": "마우스를 올릴 때 일시 정지하려면 Carousel.Context의 pause()와 play()를 직접 연결합니다.",
+    "thumbnail-indicator": "기본 점 대신 Carousel.Indicator 안에 썸네일을 넣어 슬라이드를 미리 보여줍니다.",
+    "vertical": "Carousel.Root에 orientation=\"vertical\"을 지정해 세로로 스크롤합니다.",
+    "dynamic-slides": "슬라이드 목록을 상태로 관리하고 page와 onPageChange로 추가·삭제 시 현재 페이지를 동기화합니다.",
+    "scroll-to": "Carousel.Context에서 api.scrollToIndex(index)를 호출해 원하는 슬라이드로 이동합니다.",
+    "slides-per-page": "Carousel.Root의 slidesPerPage로 한 번에 여러 장을 보여주고 api.pageSnapPoints로 페이지별 이동 지점을 확인합니다.",
+    "spacing": "Carousel.Root의 spacing으로 간격을 정하고 slidesPerPage로 페이지당 슬라이드 수를 맞춥니다.",
+    "variable-size": "Carousel.Root에 autoSize를 설정하면 각 Carousel.Item의 너비를 개별적으로 지정할 수 있습니다."
+  },
+  "checkbox": {
+    "default-checked": "defaultChecked로 초기 선택 여부만 정하면 이후 상태는 체크박스가 관리합니다.",
+    "controlled": "checked와 onCheckedChange로 체크 상태를 제어합니다.",
+    "root-provider": "RootProvider와 useCheckbox 훅을 함께 쓰면 컴포넌트 외부에서도 상태를 읽고 메서드를 호출할 수 있습니다.",
+    "disabled": "disabled로 체크박스 조작을 막습니다.",
+    "indeterminate": "indeterminate로 일부만 선택된 상태를 표시합니다.",
+    "with-field": "Field와 조합해 체크박스의 폼 상태와 도움말, 오류 메시지를 연결합니다.",
+    "with-form": "Checkbox.Root에 name과 value를 설정하면 폼을 제출할 때 선택된 값이 포함됩니다.",
+    "context": "Checkbox.Context 또는 useCheckboxContext로 체크 상태와 메서드에 접근합니다.",
+    "group": "Checkbox.Context 또는 useCheckboxContext로 상태와 메서드에 접근하고 Checkbox.Group으로 여러 체크박스를 묶습니다.",
+    "group-controlled": "value와 onValueChange로 체크박스 그룹의 선택값을 제어합니다.",
+    "group-provider": "useCheckboxGroup으로 만든 저장소를 Checkbox.GroupProvider에 전달해 외부에서 그룹을 제어합니다.",
+    "group-with-invalid": "Checkbox.Group의 invalid로 그룹 전체에 유효성 오류 상태를 적용합니다.",
+    "group-with-max-selected": "maxSelectedValues로 최대 선택 개수를 제한하고 한도에 도달하면 나머지 항목을 비활성화합니다.",
+    "group-with-select-all": "상위 체크박스로 전체 선택을 제어합니다. 일부만 선택하면 중간 상태가 표시됩니다.",
+    "group-with-form": "폼 안의 Checkbox.Group에 name을 지정해 여러 선택값을 함께 제출합니다.",
+    "group-with-fieldset": "Fieldset으로 Checkbox.Group을 묶고 그룹 제목, 도움말, 오류 문구를 연결합니다."
+  },
+  "clipboard": {
+    "controlled": "클립보드 값을 외부 상태로 관리하고 onValueChange에서 갱신합니다.",
+    "root-provider": "RootProvider와 useClipboard 훅을 함께 쓰면 컴포넌트 외부에서도 상태를 읽고 메서드를 호출할 수 있습니다.",
+    "context": "Clipboard.Context 또는 useClipboardContext로 copied, value 등 클립보드 상태와 메서드를 가져옵니다.",
+    "copy-status": "onStatusChange에서 copied를 확인해 복사 성공을 표시합니다.",
+    "timeout": "timeout으로 복사 상태 유지 시간을 정합니다. 기본값은 3000ms입니다.",
+    "value-text": "Clipboard.ValueText로 현재 복사할 값을 표시합니다."
+  },
+  "collapsible": {
+    "disabled": "disabled로 펼치기와 접기를 막습니다.",
+    "partial-collapse": "collapsedHeight 또는 collapsedWidth로 접힌 크기를 유지해 더 보기와 접기를 구현합니다.",
+    "nested": "접기 영역을 중첩해 계층 구조를 만듭니다.",
+    "lazy-mount": "lazyMount로 처음 열 때 마운트하고 unmountOnExit로 접을 때 DOM에서 제거합니다.",
+    "root-provider": "RootProvider와 useCollapsible 훅을 함께 쓰면 컴포넌트 외부에서도 상태를 읽고 메서드를 호출할 수 있습니다."
+  },
+  "color-picker": {
+    "controlled": "value와 onValueChange로 선택한 색상을 제어합니다.",
+    "open-controlled": "open과 onOpenChange로 색상 선택기 팝오버의 열림 상태를 제어합니다.",
+    "root-provider": "RootProvider와 useColorPicker 훅을 함께 쓰면 컴포넌트 외부에서도 상태를 읽고 메서드를 호출할 수 있습니다.",
+    "disabled": "disabled로 색상 선택기를 비활성화합니다.",
+    "inline": "inline으로 팝오버 없이 색상 선택기를 본문에 표시합니다.",
+    "input-only": "입력란, 색상 미리보기, 스포이드 버튼만 표시합니다.",
+    "slider-only": "RGB 채널 슬라이더만 사용해 색상을 고릅니다.",
+    "swatch-only": "미리 정한 색상 견본만 표시합니다.",
+    "swatches": "색상 선택기에 견본을 추가해 미리 정한 색을 빠르게 고릅니다.",
+    "value-swatch": "색상 영역과 슬라이더 옆에 현재 색상을 견본으로 표시합니다.",
+    "with-field": "Field로 색상 선택기의 폼 상태, ARIA 레이블, 도움말과 오류 문구를 연결합니다.",
+    "form-usage": "HiddenInput으로 React Hook Form 같은 폼 라이브러리와 연결합니다.",
+    "inside-dialog": "대화상자 안에서 색상 선택기를 사용합니다."
+  },
+  "combobox": {
+    "auto-highlight": "inputBehavior=\"autohighlight\"로 입력할 때 첫 일치 항목을 자동 강조합니다.",
+    "inline-autocomplete": "inputBehavior=\"autocomplete\"로 첫 일치 항목을 자동 완성합니다. startsWith 필터와 함께 사용합니다.",
+    "grouping": "컬렉션의 groupBy로 항목을 묶고 collection.group()으로 그룹을 순회합니다.",
+    "with-field": "Field로 콤보박스의 폼 상태와 ARIA 레이블, 도움말, 오류 문구를 관리합니다.",
+    "context": "Combobox.Context 또는 useComboboxContext로 선택값과 입력 상태를 읽습니다.",
+    "root-provider": "RootProvider와 useCombobox 훅을 함께 쓰면 컴포넌트 외부에서도 상태를 읽고 메서드를 호출할 수 있습니다.",
+    "links": "asChild로 콤보박스 항목을 링크로 렌더링합니다.",
+    "rehydrate-value": "컬렉션이 로드되기 전에 defaultValue나 value가 있으면 해당 항목을 불러와 표시값을 복원합니다.",
+    "highlight-matching-text": "입력한 검색어와 일치하는 부분을 강조합니다.",
+    "dynamic": "입력값에 따라 추천 항목이나 자동 완성 목록을 동적으로 만듭니다.",
+    "creatable": "일치하는 항목이 없을 때 새 태그나 카테고리 등을 직접 추가할 수 있습니다.",
+    "multiple": "multiple로 여러 항목을 선택하고 입력란 위에 태그로 표시합니다.",
+    "async-search": "useAsyncList로 검색어에 따라 대규모 목록이나 원격 데이터를 비동기로 불러옵니다.",
+    "virtualized": "@tanstack/virtual로 보이는 항목만 렌더링하고 scrollToIndexFn으로 키보드 이동 시 스크롤을 맞춥니다.",
+    "custom-object": "itemToString과 itemToValue로 객체를 표시 문자열과 선택값에 연결합니다.",
+    "limit-results": "useListCollection의 limit으로 DOM에 렌더링할 항목 수를 제한합니다."
+  },
+  "date-input": {
+    "default-value": "parseDate로 변환한 날짜를 defaultValue에 지정합니다.",
+    "controlled": "value와 onValueChange로 날짜 입력값을 제어합니다.",
+    "root-provider": "RootProvider와 useDateInput 훅을 함께 쓰면 컴포넌트 외부에서도 상태를 읽고 메서드를 호출할 수 있습니다.",
+    "granularity": "granularity로 표시 단위(day, hour, minute, second)를 설정합니다.",
+    "time-only": "granularity를 minute 또는 second로 설정하고 형식에 시간 필드만 포함합니다.",
+    "range": "selectionMode를 range로 설정하고 SegmentGroup 두 개로 시작일과 종료일을 입력합니다.",
+    "min-max": "parseDate로 min과 max를 지정합니다. 범위를 벗어나면 유효하지 않은 날짜로 표시됩니다.",
+    "disabled": "disabled로 날짜 입력을 비활성화합니다.",
+    "read-only": "readOnly를 설정하면 포커스는 가능하지만 수정할 수 없습니다.",
+    "invalid": "invalid로 날짜 입력 오류를 표시합니다.",
+    "leading-zeros": "shouldForceLeadingZeros로 한 자리 숫자 앞에 0을 붙일지 정합니다.",
+    "localized": "locale로 날짜 필드의 언어와 지역별 형식을 설정합니다.",
+    "rtl": "dir을 rtl로 설정해 오른쪽에서 왼쪽으로 표시합니다.",
+    "with-clear-button": "RootProvider와 useDateInput으로 clearValue를 호출하는 지우기 버튼을 추가합니다.",
+    "with-date-picker": "onValueChange로 DateInput과 DatePicker를 동기화해 직접 입력과 달력 선택을 모두 지원합니다."
+  },
+  "date-picker": {
+    "default-value": "parseDate로 변환한 날짜를 defaultValue에 지정합니다.",
+    "controlled": "value와 onValueChange로 선택 날짜를 제어합니다.",
+    "root-provider": "RootProvider와 useDatePicker 훅을 함께 쓰면 컴포넌트 외부에서도 상태를 읽고 메서드를 호출할 수 있습니다.",
+    "default-view": "defaultView로 달력을 열 때 표시할 화면(day, month, year)을 정합니다.",
+    "month-year-select": "헤더에 MonthSelect와 YearSelect를 배치해 월과 연도를 빠르게 이동합니다.",
+    "range-selection": "selectionMode를 range로 설정하고 시작일과 종료일 입력란을 각각 표시합니다.",
+    "multi-selection": "selectionMode=\"multiple\"로 여러 날짜를 선택하고 선택한 날짜를 표시합니다.",
+    "max-selected-dates": "selectionMode=\"multiple\"에서 maxSelectedDates로 선택 가능한 날짜 수를 제한합니다.",
+    "multiple-months": "numOfMonths에 표시할 월 수를 지정하고 각 달력을 나란히 배치합니다.",
+    "presets": "DatePicker.PresetTrigger로 ‘최근 7일’, ‘이번 달’ 같은 빠른 선택 옵션을 추가합니다.",
+    "min-max": "parseDate로 min과 max를 지정해 범위 밖의 날짜를 비활성화합니다.",
+    "unavailable": "isDateUnavailable로 특정 날짜의 선택을 막습니다. 이 예제에서는 주말을 제외합니다.",
+    "locale": "locale로 언어와 형식을, startOfWeek로 한 주의 시작 요일을 정합니다(0은 일요일, 1은 월요일).",
+    "month-picker": "defaultView와 minView를 month로 설정하고 format과 parse로 월 표시와 입력을 처리합니다.",
+    "year-picker": "defaultView와 minView를 year로 설정하고 format과 parse로 연도 표시와 입력을 처리합니다.",
+    "inline": "inline으로 팝업 없이 페이지에 달력을 바로 표시합니다.",
+    "format-parse": "parse를 직접 정의해 ‘25/12’ 같은 다양한 날짜 입력 형식을 지원합니다.",
+    "month-picker-range": "selectionMode를 range로, defaultView와 minView를 month로 설정해 월 범위를 선택합니다.",
+    "year-picker-range": "selectionMode를 range로, defaultView와 minView를 year로 설정해 연도 범위를 선택합니다.",
+    "select-today": "컨텍스트의 selectToday로 오늘 날짜를 선택하는 버튼을 추가합니다.",
+    "fixed-weeks": "fixedWeeks로 항상 6주를 표시해 월을 바꿀 때 레이아웃이 흔들리지 않도록 합니다.",
+    "form": "name을 지정하면 HTML 폼 제출 시 선택한 날짜가 함께 전송됩니다.",
+    "with-time": "@internationalized/date의 CalendarDateTime으로 날짜 선택과 시간 입력을 연동합니다."
+  },
+  "dialog": {
+    "controlled": "open과 onOpenChange로 대화 상자의 열림 상태를 제어합니다.",
+    "root-provider": "RootProvider와 useDialog 훅을 함께 쓰면 컴포넌트 외부에서도 상태를 읽고 메서드를 호출할 수 있습니다.",
+    "alert-dialog": "중요한 확인이나 삭제처럼 주의가 필요한 작업에는 role=\"alertdialog\"를 사용합니다.",
+    "lazy-mount": "lazyMount로 처음 열 때 내용을 렌더링하고 unmountOnExit로 닫을 때 제거합니다.",
+    "initial-focus": "initialFocusEl로 열릴 때 포커스를 받을 요소를 지정합니다.",
+    "final-focus": "finalFocusEl로 닫힌 뒤 포커스를 받을 요소를 정합니다. 기본값은 트리거입니다.",
+    "non-modal": "modal={false}로 포커스 제한과 스크롤 잠금을 풀어 외부 요소를 조작할 수 있게 합니다.",
+    "inside-scroll": "maxHeight와 overflow: auto로 머리글과 바닥글을 고정하고 본문만 스크롤합니다.",
+    "outside-scroll": "위치 지정 영역을 스크롤할 수 있게 해 화면보다 긴 대화 상자를 표시합니다.",
+    "context": "Dialog.Context 또는 useDialogContext로 상태와 메서드에 접근합니다.",
+    "open-from-menu": "메뉴 항목의 onClick에서 대화 상자를 직접 엽니다.",
+    "nested": "대화 상자를 중첩하면 부모에 data-has-nested와 CSS 변수 --nested-layer-count가 제공됩니다.",
+    "multiple-triggers": "각 Dialog.Trigger에 value를 지정하고 onTriggerValueChange로 하나의 대화 상자 내용을 바꿉니다.",
+    "confirmation": "저장하지 않은 변경 사항을 잃지 않도록 닫기 전에 확인을 요청합니다."
+  },
+  "drawer": {
+    "swipe-direction": "swipeDirection으로 서랍이 열리는 방향을 정합니다.",
+    "snap-points": "snapPoints로 서랍이 중간에 멈출 위치를 지정합니다.",
+    "modal": "modal을 false로 설정해 서랍이 열린 동안에도 페이지를 조작할 수 있게 합니다.",
+    "controlled": "open과 onOpenChange로 서랍의 열림 상태를 제어합니다.",
+    "no-drag-area": "서랍 내부 요소에 data-no-drag를 지정하면 해당 요소에서 드래그가 시작되지 않습니다.",
+    "non-draggable": "draggable을 false로 설정해 드래그로 닫는 동작을 끕니다.",
+    "indent-background": "Drawer.IndentBackground로 서랍 뒤 페이지가 안쪽으로 들어가는 효과를 줍니다.",
+    "multiple-triggers": "각 Drawer.Trigger의 value와 onTriggerValueChange로 여러 트리거가 하나의 서랍을 공유합니다.",
+    "root-provider": "useDrawer와 Drawer.RootProvider로 컴포넌트 트리 밖에서 서랍을 제어합니다."
+  },
+  "editable": {
+    "controlled": "value와 onValueChange로 편집 값을 제어합니다.",
+    "root-provider": "RootProvider와 useEditable 훅을 함께 쓰면 컴포넌트 외부에서도 상태를 읽고 메서드를 호출할 수 있습니다.",
+    "context": "Editable.Context 또는 useEditableContext로 편집 상태를 읽어 키보드 안내를 표시합니다.",
+    "controls": "렌더 프로퍼티로 편집 모드와 읽기 모드를 전환하는 컨트롤을 만듭니다.",
+    "textarea": "Editable.Input의 asChild로 textarea를 렌더링해 여러 줄을 편집합니다.",
+    "with-field": "Field로 편집 필드의 폼 상태와 ARIA 레이블 등 접근성 속성을 관리합니다."
+  },
+  "field": {
+    "input": "Field와 기본 입력란을 함께 사용합니다.",
+    "textarea": "Field에 textarea를 연결합니다.",
+    "textarea-autoresize": "Textarea에 autoresize를 지정하면 입력량에 따라 높이가 자동으로 조절됩니다.",
+    "select": "Field와 선택 드롭다운을 연동합니다.",
+    "with-field": "Field와 Checkbox를 연동합니다.",
+    "root-provider": "RootProvider와 useField 훅을 함께 쓰면 컴포넌트 외부에서도 상태를 읽고 메서드를 호출할 수 있습니다.",
+    "custom-control": "Field.Context 또는 useFieldContext로 내부 상태를 읽어 사용자 정의 컨트롤과 연결합니다."
+  },
+  "fieldset": {
+    "with-field": "Fieldset 안에 Field와 기본 입력란을 배치합니다.",
+    "with-checkbox": "Fieldset에 Checkbox 등 Ark UI 폼 요소를 묶습니다.",
+    "root-provider": "RootProvider와 useFieldset 훅을 함께 쓰면 컴포넌트 외부에서도 상태를 읽고 메서드를 호출할 수 있습니다.",
+    "phone-input": "Fieldset에 Field.Input과 Select를 조합해 전화번호 입력란을 만듭니다."
+  },
+  "file-upload": {
+    "initial-files": "defaultAcceptedFiles로 초기 파일 목록을 지정합니다.",
+    "clear-trigger": "ClearTrigger로 업로드한 파일을 한 번에 제거합니다.",
+    "dropzone": "Dropzone으로 파일을 끌어다 놓고 data-dragging으로 드래그 중 스타일을 지정합니다.",
+    "directory-upload": "directory로 폴더 전체를 업로드하고 file.webkitRelativePath로 상대 경로를 확인합니다.",
+    "accepted-file-types": "accept에 MIME 유형(image/png)이나 확장자(.pdf)를 지정해 파일 형식을 제한합니다.",
+    "error-handling": "maxFiles, maxFileSize, minFileSize, accept로 제한을 설정하고 TOO_MANY_FILES 등 거부 사유를 확인합니다.",
+    "transform-files": "transformFiles로 파일을 추가하기 전에 이미지를 압축하거나 형식과 크기를 변경합니다.",
+    "with-field": "Field로 도움말과 오류 메시지를 표시합니다.",
+    "root-provider": "RootProvider와 useFileUpload 훅을 함께 쓰면 컴포넌트 외부에서도 상태를 읽고 메서드를 호출할 수 있습니다.",
+    "pasting-files": "setClipboardFiles로 클립보드 이미지 붙여넣기를 지원합니다.",
+    "media-capture": "capture로 카메라를 엽니다. environment는 후면, user는 전면 카메라입니다.",
+    "rejected-files": "컨텍스트의 rejectedFiles로 파일 검증 오류를 표시합니다."
+  },
+  "floating-panel": {
+    "controlled-size": "size, onResize로 패널 크기를 제어합니다.",
+    "controlled-position": "position, onPositionChange로 패널 위치를 제어합니다.",
+    "anchor-position": "패널을 열 때 getAnchorPosition에서 triggerRect와 boundaryRect로 초기 위치를 계산합니다.",
+    "controlled-open": "open, onOpenChange로 패널 열림 상태를 제어합니다.",
+    "lazy-mount": "lazyMount로 처음 열 때 패널을 렌더링합니다.",
+    "context": "useFloatingPanelContext로 패널 컨텍스트에 접근합니다."
+  },
+  "image-cropper": {
+    "basic": "핸들을 끌어 선택 영역의 크기를 조절하거나 영역을 끌어 이동합니다.",
+    "aspect-ratio": "aspectRatio로 자르기 영역의 가로세로 비율을 고정합니다.",
+    "circle": "cropShape=\"circle\"로 프로필 사진을 원형으로 자릅니다.",
+    "initial-crop": "initialCrop에 초기 자르기 영역의 위치와 크기를 지정합니다.",
+    "controlled-zoom": "zoom, onZoomChange로 확대 비율을 제어합니다.",
+    "zoom-limits": "minZoom, maxZoom으로 확대와 축소 범위를 제한합니다.",
+    "rotation": "rotation, onRotationChange로 이미지 회전 각도를 도 단위로 제어합니다.",
+    "flip": "flip으로 이미지를 좌우 또는 상하로 뒤집습니다.",
+    "min-max-size": "minWidth, minHeight, maxWidth, maxHeight로 자르기 영역의 크기를 제한합니다.",
+    "fixed": "fixedCropArea를 true로 설정해 영역을 고정하고 이미지만 움직입니다.",
+    "crop-preview": "컨텍스트의 getCroppedImage()로 자른 이미지를 가져옵니다.",
+    "reset": "컨텍스트의 reset()으로 이미지를 초기 상태로 되돌립니다.",
+    "events": "onCropChange, onZoomChange로 자르기 위치와 확대 비율을 추적합니다.",
+    "context": "ImageCropper.Context로 하위 요소에서 자르기 API에 접근합니다.",
+    "root-provider": "RootProvider, useImageCropper로 외부에서 자르기 도구를 제어합니다."
+  },
+  "hover-card": {
+    "controlled": "open, onOpenChange로 호버 카드의 열림 상태를 제어합니다.",
+    "root-provider": "RootProvider와 useHoverCard 훅을 함께 쓰면 컴포넌트 외부에서도 상태를 읽고 메서드를 호출할 수 있습니다.",
+    "delay": "openDelay, closeDelay로 카드가 열리고 닫히기 전 대기 시간을 정합니다.",
+    "positioning": "positioning으로 트리거를 기준으로 카드 위치와 간격을 정합니다.",
+    "context": "HoverCard.Context 또는 useHoverCardContext로 카드 상태를 읽습니다.",
+    "multiple-triggers": "각 HoverCard.Trigger에 value를 지정해 하나의 카드를 공유합니다."
+  },
+  "listbox": {
+    "basic": "Listbox 컴포넌트의 기본 사용 예제입니다.",
+    "controlled": "value, onValueChange로 목록의 선택값을 제어합니다.",
+    "root-provider": "RootProvider와 useListbox 훅을 함께 쓰면 컴포넌트 외부에서도 상태를 읽고 메서드를 호출할 수 있습니다.",
+    "disabled-item": "컬렉션 항목의 disabled로 선택을 막습니다.",
+    "multiple": "selectionMode=\"multiple\"로 여러 항목을 선택합니다.",
+    "group": "groupBy로 목록 항목을 그룹으로 묶습니다.",
+    "extended-select": "확장 선택 모드에서 키보드 조합으로 여러 항목을 선택합니다.",
+    "horizontal": "orientation을 horizontal로 설정해 항목을 가로로 배치합니다.",
+    "grid": "createGridCollection으로 키보드 탐색이 가능한 그리드를 만듭니다.",
+    "filtering": "useListCollection에 filter 함수를 전달해 목록을 필터링합니다.",
+    "select-all": "useListboxContext로 전체 선택 기능을 구현합니다.",
+    "value-text": "Listbox.ValueText로 선택값을 쉼표로 구분해 표시합니다."
+  },
+  "marquee": {
+    "auto-fill": "autoFill로 내용을 자동 복제해 화면을 채웁니다.",
+    "reverse": "reverse로 스크롤 방향을 반대로 바꿉니다.",
+    "vertical": "side=\"bottom\" 또는 side=\"top\"으로 세로로 흐르게 합니다.",
+    "speed": "speed로 초당 이동 거리를 픽셀 단위로 설정합니다.",
+    "pause-on-interaction": "pauseOnInteraction으로 마우스를 올리거나 포커스할 때 일시 정지합니다.",
+    "programmatic-control": "useMarquee와 Marquee.RootProvider로 흐르는 문구의 API에 접근합니다.",
+    "finite-loops": "loopCount로 반복 횟수를 정하고 onLoopComplete로 각 반복, onComplete로 전체 종료를 감지합니다.",
+    "with-edges": "Marquee.Edge로 시작과 끝이 서서히 흐려지게 합니다."
+  },
+  "menu": {
+    "controlled": "onSelect에서 선택한 항목의 id를 받습니다.",
+    "root-provider": "RootProvider와 useMenu 훅을 함께 쓰면 컴포넌트 외부에서도 상태를 읽고 메서드를 호출할 수 있습니다.",
+    "group": "Menu.ItemGroup과 Menu.ItemGroupLabel로 관련 항목을 묶고 이름을 붙입니다.",
+    "links": "asChild로 메뉴 항목을 링크로 렌더링합니다.",
+    "checkbox-items": "Menu.Checkbox로 메뉴 항목에 체크박스를 추가합니다.",
+    "radio-items": "Menu.RadioGroup으로 단일 선택 항목을 묶습니다.",
+    "context": "Menu.ContextTrigger로 마우스 오른쪽 버튼을 누르면 메뉴를 엽니다.",
+    "nested": "Menu.TriggerItem으로 다른 Menu를 열어 하위 메뉴를 만듭니다.",
+    "menu-in-dialog": "대화 상자 안에서는 lazyMount, unmountOnExit로 메뉴가 열려 있을 때만 렌더링합니다.",
+    "menu-item-dialog": "삭제 같은 작업 전에 메뉴 항목에서 확인 대화 상자를 엽니다.",
+    "multiple-triggers": "각 Menu.Trigger에 value를 지정해 하나의 메뉴를 공유합니다."
+  },
+  "navigation-menu": {
+    "viewport": "NavigationMenu.Viewport로 메뉴 항목 간에 애니메이션 패널을 공유합니다.",
+    "current-link": "현재 페이지를 가리키는 링크에 current를 지정합니다.",
+    "vertical": "루트에 orientation=\"vertical\"을 지정해 사이드바 탐색 메뉴를 만듭니다.",
+    "indicator": "목록에 NavigationMenu.Indicator를 넣어 활성 트리거를 강조합니다.",
+    "controlled": "value, onValueChange로 활성 메뉴 항목을 제어합니다.",
+    "root-provider": "RootProvider와 useNavigationMenu 훅을 함께 쓰면 컴포넌트 외부에서도 상태를 읽고 메서드를 호출할 수 있습니다.",
+    "context": "NavigationMenu.Context 또는 useNavigationMenuContext로 메뉴 상태를 읽습니다."
+  },
+  "number-input": {
+    "min-max": "min, max로 입력값의 하한과 상한을 정합니다.",
+    "fraction-digits": "formatOptions에 maximumFractionDigits나 minimumFractionDigits를 지정해 소수 자릿수를 조절합니다.",
+    "scrubber": "NumberInput.Scrubber를 드래그해 숫자를 조절합니다.",
+    "mouse-wheel": "allowMouseWheel을 켜면 마우스 휠로 값을 증감할 수 있습니다.",
+    "formatting": "formatOptions로 입력값의 표시 형식을 지정합니다.",
+    "with-field": "Field로 숫자 입력란의 폼 상태와 접근성 속성을 관리합니다.",
+    "root-provider": "RootProvider와 useNumberInput 훅을 함께 쓰면 컴포넌트 외부에서도 상태를 읽고 메서드를 호출할 수 있습니다."
+  },
+  "pagination": {
+    "controlled": "page, onPageChange로 현재 페이지를 제어합니다.",
+    "root-provider": "RootProvider와 usePagination 훅을 함께 쓰면 컴포넌트 외부에서도 상태를 읽고 메서드를 호출할 수 있습니다.",
+    "customized": "dir, pageSize, siblingCount, translations로 방향, 페이지 크기, 주변 페이지 수와 문구를 설정합니다.",
+    "context": "Pagination.Context 또는 usePaginationContext로 상태와 메서드에 접근합니다.",
+    "data-slicing": "slice()로 데이터 배열에서 현재 페이지에 해당하는 항목을 가져옵니다.",
+    "page-range": "pageRange로 현재 페이지의 항목 범위를 표시합니다.",
+    "page-size-control": "setPageSize()로 페이지당 항목 수를 변경합니다.",
+    "link": "type=\"link\"와 getPageUrl로 페이지마다 실제 링크를 만듭니다."
+  },
+  "password-input": {
+    "autocomplete": "autoComplete에 new-password 또는 current-password를 지정해 자동 완성을 설정합니다.",
+    "controlled-visibility": "visible, onVisibilityChange로 비밀번호 표시 여부를 제어합니다.",
+    "root-provider": "RootProvider와 usePasswordInput 훅을 함께 쓰면 컴포넌트 외부에서도 상태를 읽고 메서드를 호출할 수 있습니다.",
+    "with-field": "PasswordInput과 Field를 함께 사용합니다.",
+    "ignore-password-manager": "ignorePasswordManager로 1Password 등 비밀번호 관리자의 개입을 방지합니다.",
+    "strength-meter": "PasswordInput에 비밀번호 강도 측정 라이브러리를 연결해 강도를 시각적으로 표시합니다.",
+    "with-validation": "직접 정의한 검증 규칙과 invalid로 검사 결과를 실시간으로 표시합니다."
+  },
+  "pin-input": {
+    "custom-placeholder": "placeholder로 각 칸의 기본 표시 문자 ○를 바꿉니다.",
+    "blur-on-complete": "입력을 마치면 onValueComplete가 호출됩니다. blurOnComplete를 켜면 마지막 칸의 포커스도 해제됩니다.",
+    "otp-mode": "otp를 켜면 autocomplete=\"one-time-code\"가 적용되어 스마트폰에서 인증 번호를 자동 제안합니다.",
+    "mask": "mask로 민감한 입력값을 가립니다.",
+    "with-field": "Field로 PIN 입력란의 폼 상태와 접근성 속성을 관리합니다.",
+    "root-provider": "RootProvider와 usePinInput 훅을 함께 쓰면 컴포넌트 외부에서도 상태를 읽고 메서드를 호출할 수 있습니다."
+  },
+  "popover": {
+    "controlled": "open, onOpenChange로 팝오버 열림 상태를 제어합니다.",
+    "root-provider": "RootProvider와 usePopover 훅을 함께 쓰면 컴포넌트 외부에서도 상태를 읽고 메서드를 호출할 수 있습니다.",
+    "arrow": "Popover.Arrow와 Popover.ArrowTip으로 트리거를 가리키는 화살표를 표시합니다.",
+    "positioning": "positioning으로 팝오버 위치를 변경합니다.",
+    "close-behavior": "closeOnInteractOutside, closeOnEscape로 외부 클릭과 Esc 키에 따른 닫기 동작을 설정합니다.",
+    "modal": "modal을 켜서 포커스를 팝오버 안에 유지합니다.",
+    "anchor": "Popover.Anchor로 트리거 대신 다른 요소를 기준으로 위치를 잡습니다.",
+    "same-width": "positioning.sameWidth로 팝오버 너비를 트리거에 맞춥니다.",
+    "with-dialog": "대화 상자 안에 팝오버를 배치할 때 두 레이어의 표시 순서를 조정합니다.",
+    "nested": "팝오버를 중첩해 각 팝오버의 상태를 독립적으로 유지합니다.",
+    "multiple-triggers": "각 Popover.Trigger에 value를 지정해 팝오버를 공유합니다."
+  },
+  "progress-circular": {
+    "min-max": "max로 기본 최댓값 100을 변경합니다.",
+    "indeterminate": "value를 null로 설정해 진행률을 알 수 없는 상태를 표시합니다.",
+    "with-label": "레이블을 추가해 진행 표시기가 나타내는 작업을 설명합니다.",
+    "root-provider": "RootProvider와 useProgress 훅을 함께 쓰면 컴포넌트 외부에서도 상태를 읽고 메서드를 호출할 수 있습니다."
+  },
+  "progress-linear": {
+    "min-max": "max로 기본 최댓값 100을 변경합니다.",
+    "indeterminate": "value를 null로 설정해 진행률을 알 수 없는 상태를 표시합니다.",
+    "value-text": "Progress.ValueText로 진행률을 텍스트로도 제공합니다.",
+    "vertical": "orientation=\"vertical\"로 진행 막대를 세로로 표시합니다.",
+    "root-provider": "RootProvider와 useProgress 훅을 함께 쓰면 컴포넌트 외부에서도 상태를 읽고 메서드를 호출할 수 있습니다."
+  },
+  "qr-code": {
+    "overlay": "QR 코드 위에 로고나 이미지를 겹쳐 표시합니다.",
+    "error-correction": "긴 링크나 큰 로고에는 encoding.ecc 또는 encoding.boostEcc로 오류 복원 수준을 높입니다. 복원율은 L(기본) 7%, M 15%, Q 25%, H 30%입니다.",
+    "root-provider": "RootProvider와 useQrCode 훅을 함께 쓰면 컴포넌트 외부에서도 상태를 읽고 메서드를 호출할 수 있습니다.",
+    "download": "QrCode.DownloadTrigger로 QR 코드를 다운로드합니다."
+  },
+  "radio-group": {
+    "initial-value": "defaultValue로 라디오 그룹의 초기 선택값을 정합니다.",
+    "controlled": "value, onValueChange로 라디오 그룹의 선택값을 제어합니다.",
+    "root-provider": "RootProvider와 useRadioGroup 훅을 함께 쓰면 컴포넌트 외부에서도 상태를 읽고 메서드를 호출할 수 있습니다.",
+    "disabled": "disabled로 라디오 그룹을 비활성화합니다."
+  },
+  "rating-group": {
+    "controlled": "value, onValueChange로 평점을 제어합니다.",
+    "root-provider": "RootProvider와 useRatingGroup 훅을 함께 쓰면 컴포넌트 외부에서도 상태를 읽고 메서드를 호출할 수 있습니다.",
+    "with-field": "Field로 평점의 폼 상태와 접근성 속성을 관리합니다.",
+    "half-star": "allowHalf로 0.5점 단위 선택을 허용하고 별을 반만 채운 상태도 표시합니다.",
+    "form-usage": "name을 지정하면 숨겨진 입력란으로 평점이 폼과 함께 제출됩니다.",
+    "disabled": "disabled로 평점 입력을 비활성화합니다."
+  },
+  "scroll-area": {
+    "basic": "사용자 정의 스크롤바가 있는 기본 스크롤 영역입니다.",
+    "horizontal": "가로 방향으로만 스크롤하도록 설정합니다.",
+    "both-directions": "가로와 세로 양방향 스크롤을 허용합니다.",
+    "nested": "복잡한 레이아웃에 스크롤 영역을 중첩합니다."
+  },
+  "segment-group": {
+    "controlled": "value, onValueChange로 선택한 세그먼트를 제어합니다.",
+    "root-provider": "RootProvider와 useSegmentGroup 훅을 함께 쓰면 컴포넌트 외부에서도 상태를 읽고 메서드를 호출할 수 있습니다.",
+    "disabled": "SegmentGroup.Item에 disabled를 지정해 해당 항목을 비활성화합니다."
+  },
+  "select": {
+    "controlled": "value, onValueChange로 선택한 항목을 제어합니다.",
+    "root-provider": "RootProvider와 useSelect 훅을 함께 쓰면 컴포넌트 외부에서도 상태를 읽고 메서드를 호출할 수 있습니다.",
+    "multiple": "multiple로 여러 항목을 선택할 수 있게 합니다.",
+    "grouping": "관련 옵션을 범주별로 묶어 표시합니다.",
+    "with-field": "Field로 폼 상태, ARIA 레이블, 도움말과 오류 문구를 관리합니다.",
+    "form-library": "Select를 폼 라이브러리와 연동합니다.",
+    "async": "선택 목록을 열 때 항목을 비동기로 불러옵니다.",
+    "lazy-mount": "lazyMount, unmountOnExit로 목록이 열릴 때만 내용을 렌더링합니다.",
+    "select-on-highlight": "강조된 항목을 자동으로 선택합니다.",
+    "max-selected": "다중 선택 시 선택 가능한 항목 수를 제한합니다.",
+    "select-all": "컨텍스트의 selectAll()로 모든 항목을 한 번에 선택합니다.",
+    "overflow": "positioning.fitViewport로 긴 드롭다운이 화면 안에 들어오도록 합니다."
+  },
+  "signature-pad": {
+    "controlled": "paths와 onDraw(React/Solid), v-model:paths(Vue), bind:paths(Svelte)로 서명 경로를 제어합니다.",
+    "image-preview": "서명을 마치면 결과를 미리 보여 줍니다.",
+    "with-field": "Field로 서명란의 폼 상태와 접근성 속성을 관리합니다.",
+    "root-provider": "RootProvider와 useSignaturePad 훅을 함께 쓰면 컴포넌트 외부에서도 상태를 읽고 메서드를 호출할 수 있습니다."
+  },
+  "slider": {
+    "range": "Slider.Thumb을 여러 개 추가해 범위를 선택합니다.",
+    "with-marks": "Slider.MarkerGroup과 Slider.Marker로 트랙에 눈금을 표시합니다.",
+    "min-max": "min, max로 기본 범위인 0부터 100까지를 변경합니다.",
+    "step": "step으로 기본 간격 1을 변경해 소수 단위도 선택합니다.",
+    "on-event": "onValueChange, onValueChangeEnd로 값 변경과 조작 종료를 감지합니다.",
+    "vertical": "orientation=\"vertical\"로 슬라이더를 세로로 배치합니다.",
+    "center-origin": "origin=\"center\"로 트랙의 기준점을 시작점에서 중앙으로 옮깁니다.",
+    "root-provider": "RootProvider와 useSlider 훅을 함께 쓰면 컴포넌트 외부에서도 상태를 읽고 메서드를 호출할 수 있습니다.",
+    "dragging-indicator": "Slider.Thumb 안에 Slider.DraggingIndicator를 넣어 드래그 상태를 표시합니다.",
+    "thumb-overlap": "minStepsBetweenThumbs로 핸들 사이에 최소 간격을 두어 겹침을 막습니다.",
+    "thumb-collision": "thumbCollisionBehavior로 핸들이 서로 닿을 때의 동작을 정합니다."
+  },
+  "splitter": {
+    "context": "Splitter.Context 또는 useSplitterContext로 분할 패널 API에 접근합니다.",
+    "vertical": "orientation=\"vertical\"로 패널을 위아래로 나눕니다.",
+    "collapsible": "접을 패널에 collapsible을 true로 지정합니다.",
+    "multiple-panels": "Splitter로 여러 패널을 나란히 배치합니다.",
+    "root-provider": "RootProvider와 useSplitter 훅을 함께 쓰면 컴포넌트 외부에서도 상태를 읽고 메서드를 호출할 수 있습니다.",
+    "resize-indicator": "Splitter.ResizeTriggerIndicator로 크기 조절 위치를 표시합니다.",
+    "dynamic-collapsible": "collapsePanel(), expandPanel()으로 패널을 직접 접고 펼칩니다.",
+    "nested": "분할 패널을 중첩해 그리드를 만들고 Splitter.createRegistry()로 관리합니다."
+  },
+  "steps": {
+    "basic": "Steps 컴포넌트의 기본 사용 예제입니다.",
+    "controlled": "RootProvider에서 step과 onStepChange로 현재 단계를 제어합니다.",
+    "root-provider": "RootProvider와 useSteps 훅을 함께 쓰면 컴포넌트 외부에서도 상태를 읽고 메서드를 호출할 수 있습니다.",
+    "vertical": "orientation=\"vertical\"로 단계를 세로로 표시합니다."
+  },
+  "switch": {
+    "controlled": "checked, onCheckedChange로 스위치 상태를 제어합니다.",
+    "root-provider": "RootProvider와 useSwitch 훅을 함께 쓰면 컴포넌트 외부에서도 상태를 읽고 메서드를 호출할 수 있습니다.",
+    "with-field": "Field로 스위치의 폼 상태와 접근성 속성을 관리합니다.",
+    "context": "Switch.Context 또는 useSwitchContext로 스위치 상태를 읽습니다."
+  },
+  "tabs": {
+    "controlled": "value, onValueChange로 현재 탭을 제어합니다.",
+    "root-provider": "RootProvider와 useTabs 훅을 함께 쓰면 컴포넌트 외부에서도 상태를 읽고 메서드를 호출할 수 있습니다.",
+    "indicator": "Tabs.Indicator로 선택한 탭을 강조합니다.",
+    "disabled-tab": "Tabs.Trigger에 disabled를 지정해 탭을 비활성화합니다.",
+    "vertical": "orientation=\"vertical\"로 탭을 세로로 배치합니다.",
+    "lazy-mount": "lazyMount로 탭을 처음 선택할 때 내용을 렌더링합니다.",
+    "manual-activation": "activationMode=\"manual\"로 포커스 이동과 탭 선택을 분리합니다.",
+    "links": "asChild로 탭 트리거를 링크로 렌더링합니다."
+  },
+  "tags-input": {
+    "controlled": "value, onValueChange로 태그 목록을 제어합니다.",
+    "controlled-input-value": "inputValue, onInputValueChange로 입력 중인 텍스트를 제어합니다.",
+    "root-provider": "RootProvider와 useTagsInput 훅을 함께 쓰면 컴포넌트 외부에서도 상태를 읽고 메서드를 호출할 수 있습니다.",
+    "with-field": "Field로 태그 입력의 폼 상태와 접근성 속성을 관리합니다.",
+    "max-with-overflow": "max로 태그 개수를 제한합니다.",
+    "delimiter": "delimiter에 정규식을 전달해 여러 문자를 구분자로 사용합니다.",
+    "disabled": "disabled로 태그 입력과 조작을 비활성화합니다.",
+    "invalid": "invalid로 폼 검증 시 태그 입력 오류를 표시합니다.",
+    "max-tag-length": "maxLength로 태그별 문자 수를 제한합니다.",
+    "readonly": "readOnly로 태그를 읽기 전용으로 표시합니다.",
+    "validation": "태그를 추가하기 전에 validate로 유효성을 검사합니다.",
+    "blur-behavior": "blurBehavior로 입력란에서 포커스가 벗어날 때의 동작을 설정합니다.",
+    "paste-behavior": "addOnPaste를 켜면 붙여넣은 값을 delimiter로 나누고 validate로 검사해 태그를 추가합니다.",
+    "disabled-editing": "태그를 두 번 클릭하거나 키보드로 포커스한 뒤 편집합니다.",
+    "programmatic-control": "useTagsInput과 RootProvider로 태그 입력 API에 접근합니다.",
+    "sanitize-value": "sanitizeValue로 추가하기 전에 태그 값을 정규화합니다.",
+    "with-combobox": "TagsInput과 Combobox를 결합해 태그 자동 완성을 구현합니다."
+  },
+  "timer": {
+    "countdown": "countdown을 켜고 시작 시간을 설정해 카운트다운을 만듭니다.",
+    "interval": "interval로 타이머 갱신 주기를 정합니다.",
+    "events": "타이머 이벤트를 구독해 상태 변화를 추적합니다.",
+    "pomodoro": "집중 시간과 휴식 시간을 번갈아 표시하는 뽀모도로 타이머를 만듭니다.",
+    "root-provider": "RootProvider와 useTimer 훅을 함께 쓰면 컴포넌트 외부에서도 상태를 읽고 메서드를 호출할 수 있습니다."
+  },
+  "toc": {
+    "basic": "items에 제목을 전달하고 scrollEl에 스크롤 컨테이너를 지정합니다.",
+    "nested": "depth로 하위 제목의 들여쓰기를 직접 지정합니다.",
+    "root-provider": "useToc와 Toc.RootProvider로 트리 외부에서 activeIds를 읽습니다.",
+    "with-collapsible": "Toc.Nav를 Collapsible로 감싸 목차를 접고 펼칩니다.",
+    "with-hover": "onMouseEnter에서 목차를 펼치고 onMouseLeave에서 접습니다.",
+    "with-indicator": "Toc.List에 Toc.Indicator를 넣어 활성 항목으로 이동하는 표시기를 만듭니다.",
+    "with-rail": "depth에 맞춰 각 항목의 SVG 위치를 조정해 인접 항목을 연결합니다.",
+    "with-tree-view": "Toc.Root와 TreeView로 계층형 목차를 만들고 onActiveChange로 활성 경로를 펼칩니다."
+  },
+  "toast": {
+    "types": "성공, 오류, 경고, 정보 유형의 토스트를 만듭니다.",
+    "promise-toast": "toaster.promise()로 비동기 작업의 진행, 성공, 실패 상태에 맞춰 토스트를 갱신합니다.",
+    "update": "toast.update로 표시 중인 토스트를 갱신합니다.",
+    "action": "toast.action으로 토스트에 실행 버튼을 추가합니다.",
+    "duration": "duration으로 토스트가 표시되는 시간을 정합니다.",
+    "max-toasts": "createToaster의 max로 동시에 표시할 토스트 수를 제한합니다.",
+    "placement": "createToaster의 placement로 토스트가 나타날 위치를 정합니다."
+  },
+  "toggle": {
+    "controlled": "pressed, onPressedChange로 토글의 눌림 상태를 제어합니다.",
+    "disabled": "disabled로 토글을 비활성화합니다.",
+    "indicator": "Toggle.Indicator로 눌림 상태에 따라 다른 표시기를 보여 줍니다."
+  },
+  "toggle-group": {
+    "controlled": "value, onValueChange로 토글 그룹의 선택값을 제어합니다.",
+    "root-provider": "RootProvider와 useToggleGroup 훅을 함께 쓰면 컴포넌트 외부에서도 상태를 읽고 메서드를 호출할 수 있습니다.",
+    "multiple": "그룹 안에서 여러 항목을 선택할 수 있게 합니다.",
+    "with-tooltip": "asChild로 항목과 Tooltip.Trigger를 결합하고 ids로 식별자를 일치시킵니다."
+  },
+  "tooltip": {
+    "controlled": "open, onOpenChange로 툴팁 열림 상태를 제어합니다.",
+    "root-provider": "RootProvider와 useTooltip 훅을 함께 쓰면 컴포넌트 외부에서도 상태를 읽고 메서드를 호출할 수 있습니다.",
+    "arrow": "Tooltip.Arrow와 Tooltip.ArrowTip으로 트리거를 가리키는 화살표를 표시합니다.",
+    "delay": "openDelay, closeDelay로 툴팁이 열리고 닫히기 전 대기 시간을 정합니다.",
+    "positioning": "positioning으로 트리거를 기준으로 툴팁 위치를 정합니다.",
+    "context": "Tooltip.Context 또는 useTooltipContext로 상태와 메서드에 접근합니다.",
+    "within-fixed": "고정 컨테이너 안에서는 positioning.strategy를 fixed로 설정해 툴팁 위치를 맞춥니다.",
+    "multiple-triggers": "각 Tooltip.Trigger에 value를 지정해 하나의 툴팁을 공유합니다."
+  },
+  "tour": {
+    "mixed-types": "한 투어에서 환영과 완료 대화 상자, 요소 안내, 대기 단계를 함께 사용합니다.",
+    "progress-bar": "투어 내용 아래에 현재 진행 단계를 시각적으로 표시합니다.",
+    "skip-tour": "어느 단계에서든 전체 투어를 건너뛸 수 있는 동작을 추가합니다.",
+    "keyboard-navigation": "keyboardNavigation으로 방향키를 사용한 단계 이동을 지원합니다.",
+    "events": "onStepChange, onStatusChange로 투어 단계와 상태 변화를 추적합니다.",
+    "wait-for-click": "effect에서 waitForEvent로 사용자 동작을 기다린 뒤 진행합니다.",
+    "wait-for-input": "유효한 값이 입력되어야 다음 단계로 넘어가는 폼 안내를 만듭니다.",
+    "wait-for-element": "동적으로 렌더링되는 요소가 DOM에 나타나면 해당 단계를 표시합니다.",
+    "async-step": "effect에서 데이터를 비동기로 불러와 단계를 표시하기 전에 내용을 갱신합니다."
+  },
+  "tree-view": {
+    "controlled-expanded": "TreeView.Root의 expandedValue, onExpandedChange로 펼친 노드를 제어합니다.",
+    "controlled-selected": "TreeView.Root의 selectedValue, onSelectionChange로 선택한 노드를 제어합니다.",
+    "root-provider": "RootProvider와 useTreeView 훅을 함께 쓰면 컴포넌트 외부에서도 상태를 읽고 메서드를 호출할 수 있습니다.",
+    "async-loading": "노드를 처음 펼칠 때 하위 노드 데이터를 불러옵니다.",
+    "lazy-mount": "노드를 펼칠 때만 하위 트리 내용을 렌더링합니다.",
+    "filtering": "큰 트리에서 조건에 맞는 노드만 필터링합니다.",
+    "links": "트리 항목을 다른 페이지나 웹사이트로 이동하는 링크로 표시합니다.",
+    "virtualized": "노드가 많은 트리에서 가상화로 화면에 보이는 항목만 렌더링합니다.",
+    "checkbox-tree": "defaultCheckedValue로 체크박스 선택 모드를 켜고 초기 체크 항목을 지정합니다.",
+    "expand-collapse-all": "트리 컨텍스트의 expand(), collapse()으로 노드를 펼치고 접습니다.",
+    "mutation": "컬렉션의 remove(), replace()로 노드를 동적으로 추가하거나 제거합니다.",
+    "rename-node": "canRename으로 노드 이름 편집을 허용하고 onRenameComplete에서 변경 사항을 처리합니다."
+  }
+}

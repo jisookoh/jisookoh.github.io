@@ -1,0 +1,40 @@
+{
+  "server": {
+    "title": "Limpy — Interactive UI component catalog",
+    "description": "Explore interactive Ark UI and Panda CSS components, props, code snippets and AI prompts.",
+    "groups": {
+      "inputs": "Inputs and selection",
+      "feedback": "Feedback",
+      "navigation": "Navigation",
+      "layout": "Layout",
+      "content": "Content",
+      "tools": "Utilities"
+    }
+  },
+  "client": {
+    "find": "Explore, try,",
+    "use": "and build with",
+    "guide": "UI components",
+    "search": "Search components",
+    "placeholder": "Search by name or appearance",
+    "clear": "Clear search",
+    "try": "Try searching for",
+    "loading": "Loading…",
+    "more": "More +",
+    "browse": "Browse by appearance or use",
+    "categories": "Component categories",
+    "results": "Search results",
+    "components": "All components",
+    "none": "No matching components.",
+    "showAll": "Show all",
+    "all": "All",
+    "count": "{count}",
+    "add": "Add {name} to favorites",
+    "remove": "Remove {name} from favorites",
+    "favorites": "Favorites",
+    "recent": "Recently viewed",
+    "empty": "{title} is empty.",
+    "suggestions": "Tooltip,Signature Pad,Toast",
+    "extra": "Drawer,Switch,Skeleton,OTP,Tags Input,Splitter,Date Picker,Select,Combobox,Accordion,Progress,Chips"
+  }
+}

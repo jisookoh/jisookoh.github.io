@@ -1,4 +1,5 @@
 'use client';
+import { useTranslations } from 'next-intl';
 
 import '../../examples.css';
 
@@ -10,7 +11,16 @@ import { Dialog } from '@repo/ui/dialog';
 import { Drawer } from '@repo/ui/drawer';
 import { FloatingPanel } from '@repo/ui/floating-panel';
 import { HoverCard } from '@repo/ui/hover-card';
-import { Check, ChevronDown, CircleCheck, Copy, Info, X } from '@repo/ui/icons';
+import {
+  Check,
+  ChevronDown,
+  CircleAlert,
+  CircleCheck,
+  Copy,
+  Info,
+  TriangleAlertIcon,
+  X,
+} from '@repo/ui/icons';
 import { Menu } from '@repo/ui/menu';
 import { Popover } from '@repo/ui/popover';
 import { Toast, createToaster } from '@repo/ui/toast';
@@ -18,7 +28,7 @@ import { Tooltip } from '@repo/ui/tooltip';
 import { Tour, useTour } from '@repo/ui/tour';
 
 import { showcaseStyles as styles } from './design-system-showcase.styles';
-import { displayLabel, ShowcaseCard, VariantRow } from './showcase-card';
+import { VariantLabel, ShowcaseCard, VariantRow } from './showcase-card';
 import { showInteractionResult } from './showcase-feedback';
 
 function TourDemo() {
@@ -82,7 +92,15 @@ function TourDemo() {
   );
 }
 
+function ToastIcon({ type }: { type: string | undefined }) {
+  if (type === 'success') return <CircleCheck />;
+  if (type === 'warning') return <TriangleAlertIcon />;
+  if (type === 'error') return <CircleAlert />;
+  return <Info />;
+}
+
 function ToastDemo() {
+  const t = useTranslations('variants');
   const [toaster] = useState(() =>
     createToaster({ duration: 5_000, overlap: true, placement: 'bottom-end' }),
   );
@@ -105,13 +123,13 @@ function ToastDemo() {
                 action:
                   type === 'success'
                     ? {
-                        label: '실행 취소',
+                        label: t('undo'),
                         onClick: () => showInteractionResult('Toast action', 'Undo 실행'),
                       }
                     : undefined,
                 closable: true,
-                description: `The ${type} notification is announced in a live region.`,
-                title: `${type[0]?.toUpperCase()}${type.slice(1)} toast`,
+                description: t('announced', { type: t(type) }),
+                title: t('notification', { type: t(type) }),
                 type,
               })
             }
@@ -127,12 +145,12 @@ function ToastDemo() {
           {(item) => (
             <Toast.Root>
               <Toast.StatusIcon aria-hidden="true">
-                <CircleCheck aria-hidden />
+                <ToastIcon type={item.type} />
               </Toast.StatusIcon>
               <Toast.Title>{item.title}</Toast.Title>
               <Toast.Description>{item.description}</Toast.Description>
               {item.action ? <Toast.ActionTrigger>{item.action.label}</Toast.ActionTrigger> : null}
-              <Toast.CloseTrigger aria-label="알림 닫기">
+              <Toast.CloseTrigger aria-label={t('close')}>
                 <X aria-hidden />
               </Toast.CloseTrigger>
             </Toast.Root>
@@ -229,12 +247,7 @@ function MenuDemo() {
 export function OverlaysGallery() {
   return (
     <>
-      <ShowcaseCard
-        description="readonly 값, 복사 버튼과 성공 상태를 하나의 접근 가능한 컨트롤로 제공합니다."
-        id="clipboard"
-        interactive
-        name="클립보드"
-      >
+      <ShowcaseCard id="clipboard" interactive>
         <Clipboard.Root
           defaultValue="npm create project@latest"
           onStatusChange={(details) => {
@@ -258,13 +271,8 @@ export function OverlaysGallery() {
         </Clipboard.Root>
       </ShowcaseCard>
 
-      <ShowcaseCard
-        description="포커스 트랩, Escape 닫기와 트리거 포커스 복원을 검증합니다."
-        id="dialog"
-        interactive
-        name="대화상자"
-      >
-        <VariantRow label="크기">
+      <ShowcaseCard id="dialog" interactive>
+        <VariantRow label="size">
           {(['sm', 'md', 'lg'] as const).map((size) => (
             <Dialog.Root
               key={size}
@@ -276,7 +284,9 @@ export function OverlaysGallery() {
               }
               size={size}
             >
-              <Dialog.Trigger>열기 {displayLabel(size)}</Dialog.Trigger>
+              <Dialog.Trigger>
+                열기 <VariantLabel value={size} />
+              </Dialog.Trigger>
               <Dialog.Portal>
                 <Dialog.Backdrop />
                 <Dialog.Positioner>
@@ -323,12 +333,7 @@ export function OverlaysGallery() {
         </VariantRow>
       </ShowcaseCard>
 
-      <ShowcaseCard
-        description="화면 가장자리에서 나타나는 모달 패널과 드래그 핸들을 제공합니다."
-        id="drawer"
-        interactive
-        name="드로어"
-      >
+      <ShowcaseCard id="drawer" interactive>
         <Drawer.Root
           onOpenChange={(details) =>
             showInteractionResult('Drawer', details.open ? '드로어 열림' : '드로어 닫힘')
@@ -355,12 +360,7 @@ export function OverlaysGallery() {
         </Drawer.Root>
       </ShowcaseCard>
 
-      <ShowcaseCard
-        description="트리거에 연결된 비모달 상세 레이어로 외부 클릭과 Escape 닫기를 지원합니다."
-        id="popover"
-        interactive
-        name="팝오버"
-      >
+      <ShowcaseCard id="popover" interactive>
         <Popover.Root
           onOpenChange={(details) =>
             showInteractionResult('Popover', details.open ? '상세 레이어 열림' : '상세 레이어 닫힘')
@@ -392,12 +392,7 @@ export function OverlaysGallery() {
         </Popover.Root>
       </ShowcaseCard>
 
-      <ShowcaseCard
-        description="hover뿐 아니라 키보드 포커스로도 열리는 보조 정보 카드입니다."
-        id="hover-card"
-        interactive
-        name="호버 카드"
-      >
+      <ShowcaseCard id="hover-card" interactive>
         <HoverCard.Root closeDelay={0} openDelay={0} positioning={{ placement: 'bottom-start' }}>
           <HoverCard.Trigger>초점을 맞추거나 마우스를 올리세요.</HoverCard.Trigger>
           <HoverCard.Portal>
@@ -413,21 +408,18 @@ export function OverlaysGallery() {
         </HoverCard.Root>
       </ShowcaseCard>
 
-      <ShowcaseCard
-        description="focus/hover에서 표시되며 aria-describedby와 Escape 동작을 제공합니다."
-        id="tooltip"
-        interactive
-        name="툴팁"
-      >
+      <ShowcaseCard id="tooltip" interactive>
         <VariantRow label="style">
           {(['solid', 'subtle'] as const).map((variant) => (
             <Tooltip.Root closeDelay={0} key={variant} openDelay={0} variant={variant}>
               <Tooltip.Trigger>
-                <Info aria-hidden /> {displayLabel(variant)}
+                <Info aria-hidden /> <VariantLabel value={variant} />
               </Tooltip.Trigger>
               <Tooltip.Portal>
                 <Tooltip.Positioner>
-                  <Tooltip.Content>{displayLabel(variant)} 툴팁</Tooltip.Content>
+                  <Tooltip.Content>
+                    <VariantLabel value={variant} /> 툴팁
+                  </Tooltip.Content>
                 </Tooltip.Positioner>
               </Tooltip.Portal>
             </Tooltip.Root>
@@ -435,21 +427,11 @@ export function OverlaysGallery() {
         </VariantRow>
       </ShowcaseCard>
 
-      <ShowcaseCard
-        description="방향키, typeahead, 비활성 항목과 선택 후 포커스 복원을 지원합니다."
-        id="menu"
-        interactive
-        name="메뉴"
-      >
+      <ShowcaseCard id="menu" interactive>
         <MenuDemo />
       </ShowcaseCard>
 
-      <ShowcaseCard
-        description="이동·크기 조절·최소화가 가능한 독립 패널이며 Escape로 닫힙니다."
-        id="floating-panel"
-        interactive
-        name="플로팅 패널"
-      >
+      <ShowcaseCard id="floating-panel" interactive>
         <FloatingPanel.Root
           closeOnEscape
           defaultPosition={{ x: 24, y: 24 }}
@@ -490,21 +472,11 @@ export function OverlaysGallery() {
         </FloatingPanel.Root>
       </ShowcaseCard>
 
-      <ShowcaseCard
-        description="단계형 안내 레이어의 시작·다음·완료·Escape 흐름을 확인합니다."
-        id="tour"
-        interactive
-        name="둘러보기"
-      >
+      <ShowcaseCard id="tour" interactive>
         <TourDemo />
       </ShowcaseCard>
 
-      <ShowcaseCard
-        description="라이브 리전, 상태 색상, 자동 닫기와 명시적 닫기를 제공합니다."
-        id="toast"
-        interactive
-        name="토스트"
-      >
+      <ShowcaseCard id="toast" interactive>
         <ToastDemo />
       </ShowcaseCard>
     </>

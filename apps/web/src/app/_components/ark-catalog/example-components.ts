@@ -1,17 +1,29 @@
 'use client';
-
-import { lazy, type ComponentType, type LazyExoticComponent } from 'react';
+import { lazy, type ComponentType } from 'react';
 import type { ExampleOptions } from './options';
-import { exampleLoaders } from './example-loaders';
+import type { exampleLoaders } from './example-loaders';
 
 type Source = keyof typeof exampleLoaders;
-const components = new Map<Source, LazyExoticComponent<ComponentType<ExampleOptions>>>();
+type DemoModule = { default: ComponentType<ExampleOptions>; descriptions: Record<string, string> };
 
-export function getExampleComponent(source: Source) {
-  const cached = components.get(source);
+function createExample(source: Source, locale: string) {
+  const [component, name] = source.split('/');
+  const load = (): Promise<DemoModule> =>
+    import(`../../../../.catalog/examples/${locale}/${component}/${name}.tsx`);
+  return {
+    Demo: lazy(load),
+    Description: lazy(async () => {
+      const { descriptions } = await load();
+      return { default: ({ id }: { id: string }) => descriptions[id] ?? null };
+    }),
+  };
+}
+const components = new Map<string, ReturnType<typeof createExample>>();
+export function getExample(source: Source, locale: string) {
+  const key = locale + '/' + source;
+  const cached = components.get(key);
   if (cached) return cached;
-  if (!Object.hasOwn(exampleLoaders, source)) throw new Error('등록되지 않은 예제입니다.');
-  const component = lazy<ComponentType<ExampleOptions>>(exampleLoaders[source]);
-  components.set(source, component);
-  return component;
+  const example = createExample(source, locale);
+  components.set(key, example);
+  return example;
 }

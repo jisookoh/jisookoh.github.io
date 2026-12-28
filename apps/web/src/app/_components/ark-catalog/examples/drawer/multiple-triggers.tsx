@@ -26,7 +26,7 @@ export const MultipleTriggers = () => {
     setUserList((previous) =>
       previous.map((user) => (user.id === activeUser.id ? activeUser : user)),
     );
-    showInteractionResult('drawer', `Saved ${activeUser.name} (${activeUser.email}).`);
+    showInteractionResult('Drawer', `Saved ${activeUser.name} (${activeUser.email}).`);
   };
   return (
     <Drawer.Root

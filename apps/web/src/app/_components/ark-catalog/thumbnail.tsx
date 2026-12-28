@@ -22,6 +22,7 @@ import {
   Maximize2,
 } from '@repo/ui/icons';
 import { css } from '@repo/styled-system/css';
+import type { ThumbnailLabels } from '@/i18n/messages';
 import type { Entry } from './dictionary';
 
 const blue = '#65a30d';
@@ -49,7 +50,11 @@ const innerStage = css({
   '& svg': { width: 'full', maxH: 'full' },
   '& text': { fontFamily: 'inherit', fontWeight: 'semibold' },
 });
-function Sample({ id }: { id: Entry['id'] }) {
+interface ThumbnailProps {
+  id: Entry['id'];
+  copy: ThumbnailLabels;
+}
+function Sample({ id, copy }: ThumbnailProps) {
   const panel = (
     <rect
       x="39"
@@ -82,7 +87,7 @@ function Sample({ id }: { id: Entry['id'] }) {
           />
           <rect x="31" y="48" width="68" height="27" rx="6" fill="var(--catalog-accent-soft)" />
           <text x="65" y="66" fill={blue} fontSize="11">
-            디자인 ×
+            {copy.tag}
           </text>
           <path d="M110 50v24" stroke={blue} strokeWidth="2" />
         </>
@@ -92,17 +97,17 @@ function Sample({ id }: { id: Entry['id'] }) {
         <>
           <path d="M30 62h170" stroke="var(--catalog-hairline)" strokeWidth="2" />
           <text x="115" y="57" fill={blue} fontSize="13">
-            새로운 소식 →
+            {copy.newsLink}
           </text>
           <text x="115" y="82" fontSize="10">
-            ← 계속 이동하는 콘텐츠
+            {copy.marquee}
           </text>
         </>
       );
     case 'chips':
       return (
         <>
-          {['완료', '대기', '오류'].map((v, i) => (
+          {[copy.done, copy.pending, copy.error].map((v, i) => (
             <g key={v}>
               <rect
                 x={22 + i * 64}
@@ -127,19 +132,27 @@ function Sample({ id }: { id: Entry['id'] }) {
     case 'table':
       return (
         <>
-          <rect x="28" y="25" width="174" height="74" rx="8" fill="var(--catalog-surface)" stroke="var(--catalog-hairline)" />
+          <rect
+            x="28"
+            y="25"
+            width="174"
+            height="74"
+            rx="8"
+            fill="var(--catalog-surface)"
+            stroke="var(--catalog-hairline)"
+          />
           <path d="M28 48h174M28 73h174M92 25v74M150 25v74" stroke="var(--catalog-hairline)" />
           <text x="60" y="41" fontSize="10">
-            이름
+            {copy.name}
           </text>
           <text x="121" y="41" fontSize="10">
-            상태
+            {copy.state}
           </text>
           <text x="176" y="41" fontSize="10">
-            날짜
+            {copy.date}
           </text>
           <text x="121" y="65" fill={blue} fontSize="10">
-            완료
+            {copy.done}
           </text>
         </>
       );
@@ -149,13 +162,13 @@ function Sample({ id }: { id: Entry['id'] }) {
         <>
           <rect x="38" y="18" width="154" height="88" rx="10" fill="var(--catalog-surface)" />
           <text x="80" y="39" fontSize="12">
-            {id === 'tree-view' ? '▾ 폴더' : '{ 데이터 }'}
+            {id === 'tree-view' ? copy.folder : copy.data}
           </text>
           <text x="112" y="61" fill={blue} fontSize="11">
-            {id === 'tree-view' ? '▸ 문서' : '이름: 민지'}
+            {id === 'tree-view' ? copy.docs : copy.user}
           </text>
           <text x="115" y="82" fontSize="11">
-            {id === 'tree-view' ? '▸ 이미지' : '활성: true'}
+            {id === 'tree-view' ? copy.images : copy.active}
           </text>
         </>
       );
@@ -164,12 +177,20 @@ function Sample({ id }: { id: Entry['id'] }) {
     case 'toc':
       return (
         <>
-          <rect x="53" y="16" width="124" height="92" rx="10" fill="var(--catalog-surface)" stroke="var(--catalog-hairline)" />
+          <rect
+            x="53"
+            y="16"
+            width="124"
+            height="92"
+            rx="10"
+            fill="var(--catalog-surface)"
+            stroke="var(--catalog-hairline)"
+          />
           {(id === 'menu'
-            ? ['편집', '복사', '삭제']
+            ? [copy.edit, copy.copy, copy.delete]
             : id === 'toc'
-              ? ['소개', '사용법', '예제']
-              : ['사과', '바나나', '딸기']
+              ? [copy.intro, copy.usage, copy.example]
+              : [copy.apple, copy.banana, copy.berry]
           ).map((v, i) => (
             <g key={v}>
               <rect
@@ -191,26 +212,47 @@ function Sample({ id }: { id: Entry['id'] }) {
     case 'collapsible':
       return (
         <>
-          <rect x="37" y="23" width="156" height="78" rx="10" fill="var(--catalog-surface)" stroke="var(--catalog-hairline)" />
+          <rect
+            x="37"
+            y="23"
+            width="156"
+            height="78"
+            rx="10"
+            fill="var(--catalog-surface)"
+            stroke="var(--catalog-hairline)"
+          />
           <text x="92" y="45" fontSize="12">
-            {id === 'accordion' ? '자주 묻는 질문' : '상세 내용'}
+            {id === 'accordion' ? copy.faq : copy.details}
           </text>
           <ChevronDown x="161" y="31" size={17} />
-          <path d="M52 60h108M52 73h72" stroke="var(--catalog-hairline)" strokeWidth="5" strokeLinecap="round" />
+          <path
+            d="M52 60h108M52 73h72"
+            stroke="var(--catalog-hairline)"
+            strokeWidth="5"
+            strokeLinecap="round"
+          />
           {id === 'accordion' && <path d="M40 86h150" stroke="var(--catalog-hairline)" />}
         </>
       );
     case 'fieldset':
       return (
         <>
-          <rect x="36" y="28" width="158" height="72" rx="9" fill="var(--catalog-surface)" stroke="var(--catalog-hairline)" />
+          <rect
+            x="36"
+            y="28"
+            width="158"
+            height="72"
+            rx="9"
+            fill="var(--catalog-surface)"
+            stroke="var(--catalog-hairline)"
+          />
           <text x="83" y="24" fontSize="11">
-            알림 설정
+            {copy.alerts}
           </text>
           <rect x="52" y="43" width="16" height="16" rx="4" fill={blue} />
           <Check x="54" y="45" size={12} color="white" />
           <text x="112" y="56" fontSize="11">
-            이메일
+            {copy.email}
           </text>
           <rect
             x="52"
@@ -222,20 +264,28 @@ function Sample({ id }: { id: Entry['id'] }) {
             stroke="var(--catalog-muted)"
           />
           <text x="112" y="83" fontSize="11">
-            문자
+            {copy.sms}
           </text>
         </>
       );
     case 'splitter':
       return (
         <>
-          <rect x="32" y="24" width="166" height="76" rx="9" fill="var(--catalog-surface)" stroke="var(--catalog-hairline)" />
+          <rect
+            x="32"
+            y="24"
+            width="166"
+            height="76"
+            rx="9"
+            fill="var(--catalog-surface)"
+            stroke="var(--catalog-hairline)"
+          />
           <path d="M113 25v74" stroke={blue} strokeWidth="4" />
           <text x="72" y="65" fontSize="11">
-            목록
+            {copy.list}
           </text>
           <text x="155" y="65" fontSize="11">
-            상세
+            {copy.detail}
           </text>
         </>
       );
@@ -257,7 +307,7 @@ function Sample({ id }: { id: Entry['id'] }) {
         <>
           <rect x="56" y="40" width="118" height="44" rx="12" fill={blue} />
           <text x="115" y="67" fill="white" fontSize="15">
-            저장하기
+            {copy.save}
           </text>
           <path
             d="m155 71 7 24 5-9 10-3Z"
@@ -272,7 +322,7 @@ function Sample({ id }: { id: Entry['id'] }) {
     case 'radio-group':
       return (
         <>
-          {['이메일 알림', '문자 알림'].map((label, i) => (
+          {[copy.emailAlert, copy.smsAlert].map((label, i) => (
             <g key={label} transform={`translate(59 ${32 + i * 36})`}>
               <rect
                 width="23"
@@ -308,7 +358,7 @@ function Sample({ id }: { id: Entry['id'] }) {
           <circle cx="47" cy="62" r="10" fill="#49d398" />
           <Check x="40" y="55" size={14} color="white" strokeWidth="3" />
           <text x="128" y="67" fill="white">
-            저장되었습니다
+            {copy.saved}
           </text>
         </>
       );
@@ -337,22 +387,22 @@ function Sample({ id }: { id: Entry['id'] }) {
           <text x="115" y="51">
             {
               {
-                dialog: '저장할까요?',
-                drawer: '알림 센터',
-                popover: '공유하기',
-                tour: '첫 번째 단계',
-                'hover-card': '프로필 보기',
-                'floating-panel': '작업 패널',
+                dialog: copy.confirmSave,
+                drawer: copy.center,
+                popover: copy.share,
+                tour: copy.first,
+                'hover-card': copy.profile,
+                'floating-panel': copy.panel,
               }[id]
             }
           </text>
           <rect x="53" y="66" width="58" height="30" rx="8" fill="var(--catalog-subtle)" />
           <rect x="117" y="66" width="60" height="30" rx="8" fill={blue} />
           <text x="82" y="86" fontSize="12">
-            취소
+            {copy.cancel}
           </text>
           <text x="147" y="86" fill="white" fontSize="12">
-            확인
+            {copy.ok}
           </text>
         </g>
       );
@@ -368,13 +418,13 @@ function Sample({ id }: { id: Entry['id'] }) {
             <path d="M30 83h48" stroke={blue} strokeWidth="3" />
           )}
           <text x="54" y="67" fill={blue}>
-            전체
+            {copy.all}
           </text>
           <text x="115" y="67">
-            인기
+            {copy.popular}
           </text>
           <text x="176" y="67">
-            최신
+            {copy.latest}
           </text>
         </>
       );
@@ -415,7 +465,14 @@ function Sample({ id }: { id: Entry['id'] }) {
     case 'timer':
       return (
         <>
-          <circle cx="115" cy="62" r="35" stroke="var(--catalog-hairline)" strokeWidth="8" fill="none" />
+          <circle
+            cx="115"
+            cy="62"
+            r="35"
+            stroke="var(--catalog-hairline)"
+            strokeWidth="8"
+            fill="none"
+          />
           <path
             d="M115 27a35 35 0 1 1 -33 47"
             stroke={blue}
@@ -472,7 +529,12 @@ function Sample({ id }: { id: Entry['id'] }) {
     case 'steps':
       return (
         <>
-          <path d="M50 62h130" stroke="var(--catalog-hairline)" strokeWidth="3" strokeLinecap="round" />
+          <path
+            d="M50 62h130"
+            stroke="var(--catalog-hairline)"
+            strokeWidth="3"
+            strokeLinecap="round"
+          />
           <path d="M50 62h43" stroke={blue} strokeWidth="3" strokeLinecap="round" />
           {['1', '2', '3', '4'].map((v, i) => (
             <g key={v} transform={`translate(${34 + i * 42} 46)`}>
@@ -496,7 +558,7 @@ function Sample({ id }: { id: Entry['id'] }) {
         <>
           <circle cx="115" cy="62" r="35" fill="var(--catalog-accent-soft)" />
           <text x="115" y="69" fontSize="22" fill={blue}>
-            민지
+            {copy.minji}
           </text>
           <circle cx="140" cy="85" r="9" fill="#31c78a" stroke="white" strokeWidth="3" />
         </>
@@ -505,7 +567,12 @@ function Sample({ id }: { id: Entry['id'] }) {
       return (
         <>
           <circle cx="57" cy="61" r="21" fill="#dbe1ee" />
-          <path stroke="var(--catalog-hairline)" strokeWidth="11" strokeLinecap="round" d="M96 51h56m-56 21h88" />
+          <path
+            stroke="var(--catalog-hairline)"
+            strokeWidth="11"
+            strokeLinecap="round"
+            d="M96 51h56m-56 21h88"
+          />
         </>
       );
     case 'number-input':
@@ -522,19 +589,21 @@ function Sample({ id }: { id: Entry['id'] }) {
     case 'color-picker':
       return (
         <>
-          {(id === 'color-picker' ? ['', '', '', ''] : ['디자인', '개발', '기획']).map((v, i) => (
-            <g key={i} transform={`translate(${v ? 20 + i * 65 : 30 + i * 45} 45)`}>
-              <rect
-                width={v ? 59 : 34}
-                height="34"
-                rx="17"
-                fill={['#3479fa', '#8859ed', '#18b896', '#ffb526'][i]}
-              />
-              <text x="29" y="22" fill="white" fontSize="12">
-                {v}
-              </text>
-            </g>
-          ))}
+          {(id === 'color-picker' ? ['', '', '', ''] : [copy.design, copy.dev, copy.plan]).map(
+            (v, i) => (
+              <g key={i} transform={`translate(${v ? 20 + i * 65 : 30 + i * 45} 45)`}>
+                <rect
+                  width={v ? 59 : 34}
+                  height="34"
+                  rx="17"
+                  fill={['#3479fa', '#8859ed', '#18b896', '#ffb526'][i]}
+                />
+                <text x="29" y="22" fill="white" fontSize="12">
+                  {v}
+                </text>
+              </g>
+            ),
+          )}
         </>
       );
     case 'toggle':
@@ -586,17 +655,54 @@ function Sample({ id }: { id: Entry['id'] }) {
       );
     case 'qr-code': {
       const modules: readonly [number, number][] = [
-        [4, 0], [5, 0], [6, 0],
-        [4, 1], [6, 1],
-        [5, 2], [6, 2],
-        [4, 3], [5, 3], [6, 3],
-        [0, 4], [2, 4], [3, 4], [5, 4], [7, 4], [8, 4], [10, 4],
-        [1, 5], [3, 5], [4, 5], [6, 5], [9, 5], [10, 5],
-        [0, 6], [1, 6], [3, 6], [5, 6], [6, 6], [8, 6], [9, 6],
-        [4, 7], [6, 7], [8, 7], [10, 7],
-        [4, 8], [5, 8], [7, 8], [8, 8], [9, 8],
-        [5, 9], [6, 9], [9, 9], [10, 9],
-        [4, 10], [6, 10], [7, 10], [8, 10], [10, 10],
+        [4, 0],
+        [5, 0],
+        [6, 0],
+        [4, 1],
+        [6, 1],
+        [5, 2],
+        [6, 2],
+        [4, 3],
+        [5, 3],
+        [6, 3],
+        [0, 4],
+        [2, 4],
+        [3, 4],
+        [5, 4],
+        [7, 4],
+        [8, 4],
+        [10, 4],
+        [1, 5],
+        [3, 5],
+        [4, 5],
+        [6, 5],
+        [9, 5],
+        [10, 5],
+        [0, 6],
+        [1, 6],
+        [3, 6],
+        [5, 6],
+        [6, 6],
+        [8, 6],
+        [9, 6],
+        [4, 7],
+        [6, 7],
+        [8, 7],
+        [10, 7],
+        [4, 8],
+        [5, 8],
+        [7, 8],
+        [8, 8],
+        [9, 8],
+        [5, 9],
+        [6, 9],
+        [9, 9],
+        [10, 9],
+        [4, 10],
+        [6, 10],
+        [7, 10],
+        [8, 10],
+        [10, 10],
       ];
       const cell = 6;
       const Finder = ({ x, y }: { x: number; y: number }) => (
@@ -641,7 +747,7 @@ function Sample({ id }: { id: Entry['id'] }) {
           <rect x="60" y="20" width="110" height="37" rx="9" fill="#252933" />
           <path d="M108 56h14l-7 7Z" fill="#252933" />
           <text x="115" y="44" fill="white">
-            도움말 보기
+            {copy.help}
           </text>
           <Info x="103" y="74" size={24} color={blue} />
         </>
@@ -658,15 +764,15 @@ function Sample({ id }: { id: Entry['id'] }) {
     default: {
       const [label, Icon] = (
         {
-          select: ['항목 선택', ChevronDown],
-          combobox: ['검색하기', Search],
-          field: ['이메일 입력', Pencil],
-          editable: ['제목 수정', Pencil],
+          select: [copy.choose, ChevronDown],
+          combobox: [copy.search, Search],
+          field: [copy.enter, Pencil],
+          editable: [copy.rename, Pencil],
           'password-input': ['••••••••', Eye],
-          'date-picker': ['날짜 선택', Calendar],
+          'date-picker': [copy.pick, Calendar],
           'date-input': ['2026. 03. 01', Clock],
-          clipboard: ['코드 복사', Copy],
-          callout: ['새로운 소식', Bell],
+          clipboard: [copy.copyCode, Copy],
+          callout: [copy.news, Bell],
         } as const
       )[id];
       return (
@@ -681,12 +787,12 @@ function Sample({ id }: { id: Entry['id'] }) {
     }
   }
 }
-export function Thumbnail({ id }: { id: Entry['id'] }) {
+export function Thumbnail({ id, copy }: ThumbnailProps) {
   return (
     <span aria-hidden className={frame}>
       <span className={innerStage}>
         <svg viewBox="0 0 230 124" textAnchor="middle" fill="var(--catalog-ink)" fontSize="14">
-          <Sample id={id} />
+          <Sample id={id} copy={copy} />
         </svg>
       </span>
     </span>

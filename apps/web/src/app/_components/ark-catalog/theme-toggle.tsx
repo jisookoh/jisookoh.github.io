@@ -1,4 +1,5 @@
 'use client';
+import { useTranslations } from 'next-intl';
 
 import { useEffect, useState } from 'react';
 import { Swap } from '@repo/ui/swap';
@@ -9,6 +10,7 @@ type ThemeMode = 'light' | 'dark';
 const THEME_KEY = 'catalog-theme';
 
 export function ThemeToggle() {
+  const t = useTranslations('common');
   const [theme, setTheme] = useState<ThemeMode>('light');
 
   useEffect(() => {
@@ -36,7 +38,7 @@ export function ThemeToggle() {
       className={s.themeToggle}
       pressed={theme === 'dark'}
       onPressedChange={handleThemeChange}
-      aria-label={theme === 'light' ? '다크 모드로 전환' : '라이트 모드로 전환'}
+      aria-label={theme === 'light' ? t('dark') : t('light')}
     >
       <Swap.Root swap={theme === 'dark'}>
         <Swap.Indicator type="off">

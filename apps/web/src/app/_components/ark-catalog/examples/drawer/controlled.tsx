@@ -10,7 +10,7 @@ export const Controlled = () => {
   return (
     <>
       <button className={button.Root} onClick={() => setOpen(!open)}>
-        {open ? 'Close' : 'Open'} 드로어
+        {open ? '드로어 닫기' : '드로어 열기'}
       </button>
 
       <Drawer.Root

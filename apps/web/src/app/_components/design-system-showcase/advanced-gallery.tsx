@@ -17,7 +17,7 @@ import { TreeView, createTreeCollection } from '@repo/ui/tree-view';
 import { Check, ChevronRight, Circle, Minus, Square } from '@repo/ui/icons';
 
 import { showcaseStyles as styles } from './design-system-showcase.styles';
-import { displayLabel, ShowcaseCard, VariantRow } from './showcase-card';
+import { VariantLabel, ShowcaseCard, VariantRow } from './showcase-card';
 import { showInteractionResult } from './showcase-feedback';
 
 interface FileNode {
@@ -133,7 +133,9 @@ function ProgressDemo() {
             value={Math.min(value + index * 10, 100)}
             variant={variant}
           >
-            <Progress.Label>{displayLabel(variant)}</Progress.Label>
+            <Progress.Label>
+              <VariantLabel value={variant} />
+            </Progress.Label>
             <Progress.Track>
               <Progress.Range />
             </Progress.Track>
@@ -175,14 +177,14 @@ function QrCodeDemo() {
 
   return (
     <>
-      <VariantRow label="크기">
+      <VariantRow label="size">
         {(['sm', 'md', 'lg'] as const).map((size) => (
           <QrCode.Root key={size} size={size} value={`boilerplate:${size}:${revision}`}>
             <QrCode.Frame aria-label={`${size} project QR code`} role="img">
               <QrCode.Pattern />
             </QrCode.Frame>
             <QrCode.DownloadTrigger fileName={`boilerplate-${size}`} mimeType="image/png">
-              다운로드 {displayLabel(size)}
+              다운로드 <VariantLabel value={size} />
             </QrCode.DownloadTrigger>
           </QrCode.Root>
         ))}
@@ -197,21 +199,11 @@ function QrCodeDemo() {
 export function AdvancedGallery() {
   return (
     <>
-      <ShowcaseCard
-        description="neutral/success/warning/danger 상태와 세 가지 크기의 진행률을 비교합니다."
-        id="progress"
-        interactive
-        name="진행률"
-      >
+      <ShowcaseCard id="progress" interactive>
         <ProgressDemo />
       </ShowcaseCard>
 
-      <ShowcaseCard
-        description="시작·일시정지·재설정 동작과 screen reader용 timer 라이브 값을 제공합니다."
-        id="timer"
-        interactive
-        name="타이머"
-      >
+      <ShowcaseCard id="timer" interactive>
         <VariantRow label="countdown">
           <Timer.Root
             autoStart={false}
@@ -272,12 +264,7 @@ export function AdvancedGallery() {
         </VariantRow>
       </ShowcaseCard>
 
-      <ShowcaseCard
-        description="트리 의미 구조, 확장·선택·체크 상태와 방향키 탐색을 제공합니다."
-        id="tree-view"
-        interactive
-        name="트리 뷰"
-      >
+      <ShowcaseCard id="tree-view" interactive>
         <TreeView.Root
           collection={fileCollection}
           defaultCheckedValue={[]}
@@ -301,12 +288,7 @@ export function AdvancedGallery() {
         </TreeView.Root>
       </ShowcaseCard>
 
-      <ShowcaseCard
-        description="네이티브 스크롤 동작 위에 키보드 접근 가능한 커스텀 스크롤바를 구성합니다."
-        id="scroll-area"
-        interactive
-        name="스크롤 영역"
-      >
+      <ShowcaseCard id="scroll-area" interactive>
         <ScrollArea.Root className={styles.scrollArea} variant="subtle">
           <ScrollArea.Viewport tabIndex={0}>
             <ScrollArea.Content className={styles.scrollContent}>
@@ -322,12 +304,7 @@ export function AdvancedGallery() {
         </ScrollArea.Root>
       </ShowcaseCard>
 
-      <ShowcaseCard
-        description="키보드 방향키/Home/End와 포인터 드래그로 두 패널의 크기를 조절합니다."
-        id="splitter"
-        interactive
-        name="분할 패널"
-      >
+      <ShowcaseCard id="splitter" interactive>
         <Splitter.Root
           className={styles.splitter}
           defaultSize={[45, 55]}
@@ -355,21 +332,11 @@ export function AdvancedGallery() {
         </Splitter.Root>
       </ShowcaseCard>
 
-      <ShowcaseCard
-        description="동적으로 인코딩된 SVG 패턴과 접근 가능한 이미지 이름을 제공합니다."
-        id="qr-code"
-        interactive
-        name="QR 코드"
-      >
+      <ShowcaseCard id="qr-code" interactive>
         <QrCodeDemo />
       </ShowcaseCard>
 
-      <ShowcaseCard
-        description="선택 영역 이동·크기 조절·확대와 키보드 미세 조정을 지원합니다."
-        id="image-cropper"
-        interactive
-        name="이미지 자르기"
-      >
+      <ShowcaseCard id="image-cropper" interactive>
         <ImageCropper.Root
           className={styles.cropper}
           defaultZoom={1}
@@ -443,12 +410,7 @@ export function AdvancedGallery() {
         </ImageCropper.Root>
       </ShowcaseCard>
 
-      <ShowcaseCard
-        description="객체·배열·원시값을 타입별 색상으로 표시하고 트리 키보드 탐색을 제공합니다."
-        id="json-tree-view"
-        interactive
-        name="JSON 트리"
-      >
+      <ShowcaseCard id="json-tree-view" interactive>
         <JsonTreeView.Root
           data={{
             components: 53,
@@ -470,12 +432,7 @@ export function AdvancedGallery() {
         </JsonTreeView.Root>
       </ShowcaseCard>
 
-      <ShowcaseCard
-        description="두 콘텐츠를 같은 공간에서 전환하며 애니메이션 상태를 유지합니다."
-        id="swap"
-        interactive
-        name="콘텐츠 전환"
-      >
+      <ShowcaseCard id="swap" interactive>
         <SwapDemo />
       </ShowcaseCard>
     </>

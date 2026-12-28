@@ -1,4 +1,5 @@
 'use client';
+import { useTranslations } from 'next-intl';
 
 import Link from 'next/link';
 import { Clock, Star } from '@repo/ui/icons';
@@ -17,17 +18,18 @@ export function CatalogQuickStrips({
   favoriteEntries: readonly CatalogListItem[];
   recentEntries: readonly CatalogListItem[];
 }) {
+  const t = useTranslations('page');
   const strips = [
     {
-      title: '즐겨찾기',
+      title: t('favorites'),
       entries: favoriteEntries,
       icon: <Star size={14} aria-hidden fill="#f59e0b" color="#f59e0b" />,
     },
-    { title: '최근 본', entries: recentEntries, icon: <Clock size={14} aria-hidden /> },
+    { title: t('recent'), entries: recentEntries, icon: <Clock size={14} aria-hidden /> },
   ];
   return strips.map(({ title, entries, icon }) => (
     <Skeleton.Root key={title} asChild loading={!storageReady}>
-      <section className={s.quickStrip} aria-label={`${title} 컴포넌트`}>
+      <section className={s.quickStrip} aria-label={title}>
         <div className={s.quickLabel}>
           {icon}
           {title}
@@ -45,7 +47,7 @@ export function CatalogQuickStrips({
               </Link>
             ))
           ) : (
-            <span className={s.quickEmpty}>{title} 컴포넌트가 없습니다.</span>
+            <span className={s.quickEmpty}>{t('empty', { title })}</span>
           )}
         </div>
       </section>

@@ -16,19 +16,14 @@ import { Switch } from '@repo/ui/switch';
 import { Toggle } from '@repo/ui/toggle';
 import { ToggleGroup } from '@repo/ui/toggle-group';
 
-import { sizes, displayLabel, ShowcaseCard, VariantRow } from './showcase-card';
+import { sizes, VariantLabel, ShowcaseCard, VariantRow } from './showcase-card';
 import { showInteractionResult } from './showcase-feedback';
 
 export function FormControlsGallery() {
   return (
     <>
-      <ShowcaseCard
-        description="세 가지 크기, 선택·미선택·비활성 상태를 네이티브 체크박스로 검증합니다."
-        id="checkbox"
-        interactive
-        name="체크박스"
-      >
-        <VariantRow label="크기">
+      <ShowcaseCard id="checkbox" interactive>
+        <VariantRow label="size">
           {sizes.map((size, index) => (
             <Checkbox.Root
               defaultChecked={index === 1}
@@ -43,12 +38,14 @@ export function FormControlsGallery() {
                   <Check aria-hidden />
                 </Checkbox.Indicator>
               </Checkbox.Control>
-              <Checkbox.Label>{displayLabel(size)}</Checkbox.Label>
+              <Checkbox.Label>
+                <VariantLabel value={size} />
+              </Checkbox.Label>
               <Checkbox.HiddenInput />
             </Checkbox.Root>
           ))}
         </VariantRow>
-        <VariantRow label="상태">
+        <VariantRow label="state">
           <Checkbox.Root defaultChecked="indeterminate">
             <Checkbox.Control>
               <Checkbox.Indicator>
@@ -87,13 +84,8 @@ export function FormControlsGallery() {
         </VariantRow>
       </ShowcaseCard>
 
-      <ShowcaseCard
-        description="키보드 Space 조작과 checked 상태가 연결된 세 가지 크기입니다."
-        id="switch"
-        interactive
-        name="스위치"
-      >
-        <VariantRow label="크기">
+      <ShowcaseCard id="switch" interactive>
+        <VariantRow label="size">
           {sizes.map((size, index) => (
             <Switch.Root
               defaultChecked={index === 2}
@@ -106,7 +98,9 @@ export function FormControlsGallery() {
               }
               size={size}
             >
-              <Switch.Label>{displayLabel(size)}</Switch.Label>
+              <Switch.Label>
+                <VariantLabel value={size} />
+              </Switch.Label>
               <Switch.Control>
                 <Switch.Thumb />
               </Switch.Control>
@@ -114,7 +108,7 @@ export function FormControlsGallery() {
             </Switch.Root>
           ))}
         </VariantRow>
-        <VariantRow label="상태">
+        <VariantRow label="state">
           <Switch.Root defaultChecked readOnly>
             <Switch.Label>읽기 전용</Switch.Label>
             <Switch.Control>
@@ -139,12 +133,7 @@ export function FormControlsGallery() {
         </VariantRow>
       </ShowcaseCard>
 
-      <ShowcaseCard
-        description="방향키로 이동하고 선택하는 접근 가능한 단일 선택 그룹입니다."
-        id="radio-group"
-        interactive
-        name="라디오 그룹"
-      >
+      <ShowcaseCard id="radio-group" interactive>
         <VariantRow label="horizontal">
           <RadioGroup.Root
             defaultValue="email"
@@ -159,7 +148,9 @@ export function FormControlsGallery() {
             {['email', 'push', 'none'].map((value) => (
               <RadioGroup.Item disabled={value === 'none'} key={value} value={value}>
                 <RadioGroup.ItemControl />
-                <RadioGroup.ItemText>{displayLabel(value)}</RadioGroup.ItemText>
+                <RadioGroup.ItemText>
+                  <VariantLabel value={value} />
+                </RadioGroup.ItemText>
                 <RadioGroup.ItemHiddenInput />
               </RadioGroup.Item>
             ))}
@@ -172,7 +163,9 @@ export function FormControlsGallery() {
             {['system', 'light', 'dark'].map((value) => (
               <RadioGroup.Item key={value} value={value}>
                 <RadioGroup.ItemControl />
-                <RadioGroup.ItemText>{displayLabel(value)}</RadioGroup.ItemText>
+                <RadioGroup.ItemText>
+                  <VariantLabel value={value} />
+                </RadioGroup.ItemText>
                 <RadioGroup.ItemHiddenInput />
               </RadioGroup.Item>
             ))}
@@ -180,12 +173,7 @@ export function FormControlsGallery() {
         </VariantRow>
       </ShowcaseCard>
 
-      <ShowcaseCard
-        description="pill/underline 형태와 선택 인디케이터를 비교합니다."
-        id="segment-group"
-        interactive
-        name="세그먼트 그룹"
-      >
+      <ShowcaseCard id="segment-group" interactive>
         {(['pill', 'underline'] as const).map((variant) => (
           <SegmentGroup.Root
             defaultValue="daily"
@@ -195,11 +183,15 @@ export function FormControlsGallery() {
             }
             variant={variant}
           >
-            <SegmentGroup.Label>{displayLabel(variant)} 기간</SegmentGroup.Label>
+            <SegmentGroup.Label>
+              <VariantLabel value={variant} /> 기간
+            </SegmentGroup.Label>
             {['daily', 'weekly', 'monthly'].map((value) => (
               <SegmentGroup.Item key={value} value={value}>
                 <SegmentGroup.ItemControl />
-                <SegmentGroup.ItemText>{displayLabel(value)}</SegmentGroup.ItemText>
+                <SegmentGroup.ItemText>
+                  <VariantLabel value={value} />
+                </SegmentGroup.ItemText>
                 <SegmentGroup.ItemHiddenInput />
               </SegmentGroup.Item>
             ))}
@@ -208,13 +200,8 @@ export function FormControlsGallery() {
         ))}
       </ShowcaseCard>
 
-      <ShowcaseCard
-        description="aria-pressed를 사용하는 독립 토글을 sm/md/lg 크기로 제공합니다."
-        id="toggle"
-        interactive
-        name="토글"
-      >
-        <VariantRow label="크기">
+      <ShowcaseCard id="toggle" interactive>
+        <VariantRow label="size">
           {sizes.map((size) => (
             <Toggle.Root
               defaultPressed={size === 'md'}
@@ -224,18 +211,13 @@ export function FormControlsGallery() {
               }
               size={size}
             >
-              {displayLabel(size)}
+              <VariantLabel value={size} />
             </Toggle.Root>
           ))}
         </VariantRow>
       </ShowcaseCard>
 
-      <ShowcaseCard
-        description="복수 선택과 roving focus를 지원하는 묶음 토글입니다."
-        id="toggle-group"
-        interactive
-        name="토글 그룹"
-      >
+      <ShowcaseCard id="toggle-group" interactive>
         <VariantRow label="single">
           <ToggleGroup.Root
             aria-label="텍스트 정렬"
@@ -269,12 +251,7 @@ export function FormControlsGallery() {
         </VariantRow>
       </ShowcaseCard>
 
-      <ShowcaseCard
-        description="라벨·도움말·오류·필수 상태가 입력 요소와 자동 연결됩니다."
-        id="field"
-        interactive
-        name="필드"
-      >
+      <ShowcaseCard id="field" interactive>
         <Field.Root required size="md">
           <Field.Label>
             프로젝트 이름 <Field.RequiredIndicator>*</Field.RequiredIndicator>
@@ -302,12 +279,7 @@ export function FormControlsGallery() {
         </Field.Root>
       </ShowcaseCard>
 
-      <ShowcaseCard
-        description="관련 필드를 native fieldset/legend 구조로 묶고 상태를 공유합니다."
-        id="fieldset"
-        interactive
-        name="필드 그룹"
-      >
+      <ShowcaseCard id="fieldset" interactive>
         <Fieldset.Root size="md">
           <Fieldset.Legend>배포 대상</Fieldset.Legend>
           <Fieldset.HelperText>기본 실행 환경을 선택하세요.</Fieldset.HelperText>
@@ -321,7 +293,9 @@ export function FormControlsGallery() {
             {['edge', 'node', 'static'].map((value) => (
               <RadioGroup.Item key={value} value={value}>
                 <RadioGroup.ItemControl />
-                <RadioGroup.ItemText>{displayLabel(value)}</RadioGroup.ItemText>
+                <RadioGroup.ItemText>
+                  <VariantLabel value={value} />
+                </RadioGroup.ItemText>
                 <RadioGroup.ItemHiddenInput />
               </RadioGroup.Item>
             ))}
@@ -329,12 +303,7 @@ export function FormControlsGallery() {
         </Fieldset.Root>
       </ShowcaseCard>
 
-      <ShowcaseCard
-        description="보기·편집·저장·취소 흐름을 키보드로 사용할 수 있는 인라인 편집기입니다."
-        id="editable"
-        interactive
-        name="편집 가능 텍스트"
-      >
+      <ShowcaseCard id="editable" interactive>
         <VariantRow label="explicit">
           <Editable.Root
             activationMode="none"
@@ -377,12 +346,7 @@ export function FormControlsGallery() {
         </VariantRow>
       </ShowcaseCard>
 
-      <ShowcaseCard
-        description="표시/숨김 상태와 입력 타입을 동기화하며 아이콘에는 접근 가능한 이름을 둡니다."
-        id="password-input"
-        interactive
-        name="비밀번호 입력"
-      >
+      <ShowcaseCard id="password-input" interactive>
         <PasswordInput.Root
           defaultVisible={false}
           onVisibilityChange={(details) =>
@@ -405,12 +369,7 @@ export function FormControlsGallery() {
         </PasswordInput.Root>
       </ShowcaseCard>
 
-      <ShowcaseCard
-        description="OTP 입력 이동, 붙여넣기, 완료 이벤트를 지원하는 4자리 입력입니다."
-        id="pin-input"
-        interactive
-        name="PIN 입력"
-      >
+      <ShowcaseCard id="pin-input" interactive>
         <VariantRow label="numeric OTP">
           <PinInput.Root
             blurOnComplete
@@ -447,12 +406,7 @@ export function FormControlsGallery() {
         </VariantRow>
       </ShowcaseCard>
 
-      <ShowcaseCard
-        description="증감 버튼과 Arrow/Home/End 키를 지원하는 숫자 입력입니다."
-        id="number-input"
-        interactive
-        name="숫자 입력"
-      >
+      <ShowcaseCard id="number-input" interactive>
         <VariantRow label="step + scrub">
           <NumberInput.Root
             allowMouseWheel

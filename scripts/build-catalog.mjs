@@ -1,18 +1,16 @@
+import { createWriter } from './localize-catalog.mjs';
 import ts from 'typescript';
 import { build } from 'esbuild';
 import { execFileSync } from 'node:child_process';
-import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
+import { copyFileSync, mkdtempSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { dirname, join, resolve } from 'node:path';
+import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const catalog = join(root, 'apps/web/src/app/_components/ark-catalog');
 const assets = join(root, 'apps/web/public/catalog');
-const temp = mkdtempSync(join(tmpdir(), 'design-system-catalog-'));
-const outdir = join(temp, 'package');
-
-try {
+async function prepareCatalog() {
   // Resolve the exact same lazy imports as the preview, including named exports.
   const { outputFiles } = await build({
     entryPoints: [join(catalog, 'example-loaders.ts')],
@@ -23,18 +21,22 @@ try {
     'data:text/javascript;base64,' + Buffer.from(outputFiles[0].contents).toString('base64')
   );
   const keys = Object.keys(exampleLoaders);
+  const data = ts.transpileModule(readFileSync(join(catalog, 'catalog-data.ts'), 'utf8'), {
+    compilerOptions: { module: ts.ModuleKind.ESNext },
+  }).outputText;
+  const { catalogData, projectData } = await import(
+    'data:text/javascript;base64,' + Buffer.from(data).toString('base64')
+  );
+  const generate = createWriter(root, catalog, [...catalogData, ...projectData]);
+  for (const name of ['form-controls', 'form-inputs', 'navigation', 'overlays', 'advanced'])
+    generate(name + '-gallery', true);
   const parts = {};
   for (const key of keys) {
-    const path = join(catalog, 'examples', key + '.tsx');
-    const target = join(assets, key + '.txt');
-    const source = readFileSync(path, 'utf8').replace(/from '([.][.\/\w-]+)'/g, (_, relative) => {
-      const absolute = resolve(dirname(path), relative);
-      return "from '@/" + absolute.slice(join(root, 'apps/web/src').length + 1) + "'";
-    });
+    const file = generate(key);
     const [id] = key.split('/');
     const component = id.startsWith('progress-') ? 'progress' : id.replaceAll('-', '');
     const tags = (parts[id] ??= new Set());
-    const file = ts.createSourceFile(path, source, ts.ScriptTarget.Latest);
+
     function visit(node) {
       if (ts.isJsxOpeningElement(node) || ts.isJsxSelfClosingElement(node)) {
         const tag = node.tagName.getText(file);
@@ -48,8 +50,6 @@ try {
       ts.forEachChild(node, visit);
     }
     visit(file);
-    mkdirSync(dirname(target), { recursive: true });
-    writeFileSync(target, source);
   }
 
   const partList = Object.fromEntries(
@@ -60,9 +60,20 @@ try {
   );
   writeFileSync(join(catalog, 'example-parts.json'), JSON.stringify(partList, null, 2) + '\n');
 
+  return keys;
+}
+
+const keys = await prepareCatalog();
+if (process.argv.includes('--previews-only')) process.exit(0);
+
+const temp = mkdtempSync(join(tmpdir(), 'design-system-catalog-'));
+const outdir = join(temp, 'package');
+
+try {
   await build({
     entryPoints: [join(catalog, 'mount.tsx')],
     outdir,
+    tsconfig: join(root, 'apps/web/tsconfig.json'),
     bundle: true,
     format: 'esm',
     splitting: true,
@@ -129,7 +140,7 @@ try {
     type.getText(options) +
       '\nexport declare function mount(host: HTMLElement, example: ' +
       keys.map((k) => JSON.stringify(k)).join(' | ') +
-      ', options?: ExampleOptions): () => void;\n',
+      ', options?: ExampleOptions, locale?: "ko" | "en" | "zh"): () => void;\n',
   );
   copyFileSync(join(root, 'THIRD_PARTY_NOTICES.md'), join(outdir, 'THIRD_PARTY_NOTICES.md'));
   execFileSync('tar', ['-czf', join(assets, 'design-system-ui.tgz'), '-C', temp, 'package']);

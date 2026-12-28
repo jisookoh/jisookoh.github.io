@@ -1,0 +1,133 @@
+{
+  "eyebrow": "项目设计系统",
+  "title": "尺寸、颜色和样式变体",
+  "description": "比较并体验同一组件的不同尺寸、颜色和样式。",
+  "catalogNavigation": "组件分类",
+  "sections": {
+    "foundations": {
+      "kicker": "01 Foundations",
+      "title": "基础与操作",
+      "description": "展示语义颜色以及最常用展示和操作组件的完整变体。"
+    },
+    "forms": {
+      "kicker": "02 Forms",
+      "title": "表单与输入",
+      "description": "验证原生表单行为、泛型集合、校验状态和键盘输入。"
+    },
+    "navigation": {
+      "kicker": "03 Navigation",
+      "title": "导航与展开",
+      "description": "检查用于内容跳转或渐进展开组件的焦点流程。"
+    },
+    "overlays": {
+      "kicker": "04 Overlays",
+      "title": "浮层与反馈",
+      "description": "依赖 Portal、焦点管理、Escape 关闭和实时区域的浮层组件。"
+    },
+    "advanced": {
+      "kicker": "05 Advanced",
+      "title": "数据与高级交互",
+      "description": "验证树、分栏面板和图像工具等复杂状态与指针交互组件。"
+    }
+  },
+  "back": "← 返回 Ark UI 功能示例",
+  "client": {
+    "hint": "直接操作并在屏幕或通知中查看结果。",
+    "loading": "正在加载示例…",
+    "undo": "撤销",
+    "close": "关闭通知",
+    "success": "成功",
+    "warning": "警告",
+    "error": "错误",
+    "info": "信息",
+    "notification": "{type}通知",
+    "announced": "通过实时区域播报{type}通知。",
+    "labels": {
+      "countdown": "倒计时",
+      "disabled": "禁用",
+      "double click": "双击",
+      "explicit": "点击按钮编辑",
+      "formatted": "格式化",
+      "half step": "半步",
+      "horizontal": "水平",
+      "interactive": "可交互",
+      "masked": "隐藏输入",
+      "multiple": "多选",
+      "non-modal": "非模态",
+      "numeric OTP": "数字验证码",
+      "pulse": "脉冲",
+      "range": "范围",
+      "read only": "只读",
+      "single + markers": "单值和刻度",
+      "single": "单选",
+      "static": "静态",
+      "step + scrub": "按钮和拖动",
+      "stopwatch": "秒表",
+      "style": "样式",
+      "vertical": "垂直",
+      "circular + indeterminate": "环形和不定进度",
+      "context menu": "上下文菜单",
+      "linear": "线性",
+      "options": "选项",
+      "sm": "小",
+      "md": "中",
+      "lg": "大",
+      "solid": "实心",
+      "outline": "描边",
+      "ghost": "透明",
+      "danger": "危险",
+      "primary": "主要",
+      "success": "成功",
+      "warning": "警告",
+      "info": "信息",
+      "circle": "圆形",
+      "rounded": "圆角",
+      "email": "电子邮件",
+      "push": "推送通知",
+      "none": "无",
+      "dark": "深色",
+      "light": "浅色",
+      "system": "跟随系统",
+      "daily": "每日",
+      "weekly": "每周",
+      "monthly": "每月",
+      "pill": "胶囊",
+      "underline": "下划线",
+      "subtle": "浅色背景",
+      "neutral": "中性",
+      "enclosed": "方框",
+      "line": "线条",
+      "plain": "朴素",
+      "size": "尺寸",
+      "state": "状态"
+    },
+    "cards": {
+      "progress": {
+        "title": "进度",
+        "description": "比较线性、环形和不定进度指示器。"
+      },
+      "color-tokens": {
+        "title": "语义颜色",
+        "description": "用于背景、表面、交互和状态的颜色。"
+      }
+    },
+    "demo": {
+      "next": "继续",
+      "copied": "组件代码已复制",
+      "blocked": "请检查剪贴板权限。",
+      "copy": "复制",
+      "example": "按钮示例",
+      "play": "播放",
+      "pause": "暂停",
+      "ready": "就绪",
+      "caption": "组件状态",
+      "component": "组件",
+      "status": "状态",
+      "variants": "变体",
+      "busy": "加载中",
+      "action": "说明当前状态和下一步操作。",
+      "sorted": "已按组件排序（{direction}）",
+      "clicked": "已点击 {variant}"
+    }
+  }
+}

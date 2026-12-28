@@ -35,7 +35,15 @@ export function Basic({
         <Carousel.ItemGroup>
           {images.map((image, index) => (
             <Carousel.Item key={index} index={index}>
-              <Image unoptimized src={image.src} alt={image.alt} width={500} height={300} />
+              <Image
+                unoptimized
+                src={image.src}
+                alt={image.alt}
+                width={500}
+                height={300}
+                loading={index === 0 ? 'eager' : 'lazy'}
+                fetchPriority={index === 0 ? 'high' : 'low'}
+              />
             </Carousel.Item>
           ))}
         </Carousel.ItemGroup>

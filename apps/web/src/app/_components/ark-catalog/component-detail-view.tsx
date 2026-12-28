@@ -1,3 +1,4 @@
+import type { DetailLabels, ThumbnailLabels } from '@/i18n/messages';
 import Link from 'next/link';
 import { ArrowLeftIcon, ArrowUpRight } from '@repo/ui/icons';
 import { catalogStyles as s } from './catalog.styles';
@@ -10,14 +11,21 @@ import type { Entry } from './dictionary';
 export function ComponentDetailView({
   locale,
   entry,
+  thumbnails,
+  labels,
   panelData,
 }: {
   locale: string;
   entry: Entry;
+  thumbnails?: ThumbnailLabels | undefined;
+  labels: DetailLabels;
   panelData: DetailPanelData;
 }) {
   return (
     <section className={s.detail}>
+      {entry.id === 'carousel' && (
+        <link rel="preload" as="image" href="https://picsum.photos/seed/1/500/300" />
+      )}
       {entry.id === 'image-cropper' && (
         <link
           rel="preload"
@@ -28,21 +36,21 @@ export function ComponentDetailView({
       <div className={s.detailTopBar}>
         <Link prefetch={false} className={s.link} href={`/${locale}`}>
           <ArrowLeftIcon aria-hidden size={17} />
-          목록으로
+          {labels.back}
         </Link>
         <DetailActions id={entry.id} />
       </div>
       <div>
         <h1 className={s.heading}>
-          {entry.title} <span>{entry.english}</span>
+          {entry.title} {entry.title !== entry.english && <span>{entry.english}</span>}
         </h1>
         <p className={s.description}>{entry.description}</p>
       </div>
-      <ExampleCard key={entry.id} entry={entry} />
-      <DetailPanels data={panelData} locale={locale} />
+      <ExampleCard defaultSchema={panelData.schema} key={entry.id} entry={entry} />
+      <DetailPanels thumbnails={thumbnails} labels={labels} data={panelData} locale={locale} />
       {entry.url && (
         <a href={entry.url} target="_blank" rel="noreferrer" className={s.link}>
-          Ark UI 공식 문서
+          {labels.official}
           <ArrowUpRight size={16} aria-hidden />
         </a>
       )}

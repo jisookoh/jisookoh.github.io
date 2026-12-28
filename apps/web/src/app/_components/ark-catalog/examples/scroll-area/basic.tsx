@@ -17,14 +17,7 @@ export function Basic({
       <ScrollArea.Viewport aria-label="스크롤 가능한 콘텐츠 미리보기">
         <ScrollArea.Content>
           <p className={styles.Paragraph}>
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt
-            ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation
-            ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in
-            reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur
-            sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id
-            est laborum. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium
-            doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et
-            quasi architecto beatae vitae dicta sunt explicabo.
+            {'이 영역에는 화면에 한 번에 표시할 수 있는 양보다 긴 글이 들어 있습니다. 마우스 휠이나 트랙패드를 사용해 글의 다음 부분을 읽어 보세요. 키보드로 이동할 때는 먼저 이 영역에 초점을 맞춘 다음 방향키를 누르세요. '.repeat(5)}
           </p>
         </ScrollArea.Content>
       </ScrollArea.Viewport>

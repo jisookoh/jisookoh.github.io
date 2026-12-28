@@ -17,12 +17,7 @@ import { showInteractionResult } from './showcase-feedback';
 export function NavigationGallery() {
   return (
     <>
-      <ShowcaseCard
-        description="outline/plain 형태, 다중 패널과 방향키 이동을 확인합니다."
-        id="accordion"
-        interactive
-        name="아코디언"
-      >
+      <ShowcaseCard id="accordion" interactive>
         {(['outline', 'plain'] as const).map((variant) => (
           <Accordion.Root
             collapsible
@@ -58,12 +53,7 @@ export function NavigationGallery() {
         ))}
       </ShowcaseCard>
 
-      <ShowcaseCard
-        description="콘텐츠 영역을 열고 닫으며 aria-expanded 상태를 자동 관리합니다."
-        id="collapsible"
-        interactive
-        name="접기·펼치기"
-      >
+      <ShowcaseCard id="collapsible" interactive>
         <VariantRow label="interactive">
           <Collapsible.Root
             onOpenChange={(details) =>
@@ -88,12 +78,7 @@ export function NavigationGallery() {
         </VariantRow>
       </ShowcaseCard>
 
-      <ShowcaseCard
-        description="line/enclosed 형태와 수동 키보드 활성화 패턴을 나란히 비교합니다."
-        id="tabs"
-        interactive
-        name="탭"
-      >
+      <ShowcaseCard id="tabs" interactive>
         {(
           [
             { activationMode: 'manual', orientation: 'horizontal', variant: 'line' },
@@ -123,12 +108,7 @@ export function NavigationGallery() {
         ))}
       </ShowcaseCard>
 
-      <ShowcaseCard
-        description="line/enclosed 단계 표시와 이전·다음 이동 상태를 확인합니다."
-        id="steps"
-        interactive
-        name="단계"
-      >
+      <ShowcaseCard id="steps" interactive>
         <Steps.Root
           count={3}
           defaultStep={0}
@@ -167,12 +147,7 @@ export function NavigationGallery() {
         </Steps.Root>
       </ShowcaseCard>
 
-      <ShowcaseCard
-        description="outline/plain 형태에서 현재 페이지, 이전·다음 비활성 상태를 확인합니다."
-        id="pagination"
-        interactive
-        name="페이지네이션"
-      >
+      <ShowcaseCard id="pagination" interactive>
         {(['outline', 'plain'] as const).map((variant) => (
           <VariantRow key={variant} label={variant}>
             <Pagination.Root
@@ -201,12 +176,7 @@ export function NavigationGallery() {
         ))}
       </ShowcaseCard>
 
-      <ShowcaseCard
-        description="메뉴 트리거, 링크, 인디케이터와 키보드 방향 이동을 제공합니다."
-        id="navigation-menu"
-        interactive
-        name="탐색 메뉴"
-      >
+      <ShowcaseCard id="navigation-menu" interactive>
         <NavigationMenu.Root
           closeDelay={0}
           onValueChange={(details) =>
@@ -244,12 +214,7 @@ export function NavigationGallery() {
         </NavigationMenu.Root>
       </ShowcaseCard>
 
-      <ShowcaseCard
-        description="이전·다음, 인디케이터, 자동 재생 제어와 진행 텍스트를 제공합니다."
-        id="carousel"
-        interactive
-        name="캐러셀"
-      >
+      <ShowcaseCard id="carousel" interactive>
         <Carousel.Root
           allowMouseDrag
           aria-label="컴포넌트 주요 기능"

@@ -24,12 +24,7 @@ export const BothDirections = () => (
             } as SystemStyleObject),
           )}
         >
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt
-          ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation
-          ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in
-          reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur
-          sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id
-          est laborum.
+          {'가로와 세로 방향으로 모두 스크롤할 수 있습니다. 창의 너비를 줄이면 보이지 않던 내용이 어느 방향에 있는지 스크롤바로 확인할 수 있습니다. '.repeat(5)}
         </p>
         <p
           className={cx(
@@ -39,11 +34,7 @@ export const BothDirections = () => (
             } as SystemStyleObject),
           )}
         >
-          Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque
-          laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi
-          architecto beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit
-          aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione
-          voluptatem sequi nesciunt.
+          {'가로 스크롤바를 오른쪽으로 끌어 문장 끝까지 읽어 보세요. 세로 스크롤바를 아래로 끌면 다음 문단으로 이동합니다. '.repeat(5)}
         </p>
         <p
           className={cx(
@@ -53,10 +44,7 @@ export const BothDirections = () => (
             } as SystemStyleObject),
           )}
         >
-          At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium
-          voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi sint occaecati
-          cupiditate non provident, similique sunt in culpa qui officia deserunt mollitia animi, id
-          est laborum et dolorum fuga.
+          {'스크롤바의 손잡이는 현재 화면에 보이는 범위를 나타냅니다. 내용의 길이와 창의 크기에 따라 손잡이 크기도 달라집니다. '.repeat(5)}
         </p>
       </ScrollArea.Content>
     </ScrollArea.Viewport>

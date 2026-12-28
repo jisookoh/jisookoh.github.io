@@ -1,3 +1,4 @@
+import { NextIntlClientProvider, useTranslations } from 'next-intl';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { ArrowUpRight } from '@repo/ui/icons';
@@ -5,7 +6,16 @@ import { LanguageSwitcher } from '../language-switcher';
 import { catalogStyles as s } from './catalog.styles';
 import { ThemeToggle } from './theme-toggle';
 
-export function CatalogShell({ locale, children }: { locale: string; children: ReactNode }) {
+export function CatalogShell({
+  locale,
+  children,
+  messages,
+}: {
+  locale: string;
+  children: ReactNode;
+  messages: Record<string, string>;
+}) {
+  const t = useTranslations('common');
   return (
     <main className={s.main}>
       <div className={s.shell}>
@@ -26,11 +36,11 @@ export function CatalogShell({ locale, children }: { locale: string; children: R
             <ThemeToggle />
             <LanguageSwitcher />
             <Link prefetch={false} href={`/${locale}/variants`} className={s.link}>
-              스타일 변형 <ArrowUpRight aria-hidden size={16} />
+              {t('variants')} <ArrowUpRight aria-hidden size={16} />
             </Link>
           </div>
         </header>
-        {children}
+        <NextIntlClientProvider messages={{ page: messages }}>{children}</NextIntlClientProvider>
       </div>
     </main>
   );

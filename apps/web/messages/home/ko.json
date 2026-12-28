@@ -1,0 +1,40 @@
+{
+  "server": {
+    "title": "Limpy — 찾고, 만지고, 바로 쓰는 UI 도감",
+    "description": "Ark UI·Panda CSS 컴포넌트의 라이브 미리보기, 속성 조작, 코드 스니펫, AI 프롬프트를 한곳에서 탐색합니다.",
+    "groups": {
+      "inputs": "입력과 선택",
+      "feedback": "알림과 피드백",
+      "navigation": "탐색",
+      "layout": "레이아웃",
+      "content": "콘텐츠",
+      "tools": "기타 도구"
+    }
+  },
+  "client": {
+    "find": "찾고, 만지고,",
+    "use": "바로 쓰는",
+    "guide": "UI 도감",
+    "search": "컴포넌트 검색",
+    "placeholder": "이름이나 생김새로 검색해 보세요",
+    "clear": "검색어 지우기",
+    "try": "이렇게 찾아봐요",
+    "loading": "불러오는 중…",
+    "more": "더보기 +",
+    "browse": "생김새·용도로 찾아보기",
+    "categories": "컴포넌트 분류",
+    "results": "찾은 컴포넌트",
+    "components": "전체 컴포넌트",
+    "none": "일치하는 컴포넌트가 없습니다.",
+    "showAll": "전체 보기",
+    "all": "전체",
+    "count": "{count}개",
+    "add": "{name} 즐겨찾기 추가",
+    "remove": "{name} 즐겨찾기 해제",
+    "favorites": "즐겨찾기",
+    "recent": "최근 본",
+    "empty": "{title} 컴포넌트가 없습니다.",
+    "suggestions": "말풍선,전자 서명,잠깐 뜨는 알림",
+    "extra": "아래에서 올라오는 창,켜고 끄기,회색 박스,OTP,해시태그,화면 분할,달력,드롭다운,자동완성,접기 펼치기,진행 바,배지"
+  }
+}

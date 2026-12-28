@@ -28,7 +28,7 @@ export const MultipleTriggers = () => {
     setUserList((previous) =>
       previous.map((user) => (user.id === activeUser.id ? activeUser : user)),
     );
-    showInteractionResult('dialog', `Saved ${activeUser.name} (${activeUser.email}).`);
+    showInteractionResult('Dialog', `Saved ${activeUser.name} (${activeUser.email}).`);
   };
   return (
     <Dialog.Root

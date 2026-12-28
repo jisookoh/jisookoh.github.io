@@ -123,7 +123,7 @@ describe('catalog form interactions', () => {
     expect(toasts).toEqual(
       expect.arrayContaining([
         expect.objectContaining({
-          title: '체크박스 그룹 동작 확인',
+          title: '체크박스 그룹',
           description: '선택한 값: vue',
           type: 'success',
         }),

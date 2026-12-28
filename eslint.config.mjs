@@ -95,6 +95,7 @@ export default defineConfig([
     },
   },
   globalIgnores([
+    '**/.catalog/**',
     '**/.next/**',
     '**/.next-dev/**',
     'apps/web/out/**',

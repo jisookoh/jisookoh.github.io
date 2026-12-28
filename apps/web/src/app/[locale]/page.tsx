@@ -1,3 +1,5 @@
+import { loadCatalog } from '../_components/ark-catalog/dictionary';
+import { loadHome, loadThumbnails } from '@/i18n/messages';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { setRequestLocale } from 'next-intl/server';
@@ -16,10 +18,9 @@ export async function generateMetadata({ params }: HomePageProps): Promise<Metad
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const siteUrl = getSiteUrl();
-  const title = 'Limpy — 찾고, 만지고, 바로 쓰는 UI 도감';
-  const description =
-    '60개 Ark UI·Panda CSS 컴포넌트의 라이브 미리보기, 속성 조작, 코드 스니펫, AI 프롬프트를 한곳에서 탐색합니다.';
-
+  const {
+    server: { title, description },
+  } = await loadHome(locale);
   return {
     title,
     description,
@@ -42,24 +43,31 @@ export default async function HomePage({ params }: HomePageProps) {
   if (!isLocale(locale)) notFound();
   setRequestLocale(locale);
 
-  const { items, groups } = buildCatalogListData();
+  const { server, client } = await loadHome(locale);
+  const { items, groups } = buildCatalogListData(await loadCatalog(locale), server.groups, locale);
   const siteUrl = getSiteUrl();
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
-    name: 'Limpy UI 컴포넌트 도감',
+    name: server.title,
     url: `${siteUrl}/${locale}`,
     inLanguage: locale,
     numberOfItems: items.length,
   };
 
   return (
-    <CatalogShell locale={locale}>
+    <CatalogShell locale={locale} messages={client}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
-      <CatalogBrowser locale={locale} items={items} groups={groups} art={<ToasterArt />} />
+      <CatalogBrowser
+        thumbnails={await loadThumbnails(locale)}
+        locale={locale}
+        items={items}
+        groups={groups}
+        art={<ToasterArt />}
+      />
     </CatalogShell>
   );
 }
