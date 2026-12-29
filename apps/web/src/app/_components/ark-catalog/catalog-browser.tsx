@@ -49,10 +49,31 @@ export function CatalogBrowser({
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState('');
   const inputRef = useRef<HTMLInputElement>(null);
+  const filtersRef = useRef<HTMLElement>(null);
 
   const favorites = useStorageList(FAVORITES_KEY);
   const recent = useStorageList(RECENT_KEY);
   const storageReady = favorites !== null && recent !== null;
+
+  useEffect(() => {
+    const filters = filtersRef.current;
+    const header = filters?.closest('main')?.querySelector('[data-catalog-header]');
+    if (!filters || !header) return;
+    const update = () => {
+      filters.style.setProperty(
+        '--catalog-header-height',
+        `${header.getBoundingClientRect().height}px`,
+      );
+    };
+    update();
+    if (typeof ResizeObserver === 'undefined') {
+      window.addEventListener('resize', update);
+      return () => window.removeEventListener('resize', update);
+    }
+    const observer = new ResizeObserver(update);
+    observer.observe(header);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     const rawHash = window.location.hash;
@@ -135,7 +156,7 @@ export function CatalogBrowser({
           recentEntries={recentEntries}
         />
       )}
-      <nav aria-label={t('categories')} className={s.filters}>
+      <nav ref={filtersRef} aria-label={t('categories')} className={s.filters}>
         {['', ...Object.keys(groups)].map((group) => (
           <Button
             key={group || t('all')}

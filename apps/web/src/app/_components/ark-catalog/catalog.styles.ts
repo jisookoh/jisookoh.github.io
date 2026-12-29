@@ -323,7 +323,7 @@ export const catalogStyles = {
   filters: css({
     ...row,
     position: 'sticky',
-    top: { base: '[3.5rem]', md: '[4rem]' },
+    top: '[var(--catalog-header-height, 3.5rem)]',
     zIndex: '[15]',
     bg: surface,
     mx: '[-4px]',

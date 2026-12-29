@@ -19,7 +19,7 @@ export function CatalogShell({
   return (
     <main className={s.main}>
       <div className={s.shell}>
-        <header className={s.bar}>
+        <header className={s.bar} data-catalog-header>
           <Link prefetch={false} href={`/${locale}`} className={s.brand}>
             <span>
               <svg width="20" height="20" viewBox="0 0 32 32" fill="none" aria-hidden="true">
